@@ -641,6 +641,19 @@ addEventListener('scroll', whereAmI, { passive: true }); whereAmI();
 map.addEventListener('click', () => { whereAmI(); bigmap.showModal(); });
 bigmap.addEventListener('click', e => { if (e.target === bigmap) bigmap.close(); const a = e.target.closest('a'); if (a) bigmap.close(); });
 
+/* ------------------------------------------------ postcards: big when pressed */
+const box = $('#lightbox'), shots = $$('#postcards a[data-cap]');
+let shown = 0;
+function showShot(i) {
+  shown = (i + shots.length) % shots.length;
+  const a = shots[shown];
+  $('img', box).src = a.getAttribute('href'); $('img', box).alt = $('img', a).alt; $('.cap', box).textContent = a.dataset.cap;
+}
+shots.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); showShot(i); box.showModal(); }));
+$$('[data-go]', box).forEach(b => b.addEventListener('click', () => showShot(shown + +b.dataset.go)));
+box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') showShot(shown + 1); if (e.key === 'ArrowLeft') showShot(shown - 1); });
+box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
 /* ------------------------------------------------ go */
 small.addEventListener('change', strip); strip(); walk(0);
 measure();

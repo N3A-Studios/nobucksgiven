@@ -279,6 +279,51 @@ $('#throw').addEventListener('click', () => {
 });
 addEventListener('resize', () => { measure(); strip(); run(graze); });
 
+/* ------------------------------------------------ 2. twenty bushes (Dillion is on one of them) */
+const BUSHES = [
+  ['bush', 'Boxwood', 'A bush. Has a rock. Has had it.', 'None. You’re perfect.', 'You start as this.'],
+  ['shrub_cactus', 'Cactus', 'Whoever touches you regrets it.', 'Slow. It’s the boots.', 'Last 5 minutes.'],
+  ['shrub_rose', 'Rosebush', 'Charms a deer into fighting for you.', 'Four leaves. Delicate.', 'Beat Big Doug.'],
+  ['shrub_tree', 'Christmas Tree', 'Drops ornaments. They explode.', 'Deer see you from everywhere.', 'Last until night (10:00).'],
+  ['shrub_tumble', 'Tumbleweed', 'Ridiculously fast.', 'Steering is a suggestion.', 'Beat all four bosses.'],
+  ['shrub_bonsai', 'Bonsai', 'Tiny. Half of what’s thrown misses.', 'Three leaves. Furious about it.', 'Spend two minutes on your last leaf.'],
+  ['shrub_ivy', 'Poison Ivy', 'Touch it and you itch. So does your friend.', 'Your leaves grow back at half speed.', 'Bonk 5,000 critters, all runs together.'],
+  ['shrub_kale', 'Kale', 'So healthy. A leaf grows back every 45 seconds.', 'Nobody likes you. Fewer acorns.', 'Get pruned before 2:00. Five times.'],
+  ['shrub_flytrap', 'Venus Flytrap', 'Swallows one whole. Spits it out, dizzy, at the others.', 'Can’t throw with its mouth full.', 'Lose your last leaf to a fawn.'],
+  ['shrub_palm', 'Palm Tree', 'Coconuts, from very high up.', 'On vacation. Everything reloads slower.', 'Take the bus to the Town.'],
+  ['shrub_pumpkin', 'Pumpkin Patch', 'Hit it and it blows up. All of it.', 'One leaf fewer. Worth it?', 'Beat Bigger Doug.'],
+  ['shrub_swan', 'Topiary Swan', 'Fancy. Dumpsters save the good stuff for you.', 'Fragile. A hit and it needs a moment.', 'Open 100 dumpsters, all runs together.'],
+  ['shrub_tomato', 'Tomato Plant', 'Three tomatoes at a time.', 'In a cage. Turns like a truck.', 'Finish a run with a full row of weapons at level 5.'],
+  ['shrub_bamboo', 'Bamboo', 'A little stronger every minute. Forever.', 'The first three minutes are humbling.', 'Last 20 minutes.'],
+  ['shrub_dandelion', 'Dandelion', 'Hops twice, and floats.', 'A sneeze sends it across the map.', 'Reach the Moon.'],
+  ['shrub_houseplant', 'Houseplant', 'The pot takes the first three hits.', 'Dead since March. Two leaves.', 'Stand still for a whole minute in one run.'],
+  ['shrub_plastic', 'Plastic Plant', 'Fake. Every other hit does nothing.', 'Fooling no one. Nothing grows back.', 'Wear 30 pieces of trash at once.'],
+  ['shrub_mushroom', 'Mushrooms', 'Whoever comes near forgets whose side they’re on.', 'So do you. Now and then, left is right.', 'Beat the Cow Queen.'],
+  ['shrub_willow', 'Weeping Willow', 'Cries puddles. They’re deep. Critters slip.', 'Can’t roll. It’s too sad.', 'Lose a run with a full row of weapons.'],
+  ['shrub_golden', 'Golden Boxwood', 'Golden acorns, doubled.', 'The whole herd wants a piece.', 'Own every other bush.'],
+];
+const rack = $('#rack'), packet = $('.packet'), sat = 1 + Math.random() * 19 | 0;
+BUSHES.forEach(([pic, name], i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-pressed', i === 0); b.setAttribute('aria-label', i === sat ? `${name}, with Dillion on it` : name);
+  b.innerHTML = `<img src="img/${pic}.webp" alt="" loading="lazy">` + (i === sat ? '<img class="cat" src="img/dillion_loaf.webp" alt="" loading="lazy">' : '');
+  b.addEventListener('click', () => {
+    if (i === sat) {                                // he does not move. He looks at you.
+      $('.what', packet).textContent = 'Dillion'; $('.plus', packet).textContent = 'He is sitting on that one.';
+      $('.minus', packet).textContent = 'He is not going to move.'; $('.how', packet).textContent = 'There is no way to get it. He has looked at you.';
+      $('img', packet).src = 'img/dillion_loaf.webp';
+      return;
+    }
+    const [, , plus, minus, how] = BUSHES[i];
+    $$('button', rack).forEach(o => o.setAttribute('aria-pressed', o === b));
+    $('img', packet).src = `img/${pic}.webp`; $('.what', packet).textContent = name;
+    $('.plus', packet).textContent = plus; $('.minus', packet).textContent = minus; $('.how', packet).textContent = how;
+    $('.shrub', me).src = `img/${pic}.webp`; me.classList.toggle('other', i > 0);
+    if (!still) bod.animate([{ scale: '1.2 .8' }, { scale: '.92 1.1' }, { scale: '1 1' }], { duration: 360, easing: 'ease-out' });
+  });
+  rack.append(b);
+});
+
 /* ------------------------------------------------ 2. the picnic basket */
 const basket = $('#basket'), tyson = $('.tyson'), ty = $('img', tyson);
 const wait = ms => new Promise(ok => setTimeout(ok, ms));

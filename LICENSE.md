@@ -5,7 +5,7 @@
 **Press, streamers, video makers and fans:** you may use the pictures, the logo and the words in this repository to talk about
 No Bucks Given. Articles, reviews, videos, streams, thumbnails, fan art, wikis. You may resize them, crop them and put words on
 them. You may make money from the article, the video or the stream. You don't have to ask, and you don't have to pay. A link to
-<https://chrisdfennell.github.io/nobucksgiven/> is nice, but not required.
+<https://playnobucksgiven.com/> is nice, but not required.
 
 **Please don't:**
 

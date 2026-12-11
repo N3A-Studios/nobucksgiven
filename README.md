@@ -1,6 +1,6 @@
 # No Bucks Given
 
-[![An angry bush wearing a traffic cone, a tire and a toilet seat runs from a herd of deer, with three goats and two dogs](promo/steam/main_1232x706.png)](https://chrisdfennell.github.io/nobucksgiven/)
+[![An angry bush wearing a traffic cone, a tire and a toilet seat runs from a herd of deer, with three goats and two dogs](promo/steam/main_1232x706.png)](https://playnobucksgiven.com/)
 
 **You're a bush. The deer want to eat you. You've had enough.**
 
@@ -9,7 +9,7 @@ Kevin, who will wear it next time. Nobody dies. They just think about what they 
 
 No Bucks Given is a hand-drawn game by Fennell Presents, coming to Steam and Android in 2027.
 
-**Play with the website: <https://chrisdfennell.github.io/nobucksgiven/>**
+**Play with the website: <https://playnobucksgiven.com/>**
 
 ## What's in here
 
@@ -22,8 +22,8 @@ This is the game's website and its pictures. The game itself isn't in here.
 | [`promo/paintings/`](promo/paintings/) | the two cover paintings, without words |
 | everything else | the website: plain HTML, CSS and JavaScript, no build step |
 
-All the pages: [the game](https://chrisdfennell.github.io/nobucksgiven/), [press kit](https://chrisdfennell.github.io/nobucksgiven/press/), [support](https://chrisdfennell.github.io/nobucksgiven/support/), [privacy](https://chrisdfennell.github.io/nobucksgiven/privacy/),
-[terms](https://chrisdfennell.github.io/nobucksgiven/terms/), [credits](https://chrisdfennell.github.io/nobucksgiven/credits/), and [a lost page](https://chrisdfennell.github.io/nobucksgiven/404.html).
+All the pages: [the game](https://playnobucksgiven.com/), [press kit](https://playnobucksgiven.com/press/), [support](https://playnobucksgiven.com/support/), [privacy](https://playnobucksgiven.com/privacy/),
+[terms](https://playnobucksgiven.com/terms/), [credits](https://playnobucksgiven.com/credits/), and [a lost page](https://playnobucksgiven.com/404.html).
 
 ## Using the pictures
 

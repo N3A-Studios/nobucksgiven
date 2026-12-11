@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chrisdfennell.github.io/nobucksgiven/sitemap.xml
+Sitemap: https://playnobucksgiven.com/sitemap.xml

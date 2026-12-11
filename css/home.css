@@ -298,9 +298,9 @@ html:not(.js) .ledge+.shelf{margin-top:2rem}
 .spot circle{stroke:var(--bark);stroke-width:3}
 .spot{opacity:.28;transition:opacity .4s}
 .spot.seen{opacity:1}
-.spot text{font:400 13px var(--sign);fill:var(--bark);paint-order:stroke;stroke:#FBF3DF;stroke-width:4px}
+.spot text{font:400 9.5px var(--sign);fill:var(--bark);paint-order:stroke;stroke:#FBF3DF;stroke-width:3px}
 .map .spot text{display:none}
-.bigmap{border:0;padding:0;background:none;width:min(88vw,82vh,640px);overflow:visible}
+.bigmap{margin:auto;border:0;padding:0;background:none;width:min(88vw,82vh,640px);overflow:visible}
 .bigmap::backdrop{background:#12142bb8}
 .bigmap form{text-align:center;margin-top:1rem}
 .bigmap a:focus-visible circle{stroke:var(--cone);stroke-width:6}

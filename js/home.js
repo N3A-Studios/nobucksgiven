@@ -45,6 +45,24 @@ const JUNK = [
   ['divorce_papers', 3, 'Divorce Papers', 'She got the house. You got the bush.'],
   ['trophy', 3, 'Participation Trophy', 'You were there. Everyone agrees you were there.'],
   ['golden_toilet', 3, 'Golden Toilet', 'Solid gold. Nobody is asking why it is warm.'],
+  ['gas_station_sushi', 0, 'Gas Station Sushi', 'It was on sale. It is not on sale anymore.'],
+  ['left_flip_flop', 0, 'Left Flip-Flop', 'The right one made it out.'],
+  ['wet_cardboard', 0, 'Wet Cardboard', 'It used to be a box. It had plans.'],
+  ['pool_noodle', 0, 'Pool Noodle', 'Banned from two pools. The noodle, not you.'],
+  ['lost_dog_poster', 0, 'Lost Goat Poster', 'He was under the porch the whole time.'],
+  ['mystery_remote', 0, 'Mystery Remote', 'It does something. Somewhere. To someone.'],
+  ['fruitcake', 1, 'Fruitcake', 'It has been to nine Christmases.'],
+  ['tube_man', 1, 'Inflatable Tube Man', 'Everything must go. Starting with you.'],
+  ['karaoke_machine', 1, 'Karaoke Machine', 'It knows one song. You don’t.'],
+  ['broken_treadmill', 1, 'Broken Treadmill', 'Goes nowhere. Very committed.'],
+  ['office_chair', 1, 'Office Chair', 'Per my last email: wheee.'],
+  ['fire_extinguisher', 1, 'Fire Extinguisher', 'In case of hop, pull pin.'],
+  ['carnival_goldfish', 2, 'Carnival Goldfish', 'It will outlive you.'],
+  ['haunted_doll', 2, 'Haunted Doll', 'It is never where you left it.'],
+  ['mixtape', 2, 'Somebody’s Mixtape', 'To Brenda, from somebody who is not your husband.'],
+  ['couch', 3, 'The Couch', 'Three cushions, eleven dollars in change, one regret.'],
+  ['bottomless_vacuum', 3, 'Bottomless Vacuum', 'It sucks. Literally.'],
+  ['kevins_moms_number', 3, 'Kevin’s Mom’s Number', 'She isn’t mad. She’s disappointed.'],
 ];
 const junkPic = kind => `img/junk/${kind}.webp`;
 
@@ -413,11 +431,26 @@ $$('#shelf button').forEach(b => {
       img.src = src; img.alt = ''; img.style.cssText = `left:${x}%;top:${y}%;width:${w}%;rotate:${turn}deg;visibility:hidden`;
       held.append(img); taken[free] = { b, img, src, name, putBack }; tag.textContent = 'On your bush'; b.setAttribute('aria-pressed', true);
       flyToMe(src, middle(b), () => { img.style.visibility = ''; });
+      if (b.dataset.w === 'w_guinea_pig') launch(b);
     }
     const left = taken.filter(t => !t).length;
     pa.textContent = at >= 0 ? `The ${name.toLowerCase()} is back on the shelf. Nobody saw.` : left ? `${['', 'One branch', 'Two branches', 'Three branches'][left]} left.` : 'All four branches full. You look ridiculous.';
   });
 });
+
+// The guinea pig cannon is loaded the only way it can be.
+function launch(from) {
+  const c = middle(from), pig = new Image(), word = document.createElement('b');
+  pig.src = 'img/w_guinea_pig.webp'; pig.alt = ''; pig.className = 'fly'; pig.width = 90;
+  word.className = 'wheek'; word.textContent = 'WHEEK!'; word.setAttribute('aria-hidden', true);
+  document.body.append(pig, word);
+  const floor = innerHeight - 50, at = (x, y, r) => ({ transform: `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg)` });
+  const done = () => { pig.remove(); word.remove(); };
+  if (still) return void setTimeout(done, 900);
+  word.animate([{ transform: `translate(${c.x}px,${c.y - 120}px) translate(-50%,-50%) scale(.3)` }, { transform: `translate(${c.x}px,${c.y - 150}px) translate(-50%,-50%) scale(1.2) rotate(-6deg)`, offset: .25 }, { transform: `translate(${c.x}px,${c.y - 170}px) translate(-50%,-50%) rotate(-6deg)`, opacity: 1, offset: .8 }, { transform: `translate(${c.x}px,${c.y - 180}px) translate(-50%,-50%)`, opacity: 0 }], 1100);
+  const x = [c.x, c.x - innerWidth * .25, c.x - innerWidth * .45, c.x - innerWidth * .58, c.x - innerWidth * .7, -200];
+  pig.animate([at(x[0], c.y, 0), { ...at(x[1], c.y - 260, -300), easing: 'ease-in' }, { ...at(x[2], floor, -640), easing: 'ease-out' }, { ...at(x[3], floor - 120, -820), easing: 'ease-in' }, { ...at(x[4], floor, -1000), easing: 'ease-out' }, at(x[5], floor - 50, -1240)], { duration: 1900 }).finished.finally(done);
+}
 
 // Dillion pushes one of them off the shelf. Slowly. He looks at you the whole time.
 const dillion = $('#dillion'), cat = $('img', dillion);

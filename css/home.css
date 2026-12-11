@@ -252,6 +252,7 @@ html:not(.js) .ledge+.shelf{margin-top:2rem}
 .shade{position:absolute;left:8%;right:8%;bottom:-2%;height:13%;background:#0005;border-radius:50%}
 .worn,.held{position:absolute;inset:0}
 .worn img,.held img{position:absolute;max-width:none;height:auto;translate:-50% -50%}
+.wheek{position:fixed;z-index:61;left:0;top:0;pointer-events:none;font:900 clamp(2rem,3.4vw,3.4rem)/1 var(--sign);color:#FFF6DC;-webkit-text-stroke:10px var(--bark);paint-order:stroke fill;white-space:nowrap}
 .fly{position:fixed;z-index:60;left:0;top:0;pointer-events:none;max-width:none}
 .trail{display:none}
 @media print{.me,.trail,.kevin{display:none}}

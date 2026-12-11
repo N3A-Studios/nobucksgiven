@@ -598,7 +598,40 @@ kevin.addEventListener('click', () => {
 });
 
 // not at the end of the page
-new IntersectionObserver(list => { hush = list.at(-1).isIntersecting; if (hush) { floating = false; if (!kevin.hidden) goHome(); } }).observe($('.for'));
+new IntersectionObserver(list => { hush = list.at(-1).isIntersecting; if (hush) { floating = false; if (!kevin.hidden) goHome(); } showMap(); }).observe($('.for'));
+
+/* ------------------------------------------------ the crayon map: where you have been is drawn in */
+const map = $('#map'), bigmap = $('#bigmap');
+// id, name, the dot, its color, where its name goes and which way it reads
+const PLACES = [['meadow', 'The Meadow', 48, 146, '#8CB84C', 48, 172, 'middle'], ['cornfield', 'The Cornfield', 86, 116, '#D7A84F', 100, 121, 'start'], ['swamp', 'The Swamp', 50, 82, '#6B5A24', 50, 106, 'middle'], ['ridge', 'Snowy Ridge', 84, 46, '#E4F1F8', 84, 30, 'middle'],
+  ['suburbs', 'The Suburbs', 128, 66, '#5E8A2E', 128, 90, 'middle'], ['megamart', 'The Mega-Mart', 150, 106, '#8A8A8E', 150, 130, 'middle'], ['fair', 'The County Fair', 112, 150, '#9C7A52', 112, 174, 'middle'], ['moon', 'The Moon', 162, 48, '#C9C4BE', 150, 52, 'end']];
+const NS = 'http://www.w3.org/2000/svg';
+function drawMap(svg, big) {
+  const pts = PLACES.slice(0, 7).map(p => p[2] + ' ' + p[3]).join(' L');
+  svg.innerHTML = `<circle class="paper" cx="100" cy="100" r="94"/><path class="trail-line" d="M${pts}"/><path class="bus-line" d="M112 150 Q186 130 162 48"/>` +
+    PLACES.map(([id, name, x, y, c, tx, ty, anchor]) => (big ? `<a href="#${id}">` : '') + `<g class="spot" data-at="${id}"><circle cx="${x}" cy="${y}" r="${big ? 9 : 8}" fill="${c}"/><text x="${tx}" y="${ty}" text-anchor="${anchor}">${name}</text></g>` + (big ? '</a>' : '')).join('') +
+    `<path class="me-leaf" d="M-9 7C-10-5-2-13 12-12c1 12-7 19-21 19Z" fill="#6DB33A" stroke="#2B160A" stroke-width="2.5"/>`;
+}
+drawMap($('svg', map)); drawMap($('svg', bigmap), true);
+const placeEls = PLACES.map(p => document.getElementById(p[0])), been = new Set(['meadow']);
+let onTop = true;
+function whereAmI() {
+  const y = scrollY + innerHeight * .5;
+  let i = 0; while (i < placeEls.length - 1 && placeEls[i + 1].offsetTop <= y) i++;
+  const a = placeEls[i], b = placeEls[i + 1], f = b ? Math.min(1, (y - a.offsetTop) / (b.offsetTop - a.offsetTop)) : 0;
+  been.add(PLACES[i][0]);
+  const [x0, y0] = [PLACES[i][2], PLACES[i][3]], [x1, y1] = b && i < 6 ? [PLACES[i + 1][2], PLACES[i + 1][3]] : [x0, y0];
+  for (const svg of [$('svg', map), $('svg', bigmap)]) {
+    $('.me-leaf', svg).setAttribute('transform', `translate(${x0 + (x1 - x0) * f} ${y0 + (y1 - y0) * f - 14}) rotate(${-20 + f * 40})`);
+    $$('.spot', svg).forEach(s => s.classList.toggle('seen', been.has(s.dataset.at)));
+  }
+}
+map.hidden = false;
+const showMap = () => map.classList.toggle('on', !onTop && !hush);
+new IntersectionObserver(list => { onTop = list.at(-1).isIntersecting; showMap(); }, { rootMargin: '0px 0px -40% 0px' }).observe(meadow);
+addEventListener('scroll', whereAmI, { passive: true }); whereAmI();
+map.addEventListener('click', () => { whereAmI(); bigmap.showModal(); });
+bigmap.addEventListener('click', e => { if (e.target === bigmap) bigmap.close(); const a = e.target.closest('a'); if (a) bigmap.close(); });
 
 /* ------------------------------------------------ go */
 small.addEventListener('change', strip); strip(); walk(0);

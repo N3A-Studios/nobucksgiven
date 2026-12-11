@@ -105,7 +105,7 @@
       <div class="packet" aria-live="polite"><img src="img/bush.webp" width="420" height="344" alt=""><div><p class="what">Boxwood</p><p class="plus">A bush. Has a rock. Has had it.</p><p class="minus">None. You’re perfect.</p><p class="how">You start as this.</p></div></div>
     </div>
     <div class="picnic"><button type="button" id="basket" aria-label="Open the picnic basket"><img src="img/basket.webp" width="300" height="278" alt="" loading="lazy"></button><div class="tyson" aria-hidden="true" hidden><img src="img/tyson_run.webp" width="420" height="333" alt="" loading="lazy"></div></div>
-    <img class="litter" data-junk="traffic_cone" src="img/junk/traffic_cone.webp" width="168" height="200" alt="" style="right:34%;bottom:26%" loading="lazy">
+    <img class="litter" data-junk="traffic_cone" src="img/junk/traffic_cone.webp" width="168" height="200" alt="" style="right:30%;bottom:6%" loading="lazy">
   </div>
 </section>
 
@@ -319,6 +319,10 @@
   </div>
 </section>
 </main>
+
+<!-- The crayon map of the trip, as in the game: small in the corner, big when pressed. -->
+<button type="button" class="map" id="map" aria-label="Open the map" hidden><svg viewBox="0 0 200 200" aria-hidden="true"></svg></button>
+<dialog class="bigmap" id="bigmap" aria-label="Map of the trip"><svg viewBox="0 0 200 200"></svg><form method="dialog"><button class="arrow alt">Close the map</button></form></dialog>
 
 <!-- The visitor. -->
 <div class="trail" aria-hidden="true"><i class="rim"></i><i class="hill"></i></div>

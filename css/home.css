@@ -48,6 +48,11 @@ span.sc b{position:absolute;font:900 1em/1 var(--sign);white-space:nowrap;transl
 .post::before{border-width:4px}
 .post::after{content:"";position:absolute;z-index:-2;left:calc(50% - 7px);top:80%;width:15px;height:1.5em;background:var(--plank2);border:4px solid var(--bark);border-top:0}
 
+/* what the jukebox plays here: a jukebox's title strip */
+.tune{display:table;margin:-1.5rem 0 1.6rem;padding:.2em .8em .25em;background:#FFFDF5;color:var(--bark);border:3px solid var(--bark);border-top:7px solid #D93B3B;font-size:.9rem;font-weight:700;rotate:.8deg;position:relative;z-index:2}
+.title .tune{margin:.7em 0 0;rotate:-.8deg}
+.card .tune,.space .tune{margin:1rem 0 0}
+
 /* ---------- 1. The Meadow ---------- */
 .meadow{--g:none;--base:#8CB84C;height:100vh;height:100svh;min-height:660px;max-height:1500px;overflow:hidden;--hz:44%;color:var(--bark)}
 .sky{position:absolute;left:0;right:0;top:0;height:calc(var(--hz) + 14px);overflow:hidden;container-type:size;background:var(--apricot)}
@@ -80,6 +85,12 @@ span.sc b{position:absolute;font:900 1em/1 var(--sign);white-space:nowrap;transl
 .hint button:focus{opacity:1}
 html:not(.js) .hint{display:none}
 .js .meadow{cursor:crosshair}
+.stump{position:absolute;z-index:4;left:calc(var(--side) + min(21rem,60vw) + 4vw);bottom:calc(var(--eh)*1.5 + 2vw);width:clamp(76px,7vw,130px);transform-origin:50% 100%}
+.stump img{width:100%}
+.stump:hover img{animation:wiggle .4s}
+@keyframes wiggle{30%{transform:rotate(-4deg)}70%{transform:rotate(3deg)}}
+html:not(.js) .stump{display:none}
+.whee{position:fixed;z-index:61;left:0;top:0;pointer-events:none;font:900 clamp(2.4rem,4vw,4rem)/1 var(--sign);color:#FFD23E;-webkit-text-stroke:11px var(--bark);paint-order:stroke fill;white-space:nowrap}
 
 /* ---------- 2. The Cornfield ---------- */
 .plank{padding:clamp(1.5rem,3vw,3rem) clamp(1.4rem,3.4vw,3.6rem) clamp(1.6rem,3vw,3rem);max-width:60rem}
@@ -314,6 +325,7 @@ html:not(.js) .ledge+.shelf{margin-top:2rem}
   .far:nth-of-type(n+3):nth-of-type(-n+4){display:none}
   .hint{bottom:calc(var(--eh)*1.35 + 9rem);left:auto;right:16px;width:auto;max-width:12.5rem;padding:.8rem 1.1rem}
   .hint::after{height:3rem}
+  .stump{left:18px;bottom:calc(var(--eh)*1.35 + 4.5rem);width:70px}
   .space{--fade:#0f1126a8;--g:url(../img/sky_moon_s.webp)}
   .earth{right:-4vw;top:-2vw}
   .space h2{padding-top:26vw}

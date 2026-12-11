@@ -217,7 +217,7 @@ function graze(dt) {
   return !still || deer.some(d => d.wait > 0);
 }
 const SAID = {
-  1: 'Bonked: 1. How did that feel?', 5: 'Bonked: 5. They’ve noticed.', 10: 'Bonked: 10. There’s a group chat about you now.',
+  1: 'Bonked: 1. How did that feel?', 3: 'Bonked: 3. Now try the stump.', 5: 'Bonked: 5. They’ve noticed.', 10: 'Bonked: 10. There’s a group chat about you now.',
   15: 'Bonked: 15. The moose has been told.', 25: 'Bonked: 25. One of them is named Kevin. He saw.', 40: 'Bonked: 40. You’re a bush with a reputation.',
   50: 'Bonked: 50. A nature show called. They’d like you to stop.', 75: 'Bonked: 75. Is your boss in the room?', 100: 'Bonked: 100. There’s a whole page down there, you know.',
   150: 'Bonked: 150. It’s just you and the deer now.', 200: 'Bonked: 200. Fine. You’ve won the top of the page.',
@@ -272,6 +272,27 @@ meadow.addEventListener('click', e => {
     if (dx < d.h * .5 + room && dy < d.h * .5 + room && dx + dy < far) { best = d; far = dx + dy; }
   }
   throwAt(x, y, best);
+});
+// the bouncy stump: up you go. Falling never hurts, and whoever you land on is bonked.
+const stump = $('#stump'), stumpPic = $('img', stump);
+stump.addEventListener('click', async () => {
+  if (stump.dataset.busy) return;
+  stump.dataset.busy = 1;
+  stumpPic.src = 'img/bouncy_stump_squash.webp'; await wait(170); stumpPic.src = 'img/bouncy_stump_pop.webp';
+  if (!still) {
+    const c = middle(swell), word = document.createElement('b');
+    word.className = 'whee'; word.textContent = 'WHEEEE!'; document.body.append(word);
+    word.animate([{ transform: `translate(${c.x}px,${c.y - 80}px) translate(-50%,-50%) scale(.4)`, opacity: 0 }, { transform: `translate(${c.x - 60}px,${c.y - innerHeight * .42}px) translate(-50%,-50%) rotate(-8deg)`, opacity: 1, offset: .45 }, { transform: `translate(${c.x - 80}px,${c.y - innerHeight * .46}px) translate(-50%,-50%) rotate(-8deg)`, opacity: 0 }], 1300).finished.finally(() => word.remove());
+    bod.animate([{ rotate: '0deg' }, { rotate: '-360deg' }], { duration: 900, easing: 'ease-in-out' });
+    await me.animate([{ translate: '0 0' }, { translate: '0 -48vh', offset: .45, easing: 'ease-in' }, { translate: '0 0' }], { duration: 1150, easing: 'cubic-bezier(.2,.6,.4,1)' }).finished;
+  }
+  stumpPic.src = 'img/bouncy_stump.webp';
+  if (onMeadow) {
+    const f = field.getBoundingClientRect(), c = middle(swell), x = c.x - f.left;
+    deer.filter(d => d.state === 'run' && !(d.wait > 0) && Math.abs(d.x - x) < W * .3 && d.y > H * .25).forEach(bonk);
+    run(graze);
+  }
+  delete stump.dataset.busy;
 });
 $('#throw').addEventListener('click', () => {
   const up = deer.filter(d => d.state === 'run' && !(d.wait > 0) && d.y < H + d.h * .3).sort((a, b) => b.g - a.g)[0];

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Bucks Given: you're a bush, and you've had enough</title>
+<meta name="description" content="You're a bush. The deer want to eat you. Throw rocks, wear garbage, befriend three goats. A hand-drawn game coming to Steam and Android in 2027.">
+<meta name="theme-color" content="#F6B06A">
+<link rel="canonical" href="https://chrisdfennell.github.io/nobucksgiven/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="No Bucks Given">
+<meta property="og:title" content="No Bucks Given">
+<meta property="og:description" content="You're a bush. The deer want to eat you. You've had enough. Coming to Steam and Android in 2027.">
+<meta property="og:url" content="https://chrisdfennell.github.io/nobucksgiven/">
+<meta property="og:image" content="https://chrisdfennell.github.io/nobucksgiven/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An angry bush wearing a traffic cone, a tire and a toilet seat, running from a herd of deer with three goats and two dogs">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/home.js" defer></script>
+</head>
+<body class="home">
+
+<!-- Shapes used all over: a wobbly crayon edge, the leaf, the prize ribbon. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+  <filter id="wood" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".006 .03" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
+  <filter id="ripped" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="2"/><feDisplacementMap in="SourceGraphic" scale="13"/></filter>
+  <symbol id="face" viewBox="0 0 420 344"><g fill="#fff" stroke="#2B160A" stroke-width="9"><circle cx="163" cy="158" r="43"/><circle cx="257" cy="158" r="43"/></g><g fill="#2B160A"><circle cx="163" cy="160" r="15"/><circle cx="257" cy="160" r="15"/></g><g fill="none" stroke="#2B160A" stroke-width="20" stroke-linecap="round"><path d="M108 92 196 126"/><path d="M312 92 224 126"/></g><path d="M160 250q50-32 100 0l-6 18q-44-22-88 0Z" fill="#fff" stroke="#2B160A" stroke-width="8" stroke-linejoin="round"/><path d="M186 238v20M210 234v20M234 238v20" stroke="#2B160A" stroke-width="5"/></symbol>
+  <symbol id="leaf" viewBox="0 0 60 50"><path d="M4 46C2 20 18 3 56 4c2 26-14 42-40 36Z" fill="#6DB33A" stroke="#2B160A" stroke-width="4" stroke-linejoin="round"/><path d="M5 45C18 30 30 20 44 14" fill="none" stroke="#2B160A" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="ribbon" viewBox="0 0 100 150"><path d="M30 78 18 146l22-14 10 16 10-16 22 14-12-68Z" fill="var(--rb)" stroke="#2B160A" stroke-width="5" stroke-linejoin="round"/><path d="M50 3l11 8 13-3 6 12 13 4-1 14 8 11-8 11 1 14-13 4-6 12-13-3-11 8-11-8-13 3-6-12-13-4 1-14-8-11 8-11-1-14 13-4 6-12 13 3Z" fill="var(--rb)" stroke="#2B160A" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="49" r="27" fill="#FFF8E6" stroke="#2B160A" stroke-width="4"/></symbol>
+</svg>
+
+<a class="skip" href="#cornfield">Skip the deer</a>
+
+<main>
+
+<!-- ===================== 1. The Meadow: playable ===================== -->
+<header class="place meadow near" id="meadow">
+  <div class="sky" aria-hidden="true"><div class="paint"><img class="sarge" src="img/sarge_guard.webp" width="166" height="180" alt=""></div></div>
+  <div class="field" aria-hidden="true">
+    <div class="woods"></div><div class="grass"></div>
+    <img class="far" style="--x:57%;--h:118px;--y:20px" src="img/tree2.webp" width="423" height="560" alt="">
+    <img class="far" style="--x:61%;--h:82px;--y:12px" src="img/tree1.webp" width="250" height="560" alt="">
+    <img class="far" style="--x:93%;--h:150px;--y:26px" src="img/tree1.webp" width="250" height="560" alt="">
+    <img class="far" style="--x:98%;--h:190px;--y:40px" src="img/tree2.webp" width="423" height="560" alt="">
+    <img class="far" style="--x:3%;--h:110px;--y:22px" src="img/tree1.webp" width="250" height="560" alt="">
+    <div class="herd">
+      <img src="img/doe.webp" width="395" height="420" alt="" style="left:58%;top:38%;width:110px">
+      <img src="img/buck.webp" width="353" height="420" alt="" style="left:72%;top:26%;width:90px">
+      <img src="img/fawn.webp" width="420" height="357" alt="" style="left:47%;top:52%;width:90px">
+    </div>
+  </div>
+  <nav class="top" aria-label="Site"><a href="press/">Press kit</a></nav>
+  <div class="title">
+    <h1><img class="logo" src="img/logo.webp" width="900" height="357" alt="No Bucks Given" fetchpriority="high"></h1>
+    <div>
+    <p class="pitch">You’re a bush. <br>The deer want to eat you. <br>You’ve had enough.</p>
+    <p class="when">Coming to Steam and Android in 2027.</p>
+    <!-- STORE LINKS GO HERE, once the Steam and Google Play pages are public:
+    <p class="stores"><a href="">Wishlist on Steam</a> <a href="">Pre-register on Google Play</a></p> -->
+    </div>
+  </div>
+  <div class="board hint">
+    <p id="bonks" aria-live="polite">Go on. Click a deer.</p>
+    <button type="button" id="throw">Throw a rock</button>
+  </div>
+</header>
+
+<!-- ===================== 2. The Cornfield ===================== -->
+<section class="place corn" id="cornfield" aria-labelledby="h-corn">
+  <div class="edge" aria-hidden="true">
+    <div class="back">
+      <img class="sc" style="--x:2%;--h:1.15" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc" style="--x:13%;--h:1" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc flip" style="--x:50%;--h:.95" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc" style="--x:61%;--h:1.2" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc flip" style="--x:73%;--h:1.05" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc" style="--x:97%;--h:1.25" src="img/corn.webp" width="396" height="440" alt="" loading="lazy">
+    </div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:31%;--h:1.35" src="img/scarecrow.webp" width="464" height="500" alt="" loading="lazy"><img class="sc" style="--x:80%;--h:.62" src="img/cow.webp" width="420" height="280" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <p class="post">The Cornfield</p>
+    <div class="board plank">
+      <h2 id="h-corn">Start as a bush. End as a problem.</h2>
+      <p>You begin with five leaves and a rock. Fifteen minutes later you’re wearing six tires, four toilet seats and a lawn flamingo, there are bees, and three hundred deer are having the worst day of their lives. Nobody dies. They just go think about what they did.</p>
+    </div>
+    <ul class="grow">
+      <li><span class="bushlet" data-wear=""><img src="img/bush.webp" width="420" height="344" alt="A plain bush" loading="lazy"><svg class="face" aria-hidden="true"><use href="#face"/></svg></span><b class="stake">Minute 1</b></li>
+      <li><span class="bushlet" data-wear="traffic_cone toilet_seat single_sock duct_tape"><img src="img/bush.webp" width="420" height="344" alt="The same bush, wearing a traffic cone, a toilet seat, a sock and some duct tape" loading="lazy"><svg class="face" aria-hidden="true"><use href="#face"/></svg></span><b class="stake">Minute 5</b></li>
+      <li><span class="bushlet" data-wear="traffic_cone spare_tire toilet_seat flamingo microwave half_brick spare_tire garden_hose stolen_gnome shopping_cart toilet_seat yard_sign old_tv whoopee_cushion spare_tire jumper_cables trophy toilet_seat"><img src="img/bush.webp" width="420" height="344" alt="The same bush, twice the size, buried under tires, toilet seats, a flamingo and a television" loading="lazy"><svg class="face" aria-hidden="true"><use href="#face"/></svg></span><b class="stake">Minute 15</b></li>
+    </ul>
+    <img class="litter" data-junk="traffic_cone" src="img/junk/traffic_cone.webp" width="168" height="200" alt="" style="right:34%;bottom:26%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 3. The Swamp: the dumpster ===================== -->
+<section class="place swamp" id="swamp" aria-labelledby="h-swamp">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><img class="sc" style="--x:8%;--h:1.75" src="img/tree_swamp.webp" width="540" height="521" alt="" loading="lazy"><img class="sc flip" style="--x:66%;--h:1.35" src="img/tree_swamp.webp" width="540" height="521" alt="" loading="lazy"><img class="sc" style="--x:93%;--h:1.8" src="img/tree_swamp.webp" width="540" height="521" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:27%;--h:.72" src="img/cattail.webp" width="440" height="415" alt="" loading="lazy"><img class="sc flip" style="--x:56%;--h:.6" src="img/cattail.webp" width="440" height="415" alt="" loading="lazy"><img class="sc" style="--x:79%;--h:.8" src="img/cattail.webp" width="440" height="415" alt="" loading="lazy"></div>
+  </div>
+  <img class="puddle" src="img/pond.webp" width="640" height="345" alt="" loading="lazy">
+  <div class="in dive">
+    <div class="bin">
+      <button type="button" id="dumpster" aria-label="Open the dumpster">
+        <img class="shut" src="img/dumpster.webp" width="560" height="434" alt="" loading="lazy"><img class="open" src="img/dumpster_open.webp" width="559" height="560" alt="" loading="lazy">
+      </button>
+      <p class="stencil js-only">Press it.</p>
+    </div>
+    <div class="card rip">
+      <p class="post in-rip">The Swamp</p>
+      <h2 id="h-swamp">Wear the garbage.</h2>
+      <p>Raccoons run the dumpsters. Inside are 26 kinds of junk, from Common to HOLY TRASH. It all sticks to your bush and it all stacks. Forever. We took the brakes off.</p>
+      <div class="found" id="found" data-rarity="1" aria-live="polite">
+        <div class="pic"><img src="img/junk/toilet_seat.webp" width="180" height="200" alt="" loading="lazy"></div>
+        <div><p class="what">Toilet Seat</p><p class="joke">Left up. In space. Around you.</p><p class="rare">Rare</p></div>
+      </div>
+      <p class="wearing" id="wearing">Out of a hundred: 62 Common, 26 Rare, 10 Suspiciously Nice, 2 HOLY TRASH.</p>
+    </div>
+    <img class="litter" data-junk="toilet_seat" src="img/junk/toilet_seat.webp" width="180" height="200" alt="" style="right:4%;bottom:-6%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 4. Snowy Ridge: the lineup ===================== -->
+<section class="place snow" id="ridge" aria-labelledby="h-snow">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><img class="sc" style="--x:5%;--h:1.5" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"><img class="sc" style="--x:14%;--h:1.15" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"><img class="sc" style="--x:45%;--h:1.2" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"><img class="sc" style="--x:66%;--h:1.05" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"><img class="sc" style="--x:88%;--h:1.6" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:24%;--h:.95" src="img/snowman.webp" width="465" height="560" alt="" loading="lazy"><img class="sc" style="--x:75%;--h:.95" src="img/cabin.webp" width="560" height="411" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <p class="post">Snowy Ridge</p>
+    <div class="lineup">
+      <div class="room">
+        <h2 id="h-snow">The usual suspects</h2>
+        <p class="lead js-only">Pick one and read the charge. And keep an eye on the one on the end.</p>
+      </div>
+      <div class="wall" data-from="1">
+        <button type="button" style="--ft:2.7" data-who="fawn"><img src="img/fawn.webp" width="420" height="357" alt="" loading="lazy"><span>Fawn</span></button>
+        <button type="button" style="--ft:2.5" data-who="goose"><img src="img/goose.webp" width="420" height="308" alt="" loading="lazy"><span>Goose</span></button>
+        <button type="button" style="--ft:2.1" data-who="porcupine"><img src="img/porcupine.webp" width="420" height="342" alt="" loading="lazy"><span>Porcupine</span></button>
+        <button type="button" style="--ft:2.9" data-who="bandit"><img src="img/bandit.webp" width="392" height="420" alt="" loading="lazy"><span>Bandit</span></button>
+        <button type="button" style="--ft:2.6" data-who="beaver"><img src="img/beaver.webp" width="420" height="410" alt="" loading="lazy"><span>Beaver</span></button>
+      </div>
+      <div class="wall">
+        <button type="button" style="--ft:1.9" data-who="bunny"><img src="img/bunny.webp" width="420" height="367" alt="" loading="lazy"><span>Dust bunny</span></button>
+        <button type="button" style="--ft:5" data-who="bearnice"><img src="img/bearnice.webp" width="420" height="370" alt="" loading="lazy"><span>Bearnice</span></button>
+        <button type="button" style="--ft:6.4" data-who="wolf"><img src="img/wolf.webp" width="393" height="420" alt="" loading="lazy"><span>Wherewolf</span></button>
+      </div>
+    </div>
+    <div class="charges" aria-live="polite">
+      <article class="charge on" id="c-goose"><h3>The goose</h3><p><b>Charge:</b> assault from above. Its shadow stops on you first. That’s the courtesy warning.</p><p><b>Your move:</b> step off the shadow.</p></article>
+      <article class="charge" id="c-fawn"><h3>The fawns</h3><p><b>Charge:</b> disorderly cuteness, in packs of eight. Each one is somebody’s baby. That’s how they get you.</p><p><b>Your move:</b> one good splash.</p></article>
+      <article class="charge" id="c-porcupine"><h3>The porcupine</h3><p><b>Charge:</b> littering, with quills. All of them. At once. Right at you.</p><p><b>Your move:</b> bonk it from way over there.</p></article>
+      <article class="charge" id="c-bandit"><h3>The raccoon bandit</h3><p><b>Charge:</b> grand theft acorn. Takes yours off the ground and runs. Has cousins in retail.</p><p><b>Your move:</b> catch him. He pays double.</p></article>
+      <article class="charge" id="c-beaver"><h3>The beaver</h3><p><b>Charge:</b> reckless logging. Wears a hard hat, so at least somebody here cares about safety.</p><p><b>Your move:</b> don’t stand where you’re standing.</p></article>
+      <article class="charge" id="c-bunny"><h3>The dust bunny</h3><p><b>Charge:</b> allergens with intent. Hops in, goes poof, and now you’re slow and sneezing.</p><p><b>Your move:</b> shoot early. Vacuum later.</p></article>
+      <article class="charge" id="c-bearnice"><h3>Bearnice</h3><p><b>Charge:</b> mistaken identity. She thinks you’re a blueberry bush. Nobody has the heart to tell her.</p><p><b>Your move:</b> run. She gets tired after ten seconds. You’d better not.</p></article>
+      <article class="charge" id="c-wolf"><h3>The wherewolf</h3><p><b>Charge:</b> loitering. Only moves when you aren’t looking. Says it’s been standing there the whole time.</p><p><b>Your move:</b> look at it. No, really. Keep looking.</p></article>
+    </div>
+    <img class="litter" data-junk="spare_tire" src="img/junk/spare_tire.webp" width="171" height="200" alt="" style="right:6%;bottom:2%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 5. The Suburbs: two flyers ===================== -->
+<section class="place lawn" id="suburbs" aria-labelledby="h-lawn">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><img class="sc" style="--x:13%;--h:1.0" src="img/house.webp" width="560" height="356" alt="" loading="lazy"><img class="sc" style="--x:38%;--h:1.0" src="img/house.webp" width="560" height="356" alt="" loading="lazy"><img class="sc" style="--x:63%;--h:1.0" src="img/house.webp" width="560" height="356" alt="" loading="lazy"><img class="sc" style="--x:88%;--h:1.0" src="img/house.webp" width="560" height="356" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:25%;--h:.7" src="img/mailbox.webp" width="406" height="560" alt="" loading="lazy"><img class="sc" style="--x:74%;--h:.62" src="img/trampoline.webp" width="560" height="335" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <p class="post">The Suburbs</p>
+    <h2 id="h-lawn" class="sr">Two flyers on a fence</h2>
+    <div class="fence">
+      <div class="flyer wanted">
+        <h3>Wanted</h3>
+        <div class="mug"><img src="img/buck.webp" width="353" height="420" alt="A buck with a very pleased look and a leaf on one antler" loading="lazy"><svg class="aleaf"><use href="#leaf"/></svg></div>
+        <p class="name">Kevin</p>
+        <p class="seen">Last seen wearing your leaf.</p>
+        <p>Whoever takes your last leaf gets a name, a grudge and a spot in your next run. This one named the leaf, too. He named it Leaf.</p>
+        <p>Reward: one leaf, slightly used.</p>
+      </div>
+      <div class="flyer hoa">
+        <img class="deb" src="img/deborah.webp" width="289" height="420" alt="Deborah, a doe with reading glasses and a clipboard, pointing at you" loading="lazy">
+        <h3>Notice of violation</h3>
+        <p>From: Deborah, Homeowners Association<br>To: the bush in the corner. Yes, you.</p>
+        <ul class="boxes">
+          <li data-box="bonk"><span>Bonking deer during quiet hours</span></li>
+          <li data-box="junk"><span>Wearing refuse in public view</span></li>
+          <li data-box="bin"><span>Opening a dumpster without a permit</span></li>
+          <li data-box="kevin"><span>Encouraging Kevin</span></li>
+          <li data-box="goat"><span>Being within earshot of a goat</span></li>
+          <li class="yes"><span>Exceeding the approved shrub height</span></li>
+        </ul>
+        <p class="fine">You have ten seconds to comply. Do not reply to this notice. Deborah will know.</p>
+        <p class="sig">Deborah</p>
+      </div>
+    </div>
+    <img class="litter" data-junk="flamingo" src="img/junk/flamingo.webp" width="138" height="200" alt="" style="left:-1%;bottom:-13%" loading="lazy">
+    <img class="litter" data-junk="stolen_gnome" src="img/junk/stolen_gnome.webp" width="146" height="200" alt="" style="right:8%;bottom:-12%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 6. The Mega-Mart: four branches ===================== -->
+<section class="place asphalt" id="megamart" aria-labelledby="h-mart">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><span class="sc mart" style="--x:30%;--h:1.15"><img src="img/mega_mart.webp" width="560" height="257" loading="lazy" alt=""><b>MEGA-MART</b></span><img class="sc" style="--x:72%;--h:1.7" src="img/light_pole.webp" width="351" height="560" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:8%;--h:.62" src="img/car.webp" width="560" height="247" alt="" loading="lazy"><img class="sc" style="--x:58%;--h:.75" src="img/cart_corral.webp" width="440" height="267" alt="" loading="lazy"><img class="sc flip" style="--x:88%;--h:.66" src="img/car.webp" width="560" height="247" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <p class="post">The Mega-Mart Parking Lot</p>
+    <h2 id="h-mart">You have four branches.</h2>
+    <p class="lead">So, four weapons. Choose like your leaves depend on it. <span class="js-only">Go on, put some on.</span></p>
+    <div class="shelf" id="shelf">
+      <button type="button" data-w="vm_rock"><img src="img/vm_rock.webp" width="216" height="300" alt="" loading="lazy"><b>Rock</b><span>Free. It was on the ground.</span></button>
+      <button type="button" data-w="vm_slingshot"><img src="img/vm_slingshot.webp" width="300" height="212" alt="" loading="lazy"><b>Slingshot</b><span>One shoelace</span></button>
+      <button type="button" data-w="vm_crossbow"><img src="img/vm_crossbow.webp" width="300" height="229" alt="" loading="lazy"><b>Plunger Crossbow</b><span>Used. Don’t ask.</span></button>
+      <button type="button" data-w="vm_fireworks"><img src="img/vm_fireworks.webp" width="228" height="300" alt="" loading="lazy"><b>Fireworks</b><span>Not legal here</span></button>
+      <button type="button" data-w="vm_potato"><img src="img/vm_potato.webp" width="300" height="284" alt="" loading="lazy"><b>Potato Cannon</b><span>Potato sold separately</span></button>
+      <button type="button" data-w="vm_launcher"><img src="img/vm_launcher.webp" width="300" height="215" alt="" loading="lazy"><b>Rocket Launcher</b><span>Ask a manager</span></button>
+      <button type="button" data-w="w_gnome"><img src="img/w_gnome.webp" width="300" height="285" alt="" loading="lazy"><b>Garden Gnome</b><span>Comes back on his own</span></button>
+      <button type="button" data-w="w_leaf_blower"><img src="img/w_leaf_blower.webp" width="300" height="163" alt="" loading="lazy"><b>Leaf Blower</b><span>Returned twice</span></button>
+      <button type="button" data-w="w_skunk"><img src="img/w_skunk.webp" width="300" height="279" alt="" loading="lazy"><b>Skunk</b><span>No refunds</span></button>
+      <button type="button" data-w="w_chicken"><img src="img/w_chicken.webp" width="300" height="193" alt="" loading="lazy"><b>Rubber Chicken</b><span>Final sale</span></button>
+    </div>
+    <p class="pa js-only" id="branches" aria-live="polite">Trash has no limit, though. Trash never has a limit.</p>
+    <img class="litter" data-junk="shopping_cart" src="img/junk/shopping_cart.webp" width="195" height="200" alt="" style="left:44%;bottom:-14%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 7. The County Fair: three real goats ===================== -->
+<section class="place fair" id="fair" aria-labelledby="h-fair">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><img class="sc" style="--x:16%;--h:1.2" src="img/tent.webp" width="560" height="406" alt="" loading="lazy"><img class="sc" style="--x:50%;--h:2.1" src="img/ferris_wheel.webp" width="491" height="560" alt="" loading="lazy"><img class="sc flip" style="--x:90%;--h:1.35" src="img/tent.webp" width="560" height="406" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><span class="sc booth" style="--x:33%;--h:.95"><img src="img/ticket_booth.webp" width="440" height="412" loading="lazy" alt=""><b>Tickets</b></span><img class="sc" style="--x:72%;--h:.85" src="img/prize_pig.webp" width="560" height="448" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <svg class="lights" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q150 120 300 40T600 40T900 40T1200 8" fill="none" stroke="#2B160A" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
+    <p class="post">The County Fair</p>
+    <h2 id="h-fair">Three real goats</h2>
+    <p class="lead">Buttercup, Cookie and Tater Tot are real goats with real names and no manners. In the game they headbutt on your behalf. Sometimes they nibble on you. They’re goats.</p>
+    <div class="goats">
+      <button type="button" data-goat="1" style="--rb:#2F7FD6"><img src="img/goat_buttercup.webp" width="560" height="454" alt="" loading="lazy"><svg class="rb" aria-hidden="true"><use href="#ribbon"/></svg><b>Buttercup</b><span>First place in eating you</span></button>
+      <button type="button" data-goat="2" style="--rb:#D93B3B"><img src="img/goat_cookie.webp" width="560" height="460" alt="" loading="lazy"><svg class="rb" aria-hidden="true"><use href="#ribbon"/></svg><b>Cookie</b><span>Most surprised, every time</span></button>
+      <button type="button" data-goat="3" style="--rb:#F2B91D"><img src="img/goat_tatertot.webp" width="560" height="471" alt="" loading="lazy"><svg class="rb" aria-hidden="true"><use href="#ribbon"/></svg><b>Tater Tot</b><span>Least sorry</span></button>
+    </div>
+    <p class="aside js-only">Press a goat. Maybe turn it down first.</p>
+    <h3 class="too">And two real dogs</h3>
+    <p class="lead">Ava brings back an acorn, every time. Baxter only ever brings back Lamby.</p>
+    <div class="dogs">
+      <button type="button" data-dog="ava"><img src="img/ava_sit.webp" width="390" height="420" alt="" loading="lazy"><b>Ava</b></button>
+      <button type="button" data-dog="baxter"><img src="img/baxter_run.webp" width="440" height="277" alt="" loading="lazy"><b>Baxter</b></button>
+    </div>
+    <img class="litter" data-junk="coupons" src="img/junk/coupons.webp" width="200" height="188" alt="" style="left:2%;bottom:-10%" loading="lazy">
+    <img class="litter" data-junk="garden_hose" src="img/junk/garden_hose.webp" width="200" height="161" alt="" style="right:26%;bottom:-12%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 8. The Moon ===================== -->
+<section class="place space" id="moon" aria-labelledby="h-moon">
+  <div class="edge" aria-hidden="true"><i class="rim"></i><i class="hill"></i></div>
+  <img class="earth" src="img/earth.webp" width="560" height="560" alt="The Earth, looking worried about you" loading="lazy">
+  <div class="in">
+    <h2 id="h-moon">How did you get to the Moon?</h2>
+    <p class="bus">Wrong bus.</p>
+    <p class="lead">That’s the whole explanation. Up here your hops are huge, your rocks keep going, and the deer wear fishbowls. It’s the last of eight places, and the Earth would like you to come home.</p>
+    <p class="lead">No Bucks Given comes to Steam and Android in 2027.</p>
+    <p class="go"><a class="arrow" href="https://github.com/chrisdfennell/nobucksgiven">Follow along on GitHub</a> <a class="arrow alt" href="press/">Get the press kit</a></p>
+    <img class="jump" src="img/moon_cow.webp" width="560" height="322" alt="" loading="lazy">
+    <img class="litter" data-junk="old_tv" src="img/junk/old_tv.webp" width="197" height="200" alt="" style="right:8%;bottom:4%" loading="lazy">
+  </div>
+  <div class="place lunar">
+    <div class="edge" aria-hidden="true">
+      <div class="back"><img class="sc" style="--x:60%;--h:1.5" src="img/moon_lander.webp" width="560" height="518" alt="" loading="lazy"></div>
+      <i class="rim"></i><i class="hill"></i>
+      <div class="front"><img class="sc" style="--x:27%;--h:.95" src="img/doe_moon.webp" width="560" height="475" alt="" loading="lazy"><img class="sc" style="--x:8%;--h:.5" src="img/crater.webp" width="560" height="231" alt="" loading="lazy"></div>
+    </div>
+    <footer class="foot"><div class="board plaque">
+      <p class="who">Fennell Presents</p>
+      <p>Made with Godot, three goats and poor judgment. The goat bleats are “Goat bleating” by papimre on Freesound (CC0). The art was made with generative AI tools, then picked and edited by hand.</p>
+      <nav aria-label="Footer"><a href="press/">Press kit</a> <a href="support/">Support</a> <a href="privacy/">Privacy</a> <a href="terms/">Terms</a> <a href="credits/">Credits</a> <a href="https://github.com/chrisdfennell/nobucksgiven">GitHub</a></nav>
+      <p class="c">© 2026 Fennell Presents</p>
+    </div>
+      <p class="for"><img src="img/sarge_look.webp" width="219" height="260" alt="Sarge" loading="lazy">For Sarge.</p>
+    </footer>
+  </div>
+</section>
+</main>
+
+<!-- The visitor. -->
+<div class="trail" aria-hidden="true"><i class="rim"></i><i class="hill"></i></div>
+<div class="me" id="me" aria-hidden="true">
+  <div class="shade"></div>
+  <div class="bod">
+    <svg class="legs" viewBox="0 0 120 60"><g class="leg"><path d="M0 0V36H15"/></g><g class="leg"><path d="M0 0V36H15"/></g></svg>
+    <div class="swell">
+      <img class="shrub" src="img/bush.webp" width="420" height="344" alt="">
+      <div class="worn"></div>
+      <svg class="face" viewBox="0 0 420 344"><g fill="#fff" stroke="#2B160A" stroke-width="9"><circle cx="163" cy="158" r="43"/><circle cx="257" cy="158" r="43"/></g><g class="pupils" fill="#2B160A"><circle cx="163" cy="160" r="15"/><circle cx="257" cy="160" r="15"/></g><g class="brows" fill="none" stroke="#2B160A" stroke-width="20" stroke-linecap="round"><path d="M108 92 196 126"/><path d="M312 92 224 126"/></g><path class="mouth" d="M160 250q50-32 100 0l-6 18q-44-22-88 0Z" fill="#fff" stroke="#2B160A" stroke-width="8" stroke-linejoin="round"/><path d="M186 238v20M210 234v20M234 238v20" stroke="#2B160A" stroke-width="5"/></svg>
+      <div class="held"></div>
+    </div>
+  </div>
+</div>
+<button type="button" class="kevin" id="kevin" hidden><span class="head"><img src="img/buck.webp" width="353" height="420" alt="Kevin, wearing your leaf" loading="lazy"><svg class="aleaf"><use href="#leaf"/></svg></span><span class="say" aria-live="polite"></span></button>
+<div class="holy" id="holy" hidden aria-hidden="true"><i></i><img src="img/junk/golden_toilet.webp" width="147" height="200" alt="" loading="lazy"><b>HOLY TRASH</b></div>
+</body>
+</html>

@@ -1,0 +1,307 @@
+/* The run: eight places, one bush. */
+.home{--me:clamp(120px,10.4vw,200px);--gut:calc(var(--me)*2.12);--side:max(5.5vw,calc((100vw - 1720px)/2));overflow-x:clip}
+.home main{overflow-x:clip}
+.place{position:relative;background:var(--g) 50% 0/var(--tile) var(--base);color:var(--ink,var(--bark))}
+.corn{--g:url(../img/ground_corn.webp);--base:#D7A84F;--mh:url(../img/edge/corn.svg);--mr:url(../img/edge/corn_rim.svg)}
+.swamp{--g:url(../img/ground_swamp.webp);--base:#6B5A24;--mh:url(../img/edge/swamp.svg);--mr:url(../img/edge/swamp_rim.svg)}
+.snow{--g:url(../img/ground_snow.webp);--base:#E4F1F8;--mh:url(../img/edge/snow.svg);--mr:url(../img/edge/snow_rim.svg)}
+.lawn{--g:url(../img/ground_lawn.webp);--base:#5E8A2E;--mh:url(../img/edge/lawn.svg);--mr:url(../img/edge/lawn_rim.svg)}
+.asphalt{--g:url(../img/ground_asphalt.webp);--base:#5B5B5E;--mh:url(../img/edge/asphalt.svg);--mr:url(../img/edge/asphalt_rim.svg);--ink:#fff}
+.fair{--g:url(../img/ground_fair.webp);--base:#6C5236;--mh:url(../img/edge/fair.svg);--mr:url(../img/edge/fair_rim.svg);--ink:#FFF3DC}
+.space{--g:url(../img/sky_moon.webp);--base:var(--navy);--mh:url(../img/edge/space.svg);--mr:url(../img/edge/space_rim.svg);--ink:#fff}
+.lunar{--g:url(../img/ground_moon.webp);--base:#A49E99;--mh:url(../img/edge/moon.svg);--mr:url(../img/edge/moon_rim.svg);--ink:var(--bark)}
+.js .place:not(.near){background-image:none}
+.js .place:not(.near)>.edge .hill,.js .place:not(.near) .fence::before{background-image:none}
+
+.in{position:relative;padding:clamp(.5rem,2vw,2.5rem) calc(var(--gut) + var(--side)*.3) clamp(19rem,31vw,38rem) var(--side)}
+.place h2{font-size:clamp(2.9rem,6.4vw,6.6rem);max-width:13ch}
+.lead{font-size:clamp(1.15rem,1.5vw,1.5rem);max-width:46ch;margin-top:.8rem;font-weight:600}
+html:not(.js) .js-only{display:none}
+
+/* the scenery, standing on the torn edge and unfolding like a pop-up book */
+.sc{position:absolute;left:var(--x);bottom:24%;height:calc(var(--h)*clamp(120px,16.5vw,300px));width:auto;max-width:none;translate:-50% 0;transform-origin:50% 100%}
+.front .sc{bottom:-14%}
+.flip{scale:-1 1}
+span.sc img{height:100%;width:auto;max-width:none}
+span.sc b{position:absolute;font:900 1em/1 var(--sign);white-space:nowrap;translate:-50% -50%}
+.mart{font-size:clamp(1.05rem,2.5vw,2.7rem)}
+.mart b{left:50%;top:20%;color:var(--cone);letter-spacing:.02em}
+.booth{font-size:clamp(1rem,2vw,2rem)}
+.booth b{color:var(--bark);left:38%;top:13%;rotate:-1.5deg}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    @keyframes popup{from{transform:perspective(1000px) rotateX(86deg)}70%{transform:perspective(1000px) rotateX(-9deg)}to{transform:none}}
+    @keyframes rise{from{transform:translateY(34%)}to{transform:none}}
+    .sc{animation:popup linear both;animation-timeline:view();animation-range:entry 35% cover 42%}
+    .back{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  }
+  @supports not (animation-timeline:view()){
+    .js .sc{transform:perspective(1000px) rotateX(86deg);transition:transform .9s cubic-bezier(.2,1.5,.4,1)}
+    .js .place.near .sc{transform:none}
+  }
+}
+.back{position:absolute;inset:0}
+.front{position:absolute;inset:0}
+
+/* the place's name, on a post */
+.post{display:inline-block;font:400 clamp(1.15rem,1.5vw,1.5rem)/1 var(--sign);color:var(--bark);padding:.55em 1em .5em;margin-bottom:2.3rem;rotate:-1.6deg;z-index:2}
+.post::before{border-width:4px}
+.post::after{content:"";position:absolute;z-index:-2;left:calc(50% - 7px);top:80%;width:15px;height:1.5em;background:var(--plank2);border:4px solid var(--bark);border-top:0}
+
+/* ---------- 1. The Meadow ---------- */
+.meadow{--g:none;--base:#8CB84C;height:100vh;height:100svh;min-height:660px;max-height:1500px;overflow:hidden;--hz:44%;color:var(--bark)}
+.sky{position:absolute;left:0;right:0;top:0;height:calc(var(--hz) + 14px);overflow:hidden;container-type:size;background:var(--apricot)}
+/* the painting covers the sky, and whoever stands on its hills stays on them at every size */
+.paint{position:absolute;left:60%;bottom:0;width:max(100cqw,231.9cqh);aspect-ratio:2560/1104;translate:-60% 0;background:url(../img/sky_back.webp) 0 0/100% 100%}
+.sarge{position:absolute;left:89.4%;bottom:28.1%;height:clamp(40px,3.5vw,84px);width:auto;translate:-50% 0}
+.field{position:absolute;left:0;right:0;top:var(--hz);bottom:0;perspective:700px;perspective-origin:50% 0}
+/* drawn big and scaled down, so the browser keeps it sharp where it comes close */
+.grass{--q:2.5;position:absolute;left:50%;top:0;width:calc(124%*var(--q));height:calc(690px*var(--q));margin-left:calc(-62%*var(--q));transform:rotateX(74deg) scale(calc(1/var(--q)));transform-origin:50% 0;background:url(../img/ground.webp) 50% 0/calc(300px*var(--q)) #8CB84C}
+.woods{position:absolute;left:0;right:0;bottom:calc(100% - 12px);height:clamp(64px,8vw,150px);background:url(../img/treeline.webp) 60% 100%/auto 100% repeat-x}
+.field::after{content:"";position:absolute;inset:0;background:linear-gradient(#f3d7a0b0,#f3d7a000 26%,#f3d7a000 70%,#2c4a1466);pointer-events:none}
+.far{position:absolute;left:var(--x);top:var(--y);height:var(--h);width:auto;max-width:none;translate:-50% -100%;z-index:1}
+.herd{position:absolute;inset:0;z-index:2}
+.herd img{position:absolute;width:auto;max-width:none;left:0;top:0;transform-origin:50% 100%;will-change:transform;user-select:none;-webkit-user-drag:none}
+.herd b{position:absolute;left:0;top:0;font:900 clamp(2.6rem,5vw,5rem)/1 var(--sign);color:#FFF6DC;-webkit-text-stroke:12px var(--bark);paint-order:stroke fill;pointer-events:none;white-space:nowrap}
+.herd b.k{color:#FFD23E}
+.top{position:absolute;z-index:4;right:max(4vw,20px);top:clamp(14px,2.2vw,30px);font-weight:700}
+.top a{display:inline-block;padding:.6rem}
+.title{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(20px,3.4vw,90px);padding:clamp(16px,3.4vh,46px) 0 0 var(--side);pointer-events:none}
+.title a{pointer-events:auto}
+.logo{width:min(78vw,clamp(300px,38vw,70vh));margin-left:-1.2%}
+.title div{text-shadow:0 0 6px #fbdcc0,0 0 10px #fbdcc0,0 0 18px #fbdcc0,0 0 26px #fbdcc0}
+.pitch{font:900 clamp(1.7rem,min(3.3vw,5.6vh),4.4rem)/1 var(--sign)}
+.when{font-weight:700;margin-top:.6em;font-size:clamp(1.05rem,1.25vw,1.3rem)}
+.hint{position:absolute;z-index:4;left:var(--side);bottom:calc(var(--eh)*1.5 + 7vw);padding:1.1rem 1.6rem 1.2rem;width:min(21rem,60vw)}
+.hint::after{content:"";position:absolute;z-index:-2;left:44%;top:90%;width:26px;height:9vw;background:var(--plank2);border:5px solid var(--bark)}
+.hint p{font:900 clamp(1.5rem,2vw,2rem)/1.02 var(--sign)}
+.hint button{position:absolute;left:0;top:calc(100% + 8px);opacity:0;pointer-events:none;background:var(--orange);border:4px solid var(--bark);padding:.3em .8em;font-weight:700}
+.hint button:focus{opacity:1}
+html:not(.js) .hint{display:none}
+.js .meadow{cursor:crosshair}
+
+/* ---------- 2. The Cornfield ---------- */
+.plank{padding:clamp(1.5rem,3vw,3rem) clamp(1.4rem,3.4vw,3.6rem) clamp(1.6rem,3vw,3rem);max-width:60rem}
+.plank p{font-size:clamp(1.15rem,1.45vw,1.45rem);font-weight:600;max-width:50ch;margin-top:1rem}
+.plank h2{text-shadow:0 2px 0 #ffe0ad80}
+.plank::before{box-shadow:inset 0 6px 0 #ffe3b366,0 10px 0 #2b160a40;filter:url(#wood)}
+.grow{list-style:none;padding:0;display:flex;align-items:flex-end;gap:clamp(.6rem,5vw,6.5rem);margin:clamp(4rem,8vw,9rem) 0 0 1vw}
+.grow li{text-align:center}
+.bushlet{position:relative;display:block;width:clamp(70px,9.5vw,180px);margin:0 auto}
+.grow li:nth-child(2) .bushlet{width:clamp(88px,13vw,250px)}
+.grow li:nth-child(3) .bushlet{width:clamp(112px,20vw,400px)}
+.bushlet>img{width:100%}
+.bushlet>img~img{position:absolute;max-width:none;translate:-50% -50%}
+.stake{display:inline-block;margin-top:clamp(.8rem,2vw,2rem);padding:.35em .8em;font:400 clamp(1.1rem,1.5vw,1.6rem)/1 var(--sign)}
+.stake::before{background:var(--plank);border-width:4px;border-radius:6px}
+
+/* ---------- 3. The Swamp ---------- */
+.puddle{position:absolute;width:min(56vw,900px);left:-9vw;bottom:15%;opacity:.95}
+.dive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1rem,4vw,5rem);align-items:center}
+.bin{position:relative}
+#dumpster{position:relative;display:block;width:100%;aspect-ratio:1/1.02;transform-origin:50% 100%}
+#dumpster img{position:absolute;left:0;bottom:0;width:100%;filter:drop-shadow(0 12px 0 #1a120788)}
+#dumpster .open,#dumpster.pop .shut{visibility:hidden}
+#dumpster.pop .open{visibility:visible}
+#dumpster:focus-visible{outline-offset:-4px}
+.stencil{position:absolute;left:0;right:0;top:58%;text-align:center;font:900 clamp(2rem,3.4vw,3.6rem)/1 var(--sign);color:#FFF6DC;rotate:-3deg;pointer-events:none}
+.stencil.gone{visibility:hidden}
+.card{position:relative;isolation:isolate;padding:clamp(1.7rem,3vw,3.2rem)}
+.rip::before{content:"";position:absolute;inset:0;z-index:-1;filter:url(#ripped);background:linear-gradient(90deg,#8f6a3c 0 4px,transparent 4px 9px) 0 0/9px 18px repeat-x,linear-gradient(90deg,#8f6a3c 0 4px,transparent 4px 9px) 0 100%/9px 18px repeat-x,linear-gradient(#b98f5b,#c9a06c 30%,#bf955f);clip-path:polygon(0 1%,18% 0,40% 1.5%,64% 0,100% 1%,99% 34%,100% 70%,98.5% 100%,70% 98.5%,46% 100%,20% 98.8%,1% 100%,0 60%,1.2% 30%)}
+.card h2{font-size:clamp(2.6rem,4.8vw,5.2rem)}
+.card>p:not(.post){margin-top:.8rem;max-width:46ch;font-weight:600}
+.in-rip{position:absolute;top:-1.3rem;left:1.8rem;margin:0}
+.in-rip::after{display:none}
+.found{--r:#8B6A45;display:grid;grid-template-columns:clamp(84px,9vw,150px) 1fr;gap:1rem;align-items:center;margin-top:1.2rem;background:#F6EEDC;padding:.8rem 1rem;border-left:12px solid var(--r);min-height:clamp(112px,11vw,178px)}
+.found[data-rarity="1"]{--r:#1F6FD0}.found[data-rarity="2"]{--r:#8A3FD1}.found[data-rarity="3"]{--r:#C97F00;background:#FFEBAA}
+.pic{display:grid;place-items:center;aspect-ratio:1}
+.pic img{max-height:100%;width:auto;max-width:100%}
+.found .what{font:900 clamp(1.5rem,2vw,2.1rem)/1 var(--sign)}
+.found .joke{line-height:1.3;margin:.3rem 0}
+.found .rare{color:var(--r);font-weight:800}
+.found[data-rarity="3"] .rare{color:#8A5200}
+
+/* ---------- 4. Snowy Ridge ---------- */
+.lineup{display:flex;margin-top:1.6rem;border:5px solid var(--bark);container-type:inline-size;background:#FBF8EF;--u:3.45cqw}
+.wall{display:flex;align-items:flex-end;justify-content:space-around;flex:1 1 0;min-width:0;padding-top:calc(var(--u)*8.8);padding-bottom:2.6rem;position:relative;margin-bottom:0;background:repeating-linear-gradient(to top,#2b160a 0 2px,transparent 2px var(--ftpx));--ftpx:calc(var(--u)*1)}
+.wall{background:linear-gradient(#DDE7EA,#DDE7EA) 0 100%/100% 2.6rem no-repeat,repeating-linear-gradient(to top,#2b160a66 0 2px,transparent 2px var(--u)) 0 calc(100% - 2.6rem)/100% 100% no-repeat}
+.wall:nth-child(2){flex-grow:1.06}
+.room{position:absolute;z-index:1;left:clamp(1.4rem,6cqw,4.2rem);top:clamp(1rem,2.4vw,2.2rem);right:1rem}
+.room h2{font-size:5.6cqw;max-width:none;white-space:nowrap}
+.room .lead{max-width:min(40ch,50cqw)}
+.lineup{position:relative}
+.wall button{position:relative;flex:none;display:block;height:calc(var(--ft)*var(--u));margin-top:calc(var(--ft)*var(--u)*-1)}
+.wall button img{height:100%;width:auto;max-width:none;transform-origin:50% 100%;transition:transform .18s}
+.wall button:hover img,.wall button[aria-pressed=true] img{transform:scale(1.07)}
+.wall button span{position:absolute;left:50%;top:100%;translate:-50% 0;line-height:2.6rem;font-weight:700;white-space:nowrap;font-size:clamp(.8rem,1.5cqw,1.1rem)}
+.wall button[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--cone);text-underline-offset:5px}
+.wall[data-from]::before,.wall[data-from]::after{position:absolute;left:8px;font:400 clamp(.8rem,1.5cqw,1.1rem)/1 var(--sign);content:"6 ft";bottom:calc(2.6rem + var(--u)*6 + 4px)}
+.wall[data-from]::after{content:"3 ft";bottom:calc(2.6rem + var(--u)*3 + 4px)}
+.charges{position:relative;max-width:44rem;margin:1.4rem 0 0}
+.charge{background:#F8DE7A;padding:1.2rem 1.6rem 1.3rem;rotate:-.6deg;box-shadow:0 6px 0 #2b160a33;margin-bottom:1rem}
+.charge h3{font-size:clamp(1.9rem,2.6vw,2.7rem);margin-bottom:.4rem}
+.charge p+p{margin-top:.35rem}
+.js .charge{display:none}
+.js .charge.on{display:block}
+
+/* ---------- 5. The Suburbs ---------- */
+.fence{display:flex;gap:clamp(1.2rem,4vw,5rem);align-items:flex-start;position:relative;padding:clamp(1rem,3vw,3rem) 0;margin-left:calc(var(--side)*-1);padding-left:var(--side);margin-right:calc((var(--gut) + var(--side)*.3)*-1);padding-right:calc(var(--gut) + var(--side)*.3)}
+.fence::before{content:"";position:absolute;left:0;right:0;bottom:-5%;height:clamp(300px,27vw,480px);background:url(../img/picket_fence.webp) 0 100%/auto 100% repeat-x}
+.flyer{position:relative;flex:1 1 0;min-width:0;max-width:30rem;padding:clamp(1.3rem,2.4vw,2.4rem);box-shadow:0 8px 14px #0005}
+.flyer::before{content:"";position:absolute;left:38%;top:-16px;width:24%;height:34px;background:#EFE3B7e0;rotate:-2deg}
+.wanted{background:#EFD59E;rotate:-1.6deg;text-align:center}
+.wanted h3{font-size:clamp(3.6rem,6.4vw,6.4rem);line-height:.82}
+.mug{position:relative;width:min(62%,240px);margin:1rem auto .4rem;border:5px solid var(--bark);background:#F9ECCB;padding:8px 8px 0}
+.mug img{width:100%;height:auto}
+.aleaf{position:absolute;left:8%;top:4%;width:30%;height:auto;aspect-ratio:6/5;rotate:-14deg}
+.name{font:900 clamp(2.4rem,3.6vw,3.6rem)/1 var(--sign)}
+.seen{font-weight:800;font-size:1.25rem;margin-bottom:.6rem}
+.wanted p:last-child{margin-top:.6rem;font-weight:700}
+.hoa{background:#fff;rotate:1.2deg;max-width:33rem;margin-top:2rem}
+.hoa h3{font-size:clamp(2rem,3vw,3rem);margin-bottom:.8rem;padding-right:24%}
+.deb{position:absolute;right:-1.2rem;top:-3.4rem;width:clamp(86px,9vw,140px)}
+.boxes{list-style:none;padding:0;margin:1rem 0}
+.boxes li{position:relative;padding:.22rem 0 .22rem 2.3rem;line-height:1.35}
+.boxes li::before{content:"";position:absolute;left:0;top:.3rem;width:1.4rem;height:1.4rem;border:3px solid var(--bark)}
+.boxes li.yes{font-weight:700}
+.boxes li.yes::after{content:"";position:absolute;left:.45rem;top:-.25rem;width:.7rem;height:1.5rem;border:solid #D3271B;border-width:0 6px 6px 0;rotate:38deg;border-radius:0 0 6px 0}
+.sig{font:400 2.6rem/1 var(--sign);color:#1B3F9C;rotate:-4deg;margin-top:.7rem;transform:skewX(-14deg);transform-origin:0 100%}
+
+/* ---------- 6. The Mega-Mart ---------- */
+.asphalt h2,.asphalt .lead,.fair h2,.fair .lead,.aside{text-shadow:0 2px 0 #0009,0 0 14px #000a}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);margin-top:2rem;background:radial-gradient(circle,#8e8674 2.2px,transparent 2.8px) 0 0/22px 22px #CFC6B2;border:6px solid var(--bark);color:var(--bark)}
+.shelf button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:1.2rem .7rem 0;border-bottom:0}
+.shelf img{height:clamp(84px,9vw,170px);width:auto;max-width:92%;object-fit:contain;transition:transform .15s;transform-origin:50% 100%}
+.shelf button:hover img{transform:rotate(-4deg) scale(1.05)}
+.shelf b{align-self:stretch;margin:0 -.7rem;background:linear-gradient(#EDEFF2,#A9AFB8);border-block:5px solid var(--bark);font:400 clamp(1.05rem,1.5vw,1.55rem)/1.15 var(--sign);padding:.35em .3em;flex:none}
+.shelf span{background:#FFD94A;border:3px solid var(--bark);padding:.25em .7em;margin:.5rem 0 1rem;font-weight:700;font-size:.92rem;line-height:1.2;rotate:-2deg;height:3.7em;display:grid;place-items:center;width:86%}
+.shelf button:nth-child(even) span{rotate:1.6deg}
+.shelf [aria-pressed=true] img{opacity:.22;filter:grayscale(1)}
+.shelf [aria-pressed=true] span{background:#fff}
+.shelf button:focus-visible{z-index:2;outline-offset:-4px}
+.pa{margin-top:1.4rem;font:900 clamp(1.5rem,2.3vw,2.4rem)/1.1 var(--sign);color:#FFD94A;text-shadow:0 2px 0 #0009;min-height:2.2em;max-width:34ch}
+
+/* ---------- 7. The Fair ---------- */
+.lights{position:absolute;left:0;top:-5.4rem;width:100%;height:110px;max-width:none;overflow:visible;pointer-events:none}
+.goats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,2.4vw,3rem);margin-top:clamp(1.5rem,3vw,3.4rem)}
+.goats button{position:relative;text-align:left;padding-bottom:.5rem}
+.goats img{width:100%;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 10px 0 #1a0d0466)}
+.rb{position:absolute;right:3%;top:40%;width:22%;height:auto;aspect-ratio:2/3;rotate:8deg}
+.goats b{display:block;font:900 clamp(1.9rem,3.2vw,3.4rem)/1 var(--sign);margin-top:.7rem;text-shadow:0 2px 0 #0009}
+.goats span{font-weight:700;text-shadow:0 1px 0 #000c,0 0 8px #000}
+.goats .maa{position:absolute;left:4%;top:-6%;font:900 clamp(2rem,3.6vw,3.8rem)/1 var(--sign);color:#FFF6DC;-webkit-text-stroke:10px var(--bark);paint-order:stroke fill;text-shadow:none}
+.aside{margin-top:1.4rem;font-weight:700}
+.too{font-size:clamp(2.1rem,4vw,4.2rem);margin-top:clamp(2.4rem,4vw,5rem);text-shadow:0 2px 0 #0009,0 0 14px #000a}
+.dogs{display:grid;grid-template-columns:repeat(2,minmax(0,20rem));gap:clamp(1rem,4vw,5rem);margin-top:1.4rem}
+.dogs button{text-align:left}
+.dogs img{width:100%;aspect-ratio:1.5;object-fit:contain;object-position:0 100%;filter:drop-shadow(0 8px 0 #1a0d0466)}
+.dogs b{display:block;font:900 clamp(1.7rem,2.6vw,2.8rem)/1 var(--sign);margin-top:.6rem;text-shadow:0 2px 0 #0009}
+
+/* ---------- 8. The Moon ---------- */
+.space{--fade:#0f112600;background:linear-gradient(#0f1126,var(--fade) 22rem),var(--g) 60% 100%/cover no-repeat var(--base)}
+.space>.edge .hill{background:#0f1126}
+.space .in{padding-top:clamp(2rem,6vw,7rem);padding-bottom:clamp(20rem,30vw,36rem)}
+.space h2{max-width:11ch}
+.bus{font:900 clamp(2.2rem,4.4vw,4.6rem)/1 var(--sign);color:var(--apricot);margin-top:.3em}
+.go{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.go .arrow{color:var(--bark)}
+.earth{position:absolute;right:calc(var(--gut)*.55);top:4vw;width:clamp(130px,23vw,440px)}
+.jump{position:absolute;right:calc(var(--gut)*.9);bottom:clamp(7rem,13vw,14rem);width:clamp(130px,18vw,340px);rotate:-9deg}
+.lunar .edge .hill{background-size:var(--tile);background-position:50% 100%}
+.plaque::before{background:#ECE9E1!important}
+.plaque{padding:clamp(1.4rem,3vw,2.6rem) clamp(1.3rem,3.4vw,3rem);max-width:52rem}
+.lunar .foot{padding-left:var(--side);padding-right:calc(var(--gut) + var(--side)*.3);padding-top:clamp(3rem,6vw,6rem);padding-bottom:3.5rem}
+.home .foot{font-weight:600}
+.lunar{background:linear-gradient(#12142b00 calc(100% - 34rem),#12142b calc(100% - 9rem)),var(--g) 50% 0/var(--tile) var(--base)}
+.lunar .foot{padding-bottom:3rem}
+.for{display:flex;align-items:flex-end;gap:1rem;margin-top:13rem;color:#F6E7CF;font-size:1.25rem;font-weight:500;line-height:1}
+.for img{height:84px;width:auto}
+
+/* ---------- junk lying around ---------- */
+.litter{position:absolute;width:clamp(52px,5.6vw,104px);height:auto;z-index:1;pointer-events:none}
+
+/* ---------- the visitor ---------- */
+.me{position:fixed;z-index:50;right:calc(var(--me)*.26);bottom:18px;width:var(--me);height:calc(var(--me)*.98);pointer-events:none}
+.bod{position:absolute;inset:0 0 14% 0;will-change:transform;transform-origin:50% 100%}
+.swell{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:420/344;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,2,.4,1)}
+.bushlet .face{z-index:2}
+.shrub,.face{position:absolute;inset:0;width:100%;height:100%}
+.legs{position:absolute;left:24%;width:52%;bottom:-26%;overflow:visible}
+.leg{translate:30px 0;transform-box:view-box}
+.leg+.leg{translate:80px 0}
+.legs path{fill:none;stroke:var(--bark);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.shade{position:absolute;left:8%;right:8%;bottom:-2%;height:13%;background:#0005;border-radius:50%}
+.worn,.held{position:absolute;inset:0}
+.worn img,.held img{position:absolute;max-width:none;height:auto;translate:-50% -50%}
+.fly{position:fixed;z-index:60;left:0;top:0;pointer-events:none;max-width:none}
+.trail{display:none}
+@media print{.me,.trail,.kevin{display:none}}
+
+/* Kevin */
+.kevin{position:fixed;z-index:55;left:0;bottom:13vh;display:flex;align-items:flex-start;gap:.4rem;translate:-100% 0;transition:translate .5s cubic-bezier(.3,1.5,.5,1)}
+.kevin[hidden]{display:none}
+.kevin.in-view{translate:-38px 0}
+.kevin .head{position:relative;display:block;width:clamp(96px,9.5vw,160px);aspect-ratio:1/.72;overflow:hidden;rotate:9deg;scale:-1 1}
+.kevin .head img{width:100%;height:auto}
+.kevin .say{background:#fff;border:4px solid var(--bark);border-radius:20px 24px 22px 4px;padding:.5rem .9rem;font-weight:700;max-width:15rem;text-align:left;margin-left:-.2rem}
+.kevin .say:empty{display:none}
+
+/* HOLY TRASH */
+.holy{position:fixed;inset:0;z-index:80;display:grid;place-items:center;align-content:center;pointer-events:none;background:#12142bcc;overflow:hidden}
+.holy[hidden]{display:none}
+.holy i{position:absolute;left:50%;top:50%;width:220vmax;height:220vmax;margin:-110vmax;background:repeating-conic-gradient(#F59A1E66 0 9deg,#FFD23E22 9deg 18deg);-webkit-mask:radial-gradient(#000,transparent 60%);mask:radial-gradient(#000,transparent 60%)}
+.holy img{position:relative;width:min(46vw,40vh);height:auto}
+.holy b{position:relative;font:900 clamp(3.4rem,11vw,10rem)/1 var(--sign);color:#FFD23E;-webkit-text-stroke:18px var(--bark);paint-order:stroke fill}
+
+/* ---------- smaller ---------- */
+@media(min-width:901px) and (max-width:1280px){.wall{padding-top:calc(var(--u)*10.6)}}
+@media(max-width:1100px){.dive{grid-template-columns:1fr}.bin{max-width:24rem}.shelf{grid-template-columns:repeat(2,1fr)}.shelf button:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:900px){
+  /* a phone has no spare corner: the bush walks a strip of its own along the bottom, across the trip */
+  .home{--me:58px;--gut:0px;--side:20px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .in{padding-right:20px;padding-bottom:17rem}
+  .space .in{padding-bottom:21rem}
+  .trail{display:block;position:fixed;z-index:49;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));--g:url(../img/ground.webp);--mh:url(../img/edge/grass.svg);--mr:url(../img/edge/grass_rim.svg);--tile:360px;pointer-events:none;background:var(--g) 50% 0/360px #8CB84C}
+  .trail .rim,.trail .hill{inset:auto 0 calc(100% - 1px);height:16px;-webkit-mask-size:1100px 34px;mask-size:1100px 34px;-webkit-mask-position:50% 0;mask-position:50% 0}
+  .me{right:auto;left:8px;bottom:calc(3px + env(safe-area-inset-bottom))}
+  .bod{inset:0 0 10% 0}
+  .meadow{--hz:54%;max-height:none;min-height:620px}
+  .title{display:block;padding-top:48px}
+  .top{top:4px}
+  .grass{--q:1.6}
+  .paint{width:max(100cqw,100cqh);aspect-ratio:1;background-image:url(../img/sky_back_s.webp)}
+  .sarge{left:74%;bottom:17.3%;height:36px}
+  .far:nth-of-type(n+3):nth-of-type(-n+4){display:none}
+  .hint{bottom:calc(var(--eh)*1.35 + 9rem);left:auto;right:16px;width:auto;max-width:12.5rem;padding:.8rem 1.1rem}
+  .hint::after{height:3rem}
+  .space{--fade:#0f1126a8;--g:url(../img/sky_moon_s.webp)}
+  .earth{right:-4vw;top:-2vw}
+  .space h2{padding-top:26vw}
+  .jump{right:4vw;bottom:13.5rem}
+  .room .lead{max-width:none}
+  .room h2{font-size:clamp(2.6rem,11cqw,4rem);white-space:normal}
+  .lineup{flex-direction:column;--u:6.6cqw}
+  .wall{flex:none}
+  .room{position:relative;left:0;top:0;right:0;padding:1.1rem 1.1rem .4rem;background:#FBF8EF}
+  .wall+.wall{--u:5.9cqw;border-top:5px solid var(--bark);padding-top:calc(var(--u)*6.9);padding-left:1.6rem}
+  .wall button span,.wall[data-from]::before,.wall[data-from]::after{font-size:.82rem}
+  .fence{flex-direction:column;gap:3.4rem;padding-right:20px;margin-right:-20px;padding-bottom:3rem}
+  .fence::before{background-size:auto 210px;background-repeat:repeat;top:2%;bottom:0}
+  .flyer{width:100%;max-width:26rem;flex:none}
+  .hoa{align-self:flex-end;margin-top:0}
+  .deb{right:-.4rem}
+  .plaque::before{background:#ECE9E1!important}
+.plaque{padding:clamp(1.4rem,3vw,2.6rem) clamp(1.3rem,3.4vw,3rem);max-width:52rem}
+.lunar .foot{padding-inline:20px}
+  .kevin{bottom:100px}
+}
+@media(max-width:900px) and (max-height:740px){.meadow{--hz:60%}.hint{bottom:calc(var(--eh)*1.35 + 4.6rem)}}
+@media(max-width:620px){
+  .shelf span{height:4.8em}
+  .goats{grid-template-columns:1fr 1fr}
+  .goats button:last-child{grid-column:1/-1;width:70%;justify-self:center}
+  .sc:nth-child(3n+2){display:none}
+  .front .sc{display:block}
+}
+@media(max-height:760px) and (min-width:901px){.title div{text-shadow:0 0 6px #fbdcc0,0 0 10px #fbdcc0,0 0 18px #fbdcc0,0 0 26px #fbdcc0}
+.pitch{font-size:1.8rem}.hint{bottom:calc(var(--eh)*1.4 + 3vw)}}

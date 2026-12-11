@@ -1,0 +1,446 @@
+'use strict';
+// The run. No libraries: one animation loop (it sleeps when nothing on screen moves), and one bush.
+const $ = (s, from = document) => from.querySelector(s), $$ = (s, from = document) => [...from.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const small = matchMedia('(max-width:900px)');
+const rnd = (a, b) => a + Math.random() * (b - a), pick = list => list[Math.random() * list.length | 0];
+const did = { bonk: 0, junk: 0, bin: 0, kevin: 0, goat: 0 };
+
+/* ------------------------------------------------ the loop */
+const jobs = new Set();            // each is called with the seconds since the last frame, and stays on while it returns true
+let frame = 0, last = 0;
+function run(job) { jobs.add(job); if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
+function tick(now) {
+  const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+  for (const job of jobs) if (!job(dt)) jobs.delete(job);
+  frame = jobs.size ? requestAnimationFrame(tick) : 0;
+}
+
+/* ------------------------------------------------ the junk (the game's own list) */
+const RARE = ['Common', 'Rare', 'Suspiciously Nice', 'HOLY TRASH'], ODDS = [62, 26, 10, 2];
+const JUNK = [
+  ['energy_drink', 0, 'Expired Energy Drink', 'Best before: yes.'],
+  ['bad_milk', 0, 'Bad Milk', 'It moved. The milk moved.'],
+  ['duct_tape', 0, 'Duct Tape', 'Fixes everything except the reason you have it.'],
+  ['half_brick', 0, 'Half a Brick', 'The other half is in somebody’s windshield.'],
+  ['fridge_magnet', 0, 'Fridge Magnet', 'It says GREETINGS FROM FLORIDA. You have never been.'],
+  ['scratch_ticket', 0, 'Scratch-Off Ticket', 'Somebody already scratched it. You never know, though.'],
+  ['bubble_wrap', 0, 'Bubble Wrap', 'Pre-popped. Mostly by you.'],
+  ['single_sock', 0, 'Single Sock', 'The other one got away. It can teach you things.'],
+  ['coupons', 0, 'Expired Coupons', 'The raccoons do not check dates.'],
+  ['yard_sign', 0, 'Yard Sign', 'KEEP OFF. I MEAN IT, DEBORAH.'],
+  ['toilet_seat', 1, 'Toilet Seat', 'Left up. In space. Around you.'],
+  ['traffic_cone', 1, 'Traffic Cone', 'Technically the property of the county.'],
+  ['garden_hose', 1, 'Garden Hose', 'Kinked. Like everyone’s uncle.'],
+  ['whoopee_cushion', 1, 'Whoopee Cushion', 'Tactical.'],
+  ['shopping_cart', 1, 'Shopping Cart', 'One bad wheel. It is the one doing the work.'],
+  ['flamingo', 1, 'Lawn Flamingo', 'Classy.'],
+  ['jumper_cables', 1, 'Jumper Cables', 'Red to red. Black to deer.'],
+  ['old_tv', 1, 'Old TV', 'It only gets the channel about deer.'],
+  ['goose_whistle', 1, 'Goose Whistle', 'Only geese and ex-wives can hear it.'],
+  ['microwave', 2, 'Microwave with a Fork in It', 'Do not remove the fork. The fork is load-bearing.'],
+  ['spare_tire', 2, 'Spare Tire', 'Not the one around your middle.'],
+  ['stolen_gnome', 2, 'Stolen Gnome', 'He has seen things. He was in on most of them.'],
+  ['business_card', 2, 'Raccoon’s Business Card', '“Acquisitions.” No phone number, just a paw print.'],
+  ['divorce_papers', 3, 'Divorce Papers', 'She got the house. You got the bush.'],
+  ['trophy', 3, 'Participation Trophy', 'You were there. Everyone agrees you were there.'],
+  ['golden_toilet', 3, 'Golden Toilet', 'Solid gold. Nobody is asking why it is warm.'],
+];
+const junkPic = kind => `img/junk/${kind}.webp`;
+
+/** Where the n-th piece goes on a bush: the first few by hand (hat first), then around and around, off the face. */
+const SPOTS = [[50, 0, 40, -8], [3, 62, 38, -14], [97, 64, 40, 12], [80, 8, 38, 18], [17, 10, 36, -20], [22, 96, 36, 4], [100, 32, 36, 24], [0, 34, 34, -30], [78, 96, 36, 10], [38, -14, 34, -24]];
+function spot(n) {
+  if (n < SPOTS.length) return SPOTS[n];
+  const a = n * 2.39996, r = [1, .84, 1.12][n % 3];
+  return [50 + Math.cos(a) * 48 * r, Math.min(90, 46 + Math.sin(a) * 52 * r), 30 + n * 7 % 9, n * 47 % 70 - 35];
+}
+function stick(box, kind, n) {
+  const [x, y, w, turn] = spot(n), img = new Image();
+  img.src = junkPic(kind); img.alt = '';
+  img.style.cssText = `left:${x}%;top:${y}%;width:${w}%;rotate:${turn}deg`;
+  box.append(img);
+  return img;
+}
+
+/* ------------------------------------------------ the visitor's bush */
+const me = $('#me'), bod = $('.bod', me), swell = $('.swell', me), worn = $('.worn', me), held = $('.held', me),
+  legs = $$('.leg path', me), face = $('.face', me), pupils = $('.pupils', me), shade = $('.shade', me);
+const MAX = 40;
+let pace = 0, stride = 0, facing = 1, lastY = scrollY, floating = false, air = 0, sway = 0, look = null;
+
+function wear(kind) {
+  const n = did.junk++;
+  if (worn.children.length >= MAX) worn.children[SPOTS.length].remove();
+  const img = stick(worn, kind, n), s = 1 + (small.matches ? .4 : .5) * did.junk / (did.junk + 14);
+  swell.style.transform = `scale(${s})`;
+  if (!still) {
+    img.animate([{ transform: 'scale(1.9)' }, { transform: 'scale(.85)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
+    bod.animate([{ scale: '1.16 .84' }, { scale: '.95 1.06' }, { scale: '1 1' }], { duration: 340, easing: 'ease-out' });
+  }
+  tellDeborah();
+}
+/** A picture flies in an arc from a place in the window to the bush; then whatever is next. */
+function flyToMe(src, from, then, size = 80) {
+  if (still) return then();
+  const img = new Image(), to = swell.getBoundingClientRect();
+  img.src = src; img.alt = ''; img.className = 'fly'; img.width = size;
+  document.body.append(img);
+  const at = (x, y, s, r) => ({ transform: `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})` });
+  const x1 = to.left + to.width / 2, y1 = to.top + to.height / 2, high = Math.min(from.y, y1) - 130;
+  img.animate([at(from.x, from.y, 1, 0), { ...at((from.x * 2 + x1) / 3, high, 1.35, 150), easing: 'ease-in' }, at(x1, y1, .6, 400)], { duration: 780, easing: 'ease-out' })
+    .finished.finally(() => { img.remove(); then(); });
+}
+const middle = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+
+function walk(dt) {
+  pace *= Math.exp(-dt * 7);
+  const amp = Math.min(1, Math.abs(pace) / 260), step = Math.sin(stride);
+  air += ((floating ? 1 : 0) - air) * Math.min(1, dt * 3);
+  if (air > .004) sway += dt;
+  const up = air * (me.offsetWidth * .3 + Math.sin(sway * 1.3) * 9), lean = step * 5 * amp + facing * 5 * amp + air * Math.sin(sway * .9) * 11;
+  bod.style.transform = `translateY(${-Math.abs(step) * 10 * amp - up}px) rotate(${lean}deg)`;
+  legs[0].style.transform = `rotate(${step * 38 * amp + air * (18 + Math.sin(sway * 2) * 14)}deg) scaleX(${facing})`;
+  legs[1].style.transform = `rotate(${-step * 38 * amp - air * (14 + Math.cos(sway * 2) * 14)}deg) scaleX(${facing})`;
+  face.style.transform = `translateX(${facing * 3.2}%)`;
+  shade.style.transform = `scale(${1 - air * .45})`;
+  const [px, py] = look || [facing * 14, 6];
+  pupils.style.transform = `translate(${px}px,${py}px)`;
+  return Math.abs(pace) > 4 || (!still && (floating || air > .004));
+}
+function strip() {                                   // on a phone the bush crosses the strip as you cross the page
+  const far = document.documentElement.scrollHeight - innerHeight;
+  me.style.transform = small.matches ? `translateX(${Math.min(1, Math.max(0, scrollY / far)) * (innerWidth - me.offsetWidth - 36)}px)` : '';
+}
+addEventListener('scroll', () => {
+  const d = scrollY - lastY; lastY = scrollY; stayed();
+  if (small.matches) strip();
+  if (!d) return;
+  facing = Math.sign(d); look = null;
+  if (still) return void walk(0);
+  stride += d * .021; pace = Math.max(-400, Math.min(400, pace + d * 9));
+  run(walk);
+}, { passive: true });
+addEventListener('pointermove', e => {
+  stayed();
+  if (e.pointerType !== 'mouse') return;
+  const c = middle(face), a = Math.atan2(e.clientY - c.y, e.clientX - c.x);
+  look = [Math.cos(a) * 21, Math.sin(a) * 21];
+  run(walk);
+}, { passive: true });
+
+/* ------------------------------------------------ the places: load their pictures in time, pick up what lies around, float on the Moon */
+const near = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add('near'); near.unobserve(e.target); } }), { rootMargin: '900px 0px' });
+$$('.place').forEach(p => near.observe(p));
+const grab = new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return;
+  grab.unobserve(e.target);
+  const r = e.target.getBoundingClientRect();
+  e.target.style.visibility = 'hidden';
+  flyToMe(e.target.src, middle(e.target), () => wear(e.target.dataset.junk), r.width);
+}), { rootMargin: '0px 0px -32% 0px' });
+$$('.litter').forEach(l => grab.observe(l));
+new IntersectionObserver(list => { floating = list.at(-1).isIntersecting; run(walk); }, { rootMargin: '-55% 0px -20% 0px' }).observe($('#moon'));
+$$('.bushlet').forEach(b => (b.dataset.wear || '').split(' ').filter(Boolean).forEach((kind, n) => { stick(b, kind, n); }));
+
+/* ------------------------------------------------ 1. the Meadow */
+const meadow = $('#meadow'), field = $('.field'), herd = $('.herd'), sign = $('#bonks');
+// the meadow's own tilt, as in the CSS: how far along the grass (g) a thing stands says where it is on the screen and how big
+const P = 700, SIN = Math.sin(74 * Math.PI / 180), COS = Math.cos(74 * Math.PI / 180);
+const zoom = g => P / (P - g * SIN), toY = g => g * COS * zoom(g);
+const KINDS = [['doe', 'doe_fly', 1], ['buck', 'buck_fly', 1.2], ['fawn', 'doe_fly', .72], ['gold', 'gold_fly', 1.25]];
+const NEAR = 3.6;                                    // the deer are drawn this big, so they are sharp up close
+let W = 0, H = 0, tall = 40, onMeadow = true;
+const deer = [];
+
+function measure() {
+  W = field.clientWidth; H = field.clientHeight;
+  tall = Math.max(34, Math.min(62, W * .031));
+  for (const d of deer) if (d.state === 'run') d.img.style.height = tall * NEAR * d.kind[2] + 'px';
+}
+function enter(d, first) {
+  d.kind = pick([KINDS[0], KINDS[0], KINDS[1], KINDS[1], KINDS[2], Math.random() < .25 ? KINDS[3] : KINDS[0]]);
+  const n = d.kind[0];
+  d.img.src = `img/${n}.webp`; d.img.style.height = tall * NEAR * d.kind[2] + 'px';
+  d.state = 'run'; d.wait = first ? 0 : rnd(.1, 1.4);
+  if (d.wait) d.img.style.visibility = 'hidden';
+  d.from = rnd(small.matches ? -.42 : -.12, .46); d.to = rnd(small.matches ? -.5 : -.1, .5); d.hop = rnd(0, 6);
+  d.end = 0; while (toY(d.end) < H + tall * 3 && d.end < 640) d.end += 8;
+  d.g = first ? d.end * rnd(.05, .8) : 0;
+  d.pace = rnd(.15, .24) * (n === 'fawn' || n === 'gold' ? 1.35 : 1);
+}
+function place(d) {
+  const k = zoom(d.g), along = d.g / d.end;
+  d.k = k; d.x = W / 2 + (d.from + (d.to - d.from) * along) * W * (1 + along * .12); d.y = toY(d.g);
+  d.h = tall * k * d.kind[2];
+  const hop = Math.abs(Math.sin(d.hop)) * d.h * .13, turn = Math.sin(d.hop) * 5, w = d.img.offsetWidth;
+  const dir = d.to > d.from ? -1 : 1;                // the pictures look left
+  d.img.style.zIndex = k * 100 | 0;
+  d.img.style.transform = `translate(${d.x - w / 2}px,${d.y - tall * NEAR * d.kind[2] - hop}px) rotate(${turn}deg) scale(${k / NEAR * dir},${k / NEAR})`;
+}
+function graze(dt) {
+  if (!onMeadow) return false;
+  for (const d of deer) {
+    if (d.wait > 0) { d.wait -= dt; if (d.wait > 0) continue; d.img.style.visibility = ''; }
+    if (d.state === 'run') {
+      if (!still) { d.g += dt * d.pace * (d.end - d.g + 160) * .75; d.hop += dt * 10; }
+      if (d.g >= d.end) enter(d);
+      place(d);
+    } else {
+      d.vy += 1500 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.spin += d.turn * dt; d.t += dt;
+      d.img.style.transform = `translate(${d.x - d.w / 2}px,${d.y - d.fh / 2}px) rotate(${d.spin}deg) scale(${d.k / NEAR * Math.max(.2, 1 - d.t * .35)})`;
+      if (d.t > 1.3) enter(d);
+    }
+  }
+  if (deer.length < (small.matches ? 6 : 10) && !still) {
+    const img = new Image(); img.alt = ''; herd.append(img);
+    const d = { img }; enter(d); deer.push(d);
+  }
+  return !still || deer.some(d => d.wait > 0);
+}
+const SAID = {
+  1: 'Bonked: 1. How did that feel?', 5: 'Bonked: 5. They’ve noticed.', 10: 'Bonked: 10. There’s a group chat about you now.',
+  15: 'Bonked: 15. The moose has been told.', 25: 'Bonked: 25. One of them is named Kevin. He saw.', 40: 'Bonked: 40. You’re a bush with a reputation.',
+  50: 'Bonked: 50. A nature show called. They’d like you to stop.', 75: 'Bonked: 75. Is your boss in the room?', 100: 'Bonked: 100. There’s a whole page down there, you know.',
+  150: 'Bonked: 150. It’s just you and the deer now.', 200: 'Bonked: 200. Fine. You’ve won the top of the page.',
+};
+let sayUntil = 0;
+function say(text, hold = 0) { if (performance.now() < sayUntil && !hold) return; sayUntil = performance.now() + hold; sign.textContent = text; }
+function pop(text, x, y, gold) {
+  const b = document.createElement('b'); b.textContent = text; if (gold) b.className = 'k'; b.style.zIndex = 900;
+  herd.append(b);
+  x = Math.max(b.offsetWidth * .55, Math.min(W - b.offsetWidth * .55, x));
+  const r = rnd(-14, 14), at = (s, dy) => `translate(${x}px,${y + dy}px) translate(-50%,-50%) rotate(${r}deg) scale(${s})`;
+  b.animate([{ transform: at(.2, 0) }, { transform: at(1.25, -18), offset: .18 }, { transform: at(1, -22), offset: .7, opacity: 1 }, { transform: at(.9, -50), opacity: 0 }], { duration: 850, easing: 'ease-out' })
+    .finished.finally(() => b.remove());
+}
+function bonk(d) {
+  const gold = d.kind[0] === 'gold', line = SAID[++did.bonk];
+  pop(gold ? 'KABONK!' : 'BONK!', d.x, d.y - d.h * .7, gold);
+  if (line) say(line, 2600); else say(`Bonked: ${did.bonk}`);
+  tellDeborah();
+  if (still) { enter(d); run(graze); return; }
+  d.state = 'fly'; d.img.src = `img/${d.kind[1]}.webp`; d.y -= d.h * .5; d.t = 0; d.spin = 0;
+  d.fh = tall * NEAR * d.kind[2] * .72; d.img.style.height = d.fh + 'px'; d.w = d.fh * 1.5;
+  d.vx = (d.x < W * .5 ? -1 : 1) * rnd(120, 520); d.vy = rnd(-980, -720); d.turn = rnd(500, 900) * Math.sign(d.vx);
+  d.img.style.zIndex = 800;
+}
+function throwAt(x, y, d) {
+  const f = field.getBoundingClientRect(), from = middle(swell), x0 = from.x - f.left, y0 = from.y - f.top;
+  const land = () => {
+    if (d && d.state === 'run') return bonk(d);
+    if (y < -20) say('That was the sky. It did nothing to you.', 1600);
+  };
+  if (still) return land();
+  const img = new Image(); img.src = 'img/rock.webp'; img.alt = ''; img.style.cssText = 'width:54px;z-index:850'; herd.append(img);
+  bod.animate([{ rotate: '0deg' }, { rotate: '-12deg' }, { rotate: '7deg' }, { rotate: '0deg' }], 260);
+  let t = 0;
+  run(dt => {
+    t += dt / .36;
+    if (d && d.state === 'run') { x = d.x; y = d.y - d.h * .55; }
+    const high = Math.sin(Math.PI * Math.min(1, t)) * Math.min(240, H * .4);
+    img.style.transform = `translate(${x0 + (x - x0) * t - 27}px,${y0 + (y - y0) * t - high - 22}px) rotate(${t * 620}deg) scale(${1.1 - .55 * t})`;
+    if (t < 1) return true;
+    img.remove(); land(); return false;
+  });
+}
+meadow.addEventListener('click', e => {
+  const s = middle($('.sarge'));
+  if (e.target.closest('a,button') || Math.hypot(e.clientX - s.x, e.clientY - s.y) < 90) return;
+  const f = field.getBoundingClientRect(), x = e.clientX - f.left, y = e.clientY - f.top, room = e.pointerType === 'mouse' ? 26 : 40;
+  let best = null, far = 1e9;
+  for (const d of deer) {
+    if (d.state !== 'run' || d.wait > 0) continue;
+    const dx = Math.abs(x - d.x), dy = Math.abs(y - (d.y - d.h / 2));
+    if (dx < d.h * .5 + room && dy < d.h * .5 + room && dx + dy < far) { best = d; far = dx + dy; }
+  }
+  throwAt(x, y, best);
+});
+$('#throw').addEventListener('click', () => {
+  const up = deer.filter(d => d.state === 'run' && !(d.wait > 0) && d.y < H + d.h * .3).sort((a, b) => b.g - a.g)[0];
+  if (up) throwAt(up.x, up.y, up);
+});
+addEventListener('resize', () => { measure(); strip(); run(graze); });
+
+/* ------------------------------------------------ 3. the dumpster */
+const bin = $('#dumpster'), found = $('#found'), wearing = $('#wearing'), holy = $('#holy');
+const THOUGHTS = { 5: 'You’re wearing 5. People are starting to look.', 10: 'You’re wearing 10. The raccoons would like their stuff back.', 25: 'You’re wearing 25. You’re less of a bush and more of a location.', 50: 'You’re wearing 50. The county has given you a zip code.' };
+let busy = false;
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+function roll() {
+  let r = Math.random() * 100, rarity = 0;
+  while (rarity < 3 && (r -= ODDS[rarity]) >= 0) rarity++;
+  return pick(JUNK.filter(j => j[1] === rarity));
+}
+bin.addEventListener('click', async () => {
+  if (busy) return;
+  busy = true; $('.stencil').classList.add('gone');
+  const [kind, rarity, name, joke] = roll(), pic = new Image();
+  pic.src = junkPic(kind);
+  if (!still) {
+    bin.animate(Array.from({ length: 9 }, (_, i) => ({ transform: i === 8 ? 'none' : `rotate(${i % 2 ? 3 : -3}deg) translateY(${i % 2 ? -5 : 0}px)` })), 430);
+    await wait(430 + 170 + (rarity === 3 ? 500 : 0));
+    bin.animate([{ transform: 'scale(.94,1.1)' }, { transform: 'scale(1.06,.95)' }, { transform: 'none' }], 300);
+  }
+  bin.classList.add('pop'); did.bin++;
+  found.dataset.rarity = rarity;
+  $('.pic img', found).src = pic.src; $('.what', found).textContent = name; $('.joke', found).textContent = joke; $('.rare', found).textContent = RARE[rarity];
+  if (!still) $('.pic img', found).animate([{ transform: 'scale(.3) rotate(-20deg)' }, { transform: 'scale(1.15)' }, { transform: 'none' }], 320);
+  if (rarity === 3) glory(pic.src);
+  const c = middle(bin);
+  flyToMe(pic.src, { x: c.x, y: c.y - 60 }, () => {
+    wear(kind);
+    wearing.textContent = THOUGHTS[did.junk] || `You’re wearing ${did.junk}.`;
+  }, 110);
+  await wait(still ? 250 : 620);
+  bin.classList.remove('pop'); busy = false;
+});
+function glory(src) {
+  $('img', holy).src = src; holy.hidden = false;
+  const end = () => { holy.hidden = true; };
+  if (still) return void setTimeout(end, 1500);
+  $('i', holy).animate([{ transform: 'none' }, { transform: 'rotate(50deg)' }], 2600);
+  $('img', holy).animate([{ transform: 'scale(0) rotate(-200deg)' }, { transform: 'scale(1.15)', offset: .22 }, { transform: 'none', offset: .3 }, { transform: 'none', offset: .85 }, { transform: 'scale(0)' }], 2600);
+  $('b', holy).animate([{ opacity: 0, transform: 'scale(3)' }, { opacity: 0, transform: 'scale(3)', offset: .22 }, { opacity: 1, transform: 'none', offset: .32 }, { opacity: 1, offset: .9 }, { opacity: 0 }], 2600);
+  holy.animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .9 }, { opacity: 0 }], 2600).finished.finally(end);
+}
+
+/* ------------------------------------------------ 4. the lineup, and the one that moves when you aren't looking */
+$$('.wall button').forEach(b => {
+  b.setAttribute('aria-pressed', b.dataset.who === 'goose');
+  b.addEventListener('click', () => {
+    $$('.wall button').forEach(o => o.setAttribute('aria-pressed', o === b));
+    $$('.charge').forEach(c => c.classList.toggle('on', c.id === 'c-' + b.dataset.who));
+  });
+});
+const wolfAt = $('[data-who=wolf]'), wolf = $('img', wolfAt);
+let onRidge = false, seen = 0, wx = 0, wstep = 0, back = false, caught = null;
+/** It creeps along the lineup toward the others. Looked at (the pointer is close, or it was just pressed) it stops and whistles. */
+function prowl(dt) {
+  if (!onRidge) return false;
+  seen = Math.max(0, seen - dt);
+  const looked = seen > 0 || document.activeElement === wolfAt && wolfAt.matches(':focus-visible');
+  if (looked !== caught) { caught = looked; wolf.src = looked ? 'img/wolf_howl.webp' : 'img/wolf.webp'; }
+  if (!looked) {
+    wstep += dt * 9; wx += dt * 34 * (back ? 1 : -1);
+    if (wx < -wolfAt.parentElement.clientWidth * .34) back = true; else if (wx > 0) back = false;
+    wolfAt.style.transform = `translate(${wx}px,${-Math.abs(Math.sin(wstep)) * 7}px) rotate(${Math.sin(wstep) * 3}deg)`;
+  }
+  return true;
+}
+addEventListener('pointermove', e => {
+  if (!onRidge) return;
+  const r = wolfAt.getBoundingClientRect();
+  if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < Math.max(r.width, r.height) * .62 + 30) seen = e.pointerType === 'mouse' ? 1.2 : 3;
+}, { passive: true });
+wolfAt.addEventListener('click', () => { seen = 3; });
+if (!still) new IntersectionObserver(list => { onRidge = list.at(-1).isIntersecting; if (onRidge) run(prowl); }).observe($('.lineup'));
+
+/* ------------------------------------------------ 5. what Deborah has on you */
+function tellDeborah() {
+  const about = {
+    bonk: did.bonk && `Bonking deer during quiet hours (${did.bonk} ${did.bonk === 1 ? 'count' : 'counts'})`,
+    junk: did.junk && `Wearing refuse in public view (${did.junk} ${did.junk === 1 ? 'piece' : 'pieces'})`,
+    bin: did.bin && `Opening a dumpster without a permit${did.bin > 1 ? ` (${did.bin} times)` : ''}`,
+    kevin: did.kevin && 'Encouraging Kevin', goat: did.goat && 'Being within earshot of a goat',
+  };
+  for (const [key, text] of Object.entries(about)) if (text) {
+    const li = $(`[data-box=${key}]`);
+    li.classList.add('yes'); $('span', li).textContent = text;
+  }
+}
+
+/* ------------------------------------------------ 6. four branches */
+const BRANCH = [[-9, 24, 56, -16], [108, 28, 56, 14], [-5, 80, 52, -6], [106, 84, 52, 8]];
+const taken = [null, null, null, null], pa = $('#branches');
+$$('#shelf button').forEach(b => {
+  b.setAttribute('aria-pressed', false);
+  const tag = $('span', b), price = tag.textContent, name = $('b', b).textContent;
+  b.addEventListener('click', () => {
+    const at = taken.findIndex(t => t?.b === b);
+    if (at >= 0) {
+      taken[at].img.remove(); taken[at] = null; tag.textContent = price; b.setAttribute('aria-pressed', false);
+    } else {
+      const free = taken.indexOf(null);
+      if (free < 0) {
+        pa.textContent = 'You have four branches. Put something back.';
+        if (!still) pa.animate([{ translate: '0' }, { translate: '-9px' }, { translate: '9px' }, { translate: '-6px' }, { translate: '0' }], 300);
+        return;
+      }
+      const [x, y, w, turn] = BRANCH[free], img = new Image(), src = `img/${b.dataset.w}.webp`;
+      img.src = src; img.alt = ''; img.style.cssText = `left:${x}%;top:${y}%;width:${w}%;rotate:${turn}deg;visibility:hidden`;
+      held.append(img); taken[free] = { b, img }; tag.textContent = 'On your bush'; b.setAttribute('aria-pressed', true);
+      flyToMe(src, middle(b), () => { img.style.visibility = ''; });
+    }
+    const left = taken.filter(t => !t).length;
+    pa.textContent = at >= 0 ? `The ${name.toLowerCase()} is back on the shelf. Nobody saw.` : left ? `${['', 'One branch', 'Two branches', 'Three branches'][left]} left.` : 'All four branches full. You look ridiculous.';
+  });
+});
+
+/* ------------------------------------------------ 7. goats. They really bleat. */
+$$('[data-goat]').forEach(b => {
+  let sound;
+  b.addEventListener('click', () => {
+    sound ??= new Audio(`audio/goat${b.dataset.goat}.mp3`);
+    sound.currentTime = 0; sound.play().catch(() => {});
+    did.goat++; tellDeborah();
+    const maa = document.createElement('i'); maa.className = 'maa'; maa.textContent = pick(['MAAAA!', 'BLEH-EH-EH!', 'MEHHH!']); maa.setAttribute('aria-hidden', true); b.append(maa);
+    maa.animate([{ transform: 'scale(.3)' }, { transform: 'scale(1.15) rotate(-5deg)', offset: .2 }, { transform: 'rotate(-5deg)', opacity: 1, offset: .75 }, { opacity: 0 }], 1100).finished.finally(() => maa.remove());
+    if (!still) $('img', b).animate([{ transform: 'none' }, { transform: 'scale(1.06,.9)' }, { transform: 'translateY(-34px) rotate(-5deg)' }, { transform: 'scale(1.04,.94)' }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
+  });
+});
+// and two dogs: Ava goes and gets an acorn, Baxter wags or wakes up
+$('[data-dog=ava]').addEventListener('click', async e => {
+  const img = $('img', e.currentTarget);
+  if (still || img.getAnimations().length) return;
+  img.src = 'img/ava_trot.webp';
+  const trot = (from, to, dir) => img.animate(Array.from({ length: 9 }, (_, i) => ({ transform: `translate(${from + (to - from) * i / 8}px,${i % 2 ? -8 : 0}px) scaleX(${dir})` })), 700).finished;
+  await trot(0, -70, 1); await trot(-70, 0, -1);
+  img.src = 'img/ava_sit.webp';
+  img.animate([{ transform: 'scale(1.04,.92)' }, { transform: 'scale(.97,1.05)' }, { transform: 'none' }], 300);
+});
+const baxter = $('[data-dog=baxter]'), bax = $('img', baxter);
+let nap = 0;
+const asleep = on => { bax.src = `img/baxter_${on ? 'asleep' : 'run'}.webp`; baxter.dataset.nap = on ? 1 : ''; };
+if (Math.random() < .5) asleep(true);
+baxter.addEventListener('click', () => {
+  const woke = baxter.dataset.nap; asleep(false);
+  clearTimeout(nap); nap = setTimeout(asleep, 8000, true);
+  if (!still) bax.animate(woke ? [{ transform: 'none' }, { transform: 'translateY(-30px) rotate(-4deg)' }, { transform: 'none' }] : Array.from({ length: 9 }, (_, i) => ({ transform: i === 8 ? 'none' : `rotate(${i % 2 ? 4 : -4}deg)` })), woke ? 380 : 620);
+});
+// the fair's lights, along the wire drawn in the page
+const wire = $('.lights path');
+for (let i = 1; i < 34; i++) {
+  const p = wire.getPointAtLength(wire.getTotalLength() * i / 34), c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  for (const [k, v] of Object.entries({ cx: p.x, cy: p.y + 8, r: 8, fill: ['#FFD23E', '#EE5A24', '#FFF3DC', '#5FB0E8'][i % 4], stroke: '#2B160A', 'stroke-width': 3 })) c.setAttribute(k, v);
+  wire.parentNode.append(c);
+}
+
+/* ------------------------------------------------ Kevin: after a few still seconds, at most three times */
+const kevin = $('#kevin'), kSay = $('.say', kevin);
+const LINES = ['I kept your leaf. I named it Leaf.', 'It brings out my eyes.', 'I know where you photosynthesize.', 'I told my mom about you.', 'Long time no prune.', 'Do you water yourself, or...?', 'I put you on my resume.', 'It’s not you. It’s shrub.', 'Finders keepers. Ask my lawyer.', 'I’d turn over a new leaf, but I like yours.', 'Nice foliage. Would be a shame.'];
+let visits = 0, idle = 0, leave = 0, hush = false;
+function stayed() { clearTimeout(idle); if (visits < 3 && kevin.hidden) idle = setTimeout(peek, visits ? 14000 : 7000); }
+function peek() {
+  if (document.hidden || hush) return;
+  visits++; kSay.textContent = ''; kevin.hidden = false; kevin.offsetWidth; kevin.classList.add('in-view');
+  leave = setTimeout(goHome, 9000);
+}
+function goHome() { kevin.classList.remove('in-view'); setTimeout(() => { kevin.hidden = true; stayed(); }, 600); }
+kevin.addEventListener('click', () => {
+  if (kSay.textContent) return;
+  did.kevin++; tellDeborah(); kSay.textContent = LINES.splice(Math.random() * LINES.length | 0, 1)[0];
+  clearTimeout(leave); leave = setTimeout(goHome, 2800);
+});
+
+// not at the end of the page
+new IntersectionObserver(list => { hush = list.at(-1).isIntersecting; if (hush) { floating = false; if (!kevin.hidden) goHome(); } }).observe($('.for'));
+
+/* ------------------------------------------------ go */
+small.addEventListener('change', strip); strip(); walk(0);
+measure();
+for (const img of $$('.herd img')) { img.removeAttribute('style'); const d = { img }; enter(d, true); deer.push(d); place(d); img.onload = () => d.state === 'run' && place(d); }
+new IntersectionObserver(list => { onMeadow = list.at(-1).isIntersecting; if (onMeadow) run(graze); }).observe(meadow);
+run(graze);
+addEventListener('load', () => KINDS.forEach(k => { for (const n of [k[0], k[1]]) new Image().src = `img/${n}.webp`; }));
+stayed();

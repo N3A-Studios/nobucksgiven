@@ -1,0 +1,84 @@
+/* Shared by every page: type, colors, signs, footer, and the plain "sheet" pages. The run itself is in home.css. */
+@font-face{font-family:"Londrina Solid";src:url(../fonts/londrina-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Londrina Solid";src:url(../fonts/londrina-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"National Park";src:url(../fonts/national-park.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{
+  --apricot:#F6B06A; --orange:#F59A1E; --leaf:#5E9B2F; --bark:#2B160A; --cone:#EE5A24; --navy:#12142B;
+  --paper:#F6EEDC; --plank:#D59A5B; --plank2:#BC7F43; --card:#C9A06C;
+  --sign:"Londrina Solid","Arial Narrow",Impact,sans-serif; --text:"National Park","Trebuchet MS",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{font-size:max(100%,calc(.4vw + 10px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:500 1.125rem/1.5 var(--text);color:var(--bark);background:var(--navy);overflow-wrap:break-word}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,.big{font-family:var(--sign);font-weight:900;line-height:.94;text-wrap:balance}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.18em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:99;background:var(--orange);border:4px solid var(--bark);padding:.4em .8em;font-weight:700}
+.skip:focus{top:12px}
+
+/* a sign: a wobbly crayon outline behind the words, never on them */
+.board,.arrow,.sheet,.stake,.post{position:relative;isolation:isolate}
+.board::before,.sheet::before,.stake::before,.post::before{content:"";position:absolute;inset:0;z-index:-1;border:5px solid var(--bark);filter:url(#wobble)}
+.board::before,.post::before{background:repeating-linear-gradient(178deg,transparent 0 13px,#2b160a2b 13px 15px,transparent 15px 31px,#2b160a1c 31px 32px),linear-gradient(var(--plank),var(--plank2));border-radius:14px 9px 16px 8px;box-shadow:inset 0 5px 0 #ffe3b366}
+.arrow{display:inline-block;padding:.55em 1.9em .55em 1.1em;font:900 1.4rem/1 var(--sign);text-decoration:none;--fill:var(--orange)}
+.arrow::before,.arrow::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--bark);clip-path:polygon(0 6%,calc(100% - 1.1em) 0,100% 50%,calc(100% - 1.1em) 100%,1% 95%)}
+.arrow::after{inset:5px 8px 5px 5px;z-index:-1;background:var(--fill)}
+.arrow.alt{--fill:var(--paper)}
+.arrow:hover{--fill:#FFC04D}
+.arrow:focus-visible{outline-color:#fff;box-shadow:none}
+
+/* torn, hilly edges between places */
+.edge{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--eh);pointer-events:none}
+.edge .rim,.edge .hill,.trail .rim,.trail .hill{position:absolute;inset:0;-webkit-mask:var(--m) 50% 100%/max(100%,1100px) 100% no-repeat;mask:var(--m) 50% 100%/max(100%,1100px) 100% no-repeat}
+.edge .rim,.trail .rim{background:var(--paper);--m:var(--mr)}
+.edge .hill,.trail .hill{background:var(--g) 50% 100%/var(--tile);--m:var(--mh)}
+:root{--eh:clamp(96px,10vw,210px);--tile:clamp(420px,34vw,640px)}
+
+/* footer, everywhere */
+.foot{position:relative;padding:1.5rem max(6vw,20px) 2.5rem;font-size:1rem}
+.foot p{max-width:62ch}
+.foot .who{font:900 2.2rem/1 var(--sign);margin-bottom:.4rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:1.1rem 0;font-weight:700}
+.foot nav a{padding:.4rem 0}
+
+/* ---------- the plain pages: press, support, privacy, terms, credits, lost ---------- */
+.page{background:var(--g) 50% 0/var(--tile) #6d8a3a;min-height:100vh;--eh:clamp(70px,8vw,130px)}
+.page.p-press{--g:url(../img/ground.webp);--mh:url(../img/edge/grass.svg);--mr:url(../img/edge/grass_rim.svg)}
+.page.p-privacy{--g:url(../img/ground_swamp.webp);--mh:url(../img/edge/swamp.svg);--mr:url(../img/edge/swamp_rim.svg)}
+.page.p-terms{--g:url(../img/ground_lawn.webp);--mh:url(../img/edge/lawn.svg);--mr:url(../img/edge/lawn_rim.svg)}
+.page.p-support{--g:url(../img/ground_snow.webp);--mh:url(../img/edge/snow.svg);--mr:url(../img/edge/snow_rim.svg)}
+.page.p-credits{--g:url(../img/ground_fair.webp);--mh:url(../img/edge/fair.svg);--mr:url(../img/edge/fair_rim.svg)}
+.page.p-lost{--g:url(../img/ground_moon.webp);--mh:url(../img/edge/moon.svg);--mr:url(../img/edge/moon_rim.svg)}
+.band{position:relative;height:clamp(230px,27vw,380px);background:url(../img/sky_back.webp) 50% 100%/cover var(--apricot);overflow:hidden}
+.band .home{position:absolute;z-index:3;left:max(5vw,18px);top:clamp(16px,2.4vw,36px);width:clamp(170px,19vw,290px)}
+.band .edge{bottom:0}
+.band .who{position:absolute;max-width:none;bottom:clamp(26px,3.4vw,52px);height:72%;width:auto}
+.sheet{width:min(860px,100% - 28px);margin:clamp(-60px,-4vw,-24px) auto 3rem;padding:clamp(1.8rem,5vw,4rem) clamp(1.3rem,5vw,4.4rem);z-index:2}
+.sheet::before{background:#fff;border-width:4px;border-radius:5px;box-shadow:0 8px 0 #2b160a33}
+.sheet h1{font-size:clamp(2.6rem,6vw,4.4rem);margin-bottom:.35em}
+.sheet h2{font-size:clamp(1.7rem,3vw,2.2rem);margin:1.7em 0 .4em}
+.sheet h3{font-size:1.35rem;margin:1.2em 0 .25em;font-weight:400}
+.sheet p,.sheet ul,.sheet ol,.sheet dl{max-width:66ch;margin-bottom:.9em}
+.sheet li{margin-bottom:.4em}
+.sheet .draft{font-weight:700;background:#FFE08A;padding:.15em .5em;display:inline-block}
+.sheet dl{display:grid;grid-template-columns:max-content 1fr;gap:.35em 1.4em}
+.sheet dt{font-weight:700}
+.sheet dd{margin:0}
+.page .foot{background:var(--bark);color:#F6E7CF;padding-top:2.2rem}
+.page .foot :focus-visible{outline-color:#fff;box-shadow:none}
+.p-lost .band{background-image:url(../img/sky_moon.webp);background-position:50% 60%}
+@media(max-width:620px){.band .who{scale:.64;transform-origin:100% 100%}}
+@media(max-width:520px){.sheet dl{grid-template-columns:1fr}.sheet dd{margin-bottom:.6em}}
+
+/* the press page's pictures */
+.shots{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));list-style:none;padding:0;max-width:none!important}
+.shots a{display:block;text-decoration:none;font-size:.95rem;line-height:1.35}
+.shots img{width:100%;height:170px;object-fit:contain;background:#E9E2D2;margin-bottom:.45rem;padding:8px}
+.shots .fill img{object-fit:cover;padding:0}
+.shots b{display:block;text-decoration:underline;text-underline-offset:.18em}
+.shots a:hover img{background:var(--apricot)}
+.sheet .for{margin:6rem 0 0}

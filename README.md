@@ -1,0 +1,40 @@
+# No Bucks Given
+
+[![An angry bush wearing a traffic cone, a tire and a toilet seat runs from a herd of deer, with three goats and two dogs](promo/steam/main_1232x706.png)](https://chrisdfennell.github.io/nobucksgiven/)
+
+**You're a bush. The deer want to eat you. You've had enough.**
+
+Throw rocks. Bonk deer. Wear garbage until you're a walking landfill. Befriend three real goats. Lose a leaf to a deer named
+Kevin, who will wear it next time. Nobody dies. They just think about what they did.
+
+No Bucks Given is a hand-drawn game by Fennell Presents, coming to Steam and Android in 2027.
+
+**Play with the website: <https://chrisdfennell.github.io/nobucksgiven/>**
+
+## What's in here
+
+This is the game's website and its pictures. The game itself isn't in here.
+
+| | |
+|---|---|
+| [`press/`](press/) | the press kit: facts, descriptions, character cutouts, and [everything in one zip](press/no-bucks-given-press-kit.zip) |
+| [`promo/steam/`](promo/steam/), [`promo/play/`](promo/play/) | the store pictures, full size |
+| [`promo/paintings/`](promo/paintings/) | the two cover paintings, without words |
+| everything else | the website: plain HTML, CSS and JavaScript, no build step |
+
+All the pages: [the game](https://chrisdfennell.github.io/nobucksgiven/), [press kit](https://chrisdfennell.github.io/nobucksgiven/press/), [support](https://chrisdfennell.github.io/nobucksgiven/support/), [privacy](https://chrisdfennell.github.io/nobucksgiven/privacy/),
+[terms](https://chrisdfennell.github.io/nobucksgiven/terms/), [credits](https://chrisdfennell.github.io/nobucksgiven/credits/), and [a lost page](https://chrisdfennell.github.io/nobucksgiven/404.html).
+
+## Using the pictures
+
+Writing, filming, streaming or drawing something about the game? Use any of it, no need to ask. Stream it, film it, monetize
+it, please. Just don't sell the pictures themselves. The one-page version is in [LICENSE.md](LICENSE.md).
+
+## Found a bug?
+
+In the game or on the site, tell us on the [Issues page](https://github.com/chrisdfennell/nobucksgiven/issues).
+
+## Changing the website
+
+Open the folder through any small web server (`python -m http.server`, for example) and edit away. `css/site.css` is shared by
+every page; `css/home.css` and `js/home.js` are the front page.

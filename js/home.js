@@ -49,7 +49,7 @@ const JUNK = [
   ['left_flip_flop', 0, 'Left Flip-Flop', 'The right one made it out.'],
   ['wet_cardboard', 0, 'Wet Cardboard', 'It used to be a box. It had plans.'],
   ['pool_noodle', 0, 'Pool Noodle', 'Banned from two pools. The noodle, not you.'],
-  ['lost_dog_poster', 0, 'Lost Goat Poster', 'He was under the porch the whole time.'],
+  ['lost_dog_poster', 0, 'Lost Goat Poster', 'She was on the roof of the car the whole time.'],
   ['mystery_remote', 0, 'Mystery Remote', 'It does something. Somewhere. To someone.'],
   ['fruitcake', 1, 'Fruitcake', 'It has been to nine Christmases.'],
   ['tube_man', 1, 'Inflatable Tube Man', 'Everything must go. Starting with you.'],
@@ -474,6 +474,14 @@ function tellDeborah() {
     li.classList.add('yes'); $('span', li).textContent = text;
   }
 }
+
+/* ------------------------------------------------ 5. things you probably shouldn't do */
+const tally = $('.tally');
+$$('.todo button').forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  const n = $$('.todo [aria-pressed=true]').length;
+  tally.textContent = n === 0 ? 'Nothing? Deborah is pleased.' : n === 10 ? 'All ten. That’s 10 of 60. The other fifty are in the game.' : n === 1 ? '1 of 60. On a website. Bold.' : `${n} of 60. Self-reported.`;
+}));
 
 /* ------------------------------------------------ 6. four branches */
 const BRANCH = [[-9, 24, 56, -16], [108, 28, 56, 14], [-5, 80, 52, -6], [106, 84, 52, 8]];

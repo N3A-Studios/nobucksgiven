@@ -207,6 +207,18 @@ html:not(.js) .stump{display:none}
 .boxes li.yes::after{content:"";position:absolute;left:.45rem;top:-.25rem;width:.7rem;height:1.5rem;border:solid #D3271B;border-width:0 6px 6px 0;rotate:38deg;border-radius:0 0 6px 0}
 .sig{font:400 2.6rem/1 var(--sign);color:#1B3F9C;rotate:-4deg;margin-top:.7rem;transform:skewX(-14deg);transform-origin:0 100%}
 
+.todo{position:relative;max-width:44rem;margin-top:clamp(3rem,6vw,6rem);padding:clamp(1.6rem,3vw,2.6rem) clamp(1.2rem,3vw,2.6rem) clamp(1.4rem,3vw,2.2rem) clamp(3.4rem,6vw,5.2rem);background:linear-gradient(90deg,transparent calc(clamp(2.4rem,4.6vw,4rem) - 2px),#E0645A calc(clamp(2.4rem,4.6vw,4rem) - 2px) calc(clamp(2.4rem,4.6vw,4rem) + 1px),transparent 0),repeating-linear-gradient(transparent 0 calc(1.6rem - 1px),#9DB7D5 calc(1.6rem - 1px) 1.6rem),#FDF3A7;box-shadow:0 10px 16px #0005;rotate:-.8deg}
+.todo::before{content:"";position:absolute;left:0;right:0;top:-14px;height:24px;background:#C9A06C;border:4px solid var(--bark);border-radius:6px}
+.todo h3{font-size:clamp(2rem,3.4vw,3.4rem);line-height:1}
+.todo>p{margin:.6rem 0 1rem;font-weight:600}
+.todo ul{list-style:none;padding:0}
+.todo button{position:relative;display:block;width:100%;text-align:left;padding:.35rem 0 .35rem 2.4rem;line-height:1.3}
+.todo button::before{content:"";position:absolute;left:0;top:.45rem;width:1.4rem;height:1.4rem;border:3px solid var(--bark);background:#FFFDF6}
+.todo button[aria-pressed=true]::after{content:"";position:absolute;left:.45rem;top:.05rem;width:.7rem;height:1.5rem;border:solid #D3271B;border-width:0 6px 6px 0;rotate:38deg;border-radius:0 0 6px 0}
+.todo button[aria-pressed=true] b{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#D3271B}
+.todo b{font:900 1.2em/1 var(--sign)}
+.tally{margin-top:1rem;font:900 clamp(1.3rem,2vw,1.8rem)/1.1 var(--sign);color:#B8261B}
+
 /* ---------- 6. The Mega-Mart ---------- */
 .asphalt h2,.asphalt .lead,.fair h2,.fair .lead,.aside{text-shadow:0 2px 0 #0009,0 0 14px #000a}
 .shelf{display:grid;grid-template-columns:repeat(5,1fr);margin-top:2rem;background:radial-gradient(circle,#8e8674 2.2px,transparent 2.8px) 0 0/22px 22px #CFC6B2;border:6px solid var(--bark);color:var(--bark)}

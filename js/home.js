@@ -266,6 +266,7 @@ const basket = $('#basket'), tyson = $('.tyson'), ty = $('img', tyson);
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 basket.addEventListener('click', async () => {
   if (!tyson.hidden) return;
+  ty.loading = 'eager';
   const pose = async n => { ty.src = `img/tyson_${n}.webp`; await ty.decode().catch(() => {}); tyson.dataset.pose = n; };
   for (const n of ['eat', 'sit']) new Image().src = `img/tyson_${n}.webp`;
   tyson.hidden = false;

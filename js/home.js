@@ -296,9 +296,25 @@ function roll() {
   while (rarity < 3 && (r -= ODDS[rarity]) >= 0) rarity++;
   return pick(JUNK.filter(j => j[1] === rarity));
 }
+// Dillion is on it. He moves the third time, and not for you.
+const loaf = $('.loaf', bin), stencil = $('.stencil');
+let asked = 0;
 bin.addEventListener('click', async () => {
   if (busy) return;
-  busy = true; $('.stencil').classList.add('gone');
+  if (asked < 2) {
+    stencil.textContent = ['That’s Dillion.', 'He heard you.'][asked++];
+    if (!still) bin.animate([{ transform: 'none' }, { transform: 'rotate(1.4deg)' }, { transform: 'rotate(-1.4deg)' }, { transform: 'none' }], 240);
+    return;
+  }
+  busy = true; stencil.classList.add('gone');
+  if (asked++ === 2) {
+    if (!still) {
+      loaf.src = 'img/dillion_sit.webp'; loaf.style.width = '33%';
+      await wait(650);
+      await loaf.animate([{ transform: 'none' }, { transform: 'translate(-60%,-34%) rotate(-10deg)', offset: .3 }, { transform: 'translate(-190%,150%) rotate(-24deg)', opacity: 1, offset: .9 }, { transform: 'translate(-215%,190%) rotate(-28deg)', opacity: 0 }], { duration: 900, easing: 'ease-in' }).finished;
+    }
+    loaf.remove();
+  }
   const [kind, rarity, name, joke] = roll(), pic = new Image();
   pic.src = junkPic(kind);
   if (!still) {
@@ -380,10 +396,11 @@ const taken = [null, null, null, null], pa = $('#branches');
 $$('#shelf button').forEach(b => {
   b.setAttribute('aria-pressed', false);
   const tag = $('span', b), price = tag.textContent, name = $('b', b).textContent;
+  const putBack = at => { taken[at].img.remove(); taken[at] = null; tag.textContent = price; b.setAttribute('aria-pressed', false); };
   b.addEventListener('click', () => {
     const at = taken.findIndex(t => t?.b === b);
     if (at >= 0) {
-      taken[at].img.remove(); taken[at] = null; tag.textContent = price; b.setAttribute('aria-pressed', false);
+      putBack(at);
     } else {
       const free = taken.indexOf(null);
       if (free < 0) {
@@ -393,12 +410,35 @@ $$('#shelf button').forEach(b => {
       }
       const [x, y, w, turn] = BRANCH[free], img = new Image(), src = `img/${b.dataset.w}.webp`;
       img.src = src; img.alt = ''; img.style.cssText = `left:${x}%;top:${y}%;width:${w}%;rotate:${turn}deg;visibility:hidden`;
-      held.append(img); taken[free] = { b, img }; tag.textContent = 'On your bush'; b.setAttribute('aria-pressed', true);
+      held.append(img); taken[free] = { b, img, src, name, putBack }; tag.textContent = 'On your bush'; b.setAttribute('aria-pressed', true);
       flyToMe(src, middle(b), () => { img.style.visibility = ''; });
     }
     const left = taken.filter(t => !t).length;
     pa.textContent = at >= 0 ? `The ${name.toLowerCase()} is back on the shelf. Nobody saw.` : left ? `${['', 'One branch', 'Two branches', 'Three branches'][left]} left.` : 'All four branches full. You look ridiculous.';
   });
+});
+
+// Dillion pushes one of them off the shelf. Slowly. He looks at you the whole time.
+const dillion = $('#dillion'), cat = $('img', dillion);
+let pushing = false;
+dillion.addEventListener('click', async () => {
+  const t = pick(taken.filter(Boolean));
+  if (pushing) return;
+  if (!t) { pa.textContent = 'Dillion would push something of yours off the shelf, but you don’t own anything.'; return; }
+  pushing = true;
+  t.putBack(taken.indexOf(t));
+  if (!still) {
+    const img = new Image(); img.src = t.src; img.alt = ''; dillion.parentElement.append(img);
+    await img.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.1)' }, { transform: 'none' }], 300).finished;
+    await wait(700);
+    cat.src = 'img/dillion_push.webp'; cat.className = 'push';
+    await img.animate([{ transform: 'none' }, { transform: 'translateX(22%)', offset: .4 }, { transform: 'translateX(22%)', offset: .55 }, { transform: 'translateX(75%) rotate(14deg)' }], { duration: 2800, fill: 'forwards' }).finished;
+    img.animate([{ transform: 'translateX(75%) rotate(14deg)' }, { transform: `translate(130%,${innerHeight}px) rotate(260deg)` }], { duration: 900, easing: 'ease-in', fill: 'forwards' }).finished.finally(() => img.remove());
+    await wait(900);
+    cat.src = 'img/dillion_sit.webp'; cat.className = '';
+  }
+  pa.textContent = `Dillion pushed your ${t.name.toLowerCase()} off the shelf. He looked right at you.`;
+  pushing = false;
 });
 
 /* ------------------------------------------------ 7. goats. They really bleat. */

@@ -113,6 +113,7 @@ html:not(.js) .hint{display:none}
 #dumpster .open,#dumpster.pop .shut{visibility:hidden}
 #dumpster.pop .open{visibility:visible}
 #dumpster:focus-visible{outline-offset:-4px}
+#dumpster .loaf{width:46%;left:30%;bottom:64%;z-index:1;filter:none}
 .stencil{position:absolute;left:0;right:0;top:58%;text-align:center;font:900 clamp(2rem,3.4vw,3.6rem)/1 var(--sign);color:#FFF6DC;rotate:-3deg;pointer-events:none}
 .stencil.gone{visibility:hidden}
 .card{position:relative;isolation:isolate;padding:clamp(1.7rem,3vw,3.2rem)}
@@ -179,6 +180,14 @@ html:not(.js) .hint{display:none}
 /* ---------- 6. The Mega-Mart ---------- */
 .asphalt h2,.asphalt .lead,.fair h2,.fair .lead,.aside{text-shadow:0 2px 0 #0009,0 0 14px #000a}
 .shelf{display:grid;grid-template-columns:repeat(5,1fr);margin-top:2rem;background:radial-gradient(circle,#8e8674 2.2px,transparent 2.8px) 0 0/22px 22px #CFC6B2;border:6px solid var(--bark);color:var(--bark)}
+.ledge{position:relative;display:flex;justify-content:flex-end;height:clamp(112px,11.5vw,210px);margin-top:-4.6rem;padding-right:clamp(84px,9vw,170px)}
+.ledge+.shelf{margin-top:-4px}
+html:not(.js) .ledge+.shelf{margin-top:2rem}
+#dillion{position:relative;z-index:1;height:100%}
+#dillion img{height:100%;width:auto;max-width:none}
+#dillion img.push{scale:-1 1}
+#dillion span{position:absolute;right:calc(100% + 10px);bottom:8px;white-space:nowrap;background:#FFD94A;color:var(--bark);border:3px solid var(--bark);padding:.2em .7em;font-weight:700;font-size:.92rem;rotate:-2deg}
+.ledge>img{position:absolute;right:1%;bottom:0;width:clamp(70px,7.4vw,140px);height:auto;z-index:2;pointer-events:none;transform-origin:70% 80%}
 .shelf button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:1.2rem .7rem 0;border-bottom:0}
 .shelf img{height:clamp(84px,9vw,170px);width:auto;max-width:92%;object-fit:contain;transition:transform .15s;transform-origin:50% 100%}
 .shelf button:hover img{transform:rotate(-4deg) scale(1.05)}
@@ -296,6 +305,7 @@ html:not(.js) .hint{display:none}
   .room{position:relative;left:0;top:0;right:0;padding:1.1rem 1.1rem .4rem;background:#FBF8EF}
   .wall+.wall{--u:5.9cqw;border-top:5px solid var(--bark);padding-top:calc(var(--u)*6.9);padding-left:1.6rem}
   .wall button span,.wall[data-from]::before,.wall[data-from]::after{font-size:.82rem}
+  .ledge{margin-top:1rem}
   .fence{flex-direction:column;gap:3.4rem;padding-right:20px;margin-right:-20px;padding-bottom:3rem}
   .fence::before{background-size:auto 210px;background-repeat:repeat;top:2%;bottom:0}
   .flyer{width:100%;max-width:26rem;flex:none}

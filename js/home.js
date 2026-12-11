@@ -245,8 +245,7 @@ function throwAt(x, y, d) {
   });
 }
 meadow.addEventListener('click', e => {
-  const s = middle($('.sarge'));
-  if (e.target.closest('a,button') || Math.hypot(e.clientX - s.x, e.clientY - s.y) < 90) return;
+  if (e.target.closest('a,button') || [$('.sarge'), $('.tyson-far')].some(d => Math.hypot(e.clientX - middle(d).x, e.clientY - middle(d).y) < 90)) return;
   const f = field.getBoundingClientRect(), x = e.clientX - f.left, y = e.clientY - f.top, room = e.pointerType === 'mouse' ? 26 : 40;
   let best = null, far = 1e9;
   for (const d of deer) {
@@ -262,11 +261,36 @@ $('#throw').addEventListener('click', () => {
 });
 addEventListener('resize', () => { measure(); strip(); run(graze); });
 
+/* ------------------------------------------------ 2. the picnic basket */
+const basket = $('#basket'), tyson = $('.tyson'), ty = $('img', tyson);
+const wait = ms => new Promise(ok => setTimeout(ok, ms));
+basket.addEventListener('click', async () => {
+  if (!tyson.hidden) return;
+  const pose = async n => { ty.src = `img/tyson_${n}.webp`; await ty.decode().catch(() => {}); tyson.dataset.pose = n; };
+  for (const n of ['eat', 'sit']) new Image().src = `img/tyson_${n}.webp`;
+  tyson.hidden = false;
+  const r = tyson.getBoundingClientRect(), w = r.width, at = x => ({ transform: `translateX(${x}px)` });
+  const run = async (from, to, ms, easing) => {
+    const strides = ty.animate([{ transform: 'rotate(1.5deg)' }, { transform: 'translateY(-13px) rotate(-1.5deg)' }, { transform: 'rotate(1.5deg)' }], { duration: 330, iterations: Infinity });
+    await tyson.animate([at(from), at(to)], { duration: ms, easing, fill: 'forwards' }).finished;
+    strides.cancel();
+  };
+  const stand = x => { tyson.getAnimations().forEach(a => a.cancel()); tyson.style.transform = at(x).transform; };
+  stand(innerWidth);
+  if (!still) { await pose('run'); await run(innerWidth - r.left + 30, w * .3, 1700, 'cubic-bezier(.25,.5,.6,1)'); }
+  await pose('eat'); stand(0); basket.style.visibility = 'hidden';
+  if (!still) ty.animate([{ transform: 'none' }, { transform: 'translateY(3px) rotate(.5deg)' }], { duration: 300, iterations: 12, direction: 'alternate' });
+  await wait(3600);
+  await pose('sit'); stand(w * .56); basket.style.visibility = '';
+  await wait(4000);
+  if (!still) { await pose('run'); await run(w * .4, -r.left - w - 40, 3000, 'cubic-bezier(.4,0,.8,.8)'); }
+  tyson.hidden = true; stand(0);
+});
+
 /* ------------------------------------------------ 3. the dumpster */
 const bin = $('#dumpster'), found = $('#found'), wearing = $('#wearing'), holy = $('#holy');
 const THOUGHTS = { 5: 'You’re wearing 5. People are starting to look.', 10: 'You’re wearing 10. The raccoons would like their stuff back.', 25: 'You’re wearing 25. You’re less of a bush and more of a location.', 50: 'You’re wearing 50. The county has given you a zip code.' };
 let busy = false;
-const wait = ms => new Promise(ok => setTimeout(ok, ms));
 function roll() {
   let r = Math.random() * 100, rarity = 0;
   while (rarity < 3 && (r -= ODDS[rarity]) >= 0) rarity++;
@@ -422,7 +446,7 @@ const LINES = ['I kept your leaf. I named it Leaf.', 'It brings out my eyes.', '
 let visits = 0, idle = 0, leave = 0, hush = false;
 function stayed() { clearTimeout(idle); if (visits < 3 && kevin.hidden) idle = setTimeout(peek, visits ? 14000 : 7000); }
 function peek() {
-  if (document.hidden || hush) return;
+  if (document.hidden || hush || !tyson.hidden) return;
   visits++; kSay.textContent = ''; kevin.hidden = false; kevin.offsetWidth; kevin.classList.add('in-view');
   leave = setTimeout(goHome, 9000);
 }

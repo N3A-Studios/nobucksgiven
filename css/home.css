@@ -53,7 +53,8 @@ span.sc b{position:absolute;font:900 1em/1 var(--sign);white-space:nowrap;transl
 .sky{position:absolute;left:0;right:0;top:0;height:calc(var(--hz) + 14px);overflow:hidden;container-type:size;background:var(--apricot)}
 /* the painting covers the sky, and whoever stands on its hills stays on them at every size */
 .paint{position:absolute;left:60%;bottom:0;width:max(100cqw,231.9cqh);aspect-ratio:2560/1104;translate:-60% 0;background:url(../img/sky_back.webp) 0 0/100% 100%}
-.sarge{position:absolute;left:89.4%;bottom:28.1%;height:clamp(40px,3.5vw,84px);width:auto;translate:-50% 0}
+.sarge,.tyson-far{position:absolute;left:86.6%;bottom:27.5%;height:clamp(40px,3.5vw,84px);width:auto;translate:-50% 0}
+.tyson-far{left:89.8%;bottom:28%;height:clamp(31px,2.75vw,66px)}
 .field{position:absolute;left:0;right:0;top:var(--hz);bottom:0;perspective:700px;perspective-origin:50% 0}
 /* drawn big and scaled down, so the browser keeps it sharp where it comes close */
 .grass{--q:2.5;position:absolute;left:50%;top:0;width:calc(124%*var(--q));height:calc(690px*var(--q));margin-left:calc(-62%*var(--q));transform:rotateX(74deg) scale(calc(1/var(--q)));transform-origin:50% 0;background:url(../img/ground.webp) 50% 0/calc(300px*var(--q)) #8CB84C}
@@ -94,6 +95,14 @@ html:not(.js) .hint{display:none}
 .bushlet>img~img{position:absolute;max-width:none;translate:-50% -50%}
 .stake{display:inline-block;margin-top:clamp(.8rem,2vw,2rem);padding:.35em .8em;font:400 clamp(1.1rem,1.5vw,1.6rem)/1 var(--sign)}
 .stake::before{background:var(--plank);border-width:4px;border-radius:6px}
+
+.picnic{--w:clamp(92px,9vw,170px);position:relative;height:calc(var(--w)*1.75);margin-top:clamp(2rem,4vw,5rem)}
+#basket,.tyson{position:absolute;left:18%;bottom:0;width:var(--w)}
+#basket img{width:100%}
+.tyson{width:calc(var(--w)*2.06);height:100%;pointer-events:none}
+.tyson[hidden]{display:none}
+.tyson img{position:absolute;left:0;bottom:0;width:100%}
+.tyson[data-pose=sit] img{width:48%;bottom:-2%}
 
 /* ---------- 3. The Swamp ---------- */
 .puddle{position:absolute;width:min(56vw,900px);left:-9vw;bottom:15%;opacity:.95}
@@ -216,6 +225,7 @@ html:not(.js) .hint{display:none}
 .lunar .foot{padding-bottom:3rem}
 .for{display:flex;align-items:flex-end;gap:1rem;margin-top:13rem;color:#F6E7CF;font-size:1.25rem;font-weight:500;line-height:1}
 .for img{height:84px;width:auto}
+.for img:first-child{height:68px}
 
 /* ---------- junk lying around ---------- */
 .litter{position:absolute;width:clamp(52px,5.6vw,104px);height:auto;z-index:1;pointer-events:none}
@@ -270,7 +280,8 @@ html:not(.js) .hint{display:none}
   .top{top:4px}
   .grass{--q:1.6}
   .paint{width:max(100cqw,100cqh);aspect-ratio:1;background-image:url(../img/sky_back_s.webp)}
-  .sarge{left:74%;bottom:17.3%;height:36px}
+  .sarge{left:71%;bottom:17.4%;height:36px}
+  .tyson-far{left:78%;bottom:17.5%;height:28px}
   .far:nth-of-type(n+3):nth-of-type(-n+4){display:none}
   .hint{bottom:calc(var(--eh)*1.35 + 9rem);left:auto;right:16px;width:auto;max-width:12.5rem;padding:.8rem 1.1rem}
   .hint::after{height:3rem}

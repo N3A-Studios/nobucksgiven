@@ -641,6 +641,15 @@ addEventListener('scroll', whereAmI, { passive: true }); whereAmI();
 map.addEventListener('click', () => { whereAmI(); bigmap.showModal(); });
 bigmap.addEventListener('click', e => { if (e.target === bigmap) bigmap.close(); const a = e.target.closest('a'); if (a) bigmap.close(); });
 
+/* ------------------------------------------------ the TVs: YouTube only once you press play */
+$$('.play[data-yt]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+  f.title = a.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  a.replaceWith(f); f.focus();
+}));
+
 /* ------------------------------------------------ postcards: big when pressed */
 const box = $('#lightbox'), shots = $$('#postcards a[data-cap]');
 let shown = 0;

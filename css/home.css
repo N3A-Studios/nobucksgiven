@@ -283,6 +283,18 @@ html:not(.js) .ledge+.shelf{margin-top:2rem}
 .trip h3{font-size:clamp(2.4rem,4.4vw,4.6rem)}
 .tv{position:relative;margin:1.6rem 0 0;max-width:46rem;padding:clamp(14px,2vw,28px) clamp(70px,8vw,120px) clamp(14px,2vw,28px) clamp(14px,2vw,28px);background:repeating-linear-gradient(90deg,#7a4a22 0 9px,#6a3e1b 9px 11px),#7a4a22;border:5px solid var(--bark);border-radius:22px;box-shadow:0 10px 0 #0006}
 .screen{aspect-ratio:16/9;border:5px solid var(--bark);border-radius:28px/22px;background:radial-gradient(#3b4150,#15171d);display:grid;place-items:center;overflow:hidden}
+.tvs{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(1rem,3vw,3rem);align-items:end;margin-top:1.6rem;max-width:72rem}
+.tvs .tv{margin:0;max-width:none}
+.tv.small{padding-right:clamp(50px,5vw,80px)}
+.tv.small .knob{width:clamp(22px,2.4vw,36px);right:clamp(14px,1.6vw,26px)}
+.play{position:relative;display:block;width:100%;height:100%}
+.play img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.8)}
+.play::before{content:"";position:absolute;left:50%;top:44%;width:clamp(56px,6vw,96px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--orange);border:5px solid var(--bark);box-shadow:0 6px 0 #0007}
+.play::after{content:"";position:absolute;left:50%;top:44%;translate:-35% -50%;border-style:solid;border-width:clamp(12px,1.3vw,20px) 0 clamp(12px,1.3vw,20px) clamp(20px,2.2vw,34px);border-color:transparent transparent transparent var(--bark)}
+.play b{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:900 clamp(1rem,1.7vw,1.9rem)/1.1 var(--sign);color:#FFF6DC;-webkit-text-stroke:7px var(--bark);paint-order:stroke fill;padding:0 .6rem}
+.play:hover img{filter:none}
+.play:focus-visible{outline-offset:-8px}
+.screen iframe{width:100%;height:100%;border:0}
 .screen p{font:900 clamp(1.3rem,2.4vw,2.4rem)/1.1 var(--sign);color:#E8F0F2;text-align:center;padding:1rem 2rem;max-width:22ch}
 .screen video{width:100%;height:100%;object-fit:cover}
 .knob{position:absolute;right:clamp(20px,2.6vw,40px);width:clamp(30px,3.4vw,52px);aspect-ratio:1;border-radius:50%;background:#C9B48A;border:4px solid var(--bark);top:28%}
@@ -409,6 +421,7 @@ html:not(.js) .ledge+.shelf{margin-top:2rem}
 .plaque{padding:clamp(1.4rem,3vw,2.6rem) clamp(1.3rem,3.4vw,3rem);max-width:52rem}
 .lunar .foot{padding-inline:20px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tvs{grid-template-columns:1fr}
   .tv{padding-right:56px}
   .kevin{bottom:100px}
 }

@@ -1,0 +1,159 @@
+"""Checks the site against docs/specs, without a browser. Run: python -m unittest discover tests"""
+import re
+import unittest
+import zipfile
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+HOME = "https://playnobucksgiven.com"
+PAGES = sorted(p for p in ROOT.rglob("*.html") if not p.relative_to(ROOT).parts[0].startswith("."))
+LOADS = {("img", "src"), ("script", "src"), ("iframe", "src"), ("audio", "src"), ("video", "src"), ("video", "poster"),
+         ("source", "src"), ("embed", "src"), ("object", "data"), ("use", "href"), ("image", "href")}
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path, self.tags, self.title, self._in_title = path, [], "", False
+        self.feed(path.read_text(encoding="utf-8"))
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+        self._in_title = tag == "title"
+
+    def handle_endtag(self, tag):
+        self._in_title = False
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+
+    def all(self, tag):
+        return [a for t, a in self.tags if t == tag]
+
+    def links(self):
+        """Every address on the page: (address, does the page load it by itself)."""
+        for tag, a in self.tags:
+            loads = tag == "link" and a.get("rel") != "canonical"
+            for name in ("href", "src", "poster", "data"):
+                if a.get(name):
+                    yield a[name], loads or (tag, name) in LOADS
+            for part in (a.get("srcset") or "").split(","):
+                if part.strip():
+                    yield part.split()[0], True
+            yield from ((u, True) for u in css_links(a.get("style") or ""))
+
+
+def css_links(css):
+    return re.findall(r"url\(\s*['\"]?([^'\")]+)", css) + re.findall(r"@import\s+['\"]([^'\"]+)", css)
+
+
+def outside(address):
+    return bool(urlsplit(address).netloc) and not address.startswith(HOME + "/")
+
+
+def target(address, source):
+    """The file an inside address means."""
+    path = unquote(urlsplit(address).path)
+    file = ROOT / path.lstrip("/") if path.startswith("/") else (source.parent / path if path else source)
+    return file / "index.html" if file.is_dir() else file
+
+
+SITE = [Page(p) for p in PAGES]
+STYLES = sorted(ROOT.rglob("*.css"))
+SCRIPT = "".join(f.read_text(encoding="utf-8") for f in sorted((ROOT / "js").glob("*.js")))
+
+
+class Site(unittest.TestCase):
+    def test_SITE_001_every_inside_link_and_file_exists(self):
+        wanted = [(p.path, a) for p in SITE for a, _ in p.links()]
+        wanted += [(s, a) for s in STYLES for a in css_links(s.read_text(encoding="utf-8"))]
+        wanted += [(p.path, a["content"]) for p in SITE for a in p.all("meta") if a.get("property") == "og:image"]
+        missing = [f"{s.relative_to(ROOT)}: {a}" for s, a in wanted
+                   if urlsplit(a).scheme in ("", "https") and not outside(a) and not target(a, s).is_file()]
+        self.assertGreater(len(wanted), 10)
+        self.assertEqual(missing, [])
+
+    def test_SITE_002_every_link_to_a_place_on_a_page_finds_it(self):
+        ids = {p.path.resolve(): {a["id"] for _, a in p.tags if a.get("id")} for p in SITE}
+        lost = []
+        for p in SITE:
+            for a in (x.get("href", "") for x in p.all("a")):
+                spot, file = urlsplit(a).fragment, target(a, p.path).resolve()
+                if spot and not outside(a) and spot not in ids.get(file, ()):
+                    lost.append(f"{p.path.relative_to(ROOT)}: {a}")
+        self.assertEqual(lost, [])
+
+    def test_SITE_003_every_page_says_what_it_is(self):
+        self.assertEqual(len({p.title for p in SITE}), len(SITE), "two pages share a title")
+        for p in SITE:
+            with self.subTest(page=str(p.path.relative_to(ROOT))):
+                self.assertTrue(p.title.strip())
+                self.assertEqual(p.all("html")[0].get("lang"), "en")
+                self.assertEqual(len(p.all("h1")), 1)
+                if p.path.name != "404.html":
+                    self.assertTrue([a for a in p.all("meta") if a.get("name") == "description" and a.get("content")])
+
+    def test_SITE_004_every_picture_has_an_alt_text(self):
+        bare = [f"{p.path.relative_to(ROOT)}: {a.get('src')}" for p in SITE for a in p.all("img") if a.get("alt") is None]
+        self.assertEqual(bare, [])
+
+    def test_SITE_005_the_sitemap_lists_every_page(self):
+        listed = set(re.findall(r"<loc>(.+?)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
+        pages = {HOME + "/" + p.relative_to(ROOT).as_posix().replace("index.html", "") for p in PAGES if p.name != "404.html"}
+        self.assertEqual(listed, pages)
+
+
+class Privacy(unittest.TestCase):
+    def test_PRIV_001_no_page_loads_anything_from_another_site(self):
+        loaded = [(p.path.name, a) for p in SITE for a, loads in p.links() if loads and outside(a)]
+        loaded += [(s.name, a) for s in STYLES for a in css_links(s.read_text(encoding="utf-8")) if outside(a)]
+        self.assertEqual(loaded, [])
+
+    def test_PRIV_002_nothing_is_kept_or_sent(self):
+        code = SCRIPT + "".join(p.path.read_text(encoding="utf-8") for p in SITE)
+        for word in ("document.cookie", "cookieStore", "localStorage", "sessionStorage", "indexedDB", "sendBeacon",
+                     "XMLHttpRequest", "WebSocket", "EventSource", "gtag", "googletagmanager"):
+            self.assertNotIn(word, code)
+        self.assertNotRegex(code, r"\bfetch\s*\(")
+        sends = [(p.path.name, tag) for p in SITE for tag, a in p.tags
+                 if (tag == "form" and a.get("method") != "dialog") or {"action", "formaction", "formmethod", "ping"} & a.keys()]
+        self.assertEqual(sends, [])
+
+    def test_PRIV_003_youtube_loads_only_after_pressing_play(self):
+        self.assertEqual([p.path.name for p in SITE if p.all("iframe")], [])
+        made = re.findall(r"createElement\('iframe'\)", SCRIPT)
+        press = re.search(r"\$\$\('\.play\[data-yt\]'\)\.forEach\(a => a\.addEventListener\('click', e => \{(.+?)\n\}\)\);", SCRIPT, re.S)
+        self.assertEqual(len(made), 1)
+        self.assertIn("createElement('iframe')", press[1])
+        self.assertEqual(re.findall(r"https://[\w.-]*youtu[\w.-]*", SCRIPT), ["https://www.youtube-nocookie.com"])
+
+    def test_PRIV_004_a_video_still_opens_without_javascript(self):
+        plays = [a for p in SITE for a in p.all("a") if "data-yt" in a]
+        self.assertTrue(plays)
+        for a in plays:
+            self.assertEqual(a["href"], "https://youtu.be/" + a["data-yt"])
+
+
+class Press(unittest.TestCase):
+    PAGE = (ROOT / "press/index.html").read_text(encoding="utf-8")
+    ZIP = ROOT / "press/no-bucks-given-press-kit.zip"
+
+    def test_PRESS_001_the_zip_has_every_character_on_the_page(self):
+        with zipfile.ZipFile(self.ZIP) as z:
+            self.assertIsNone(z.testzip())
+            inside = {n.split("/", 1)[1] for n in z.namelist()}
+        shown = set(re.findall(r'href="(characters/[^"]+)" download', self.PAGE))
+        self.assertTrue(shown)
+        self.assertEqual(shown - inside, set())
+        self.assertLessEqual({"README.txt", "LICENSE.txt", "logo.png"}, inside)
+
+    def test_PRESS_002_the_page_tells_the_size_of_the_zip(self):
+        said = int(re.search(r"Download it all \((\d+) MB\)", self.PAGE)[1])
+        self.assertLess(abs(said - self.ZIP.stat().st_size / 1e6), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

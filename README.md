@@ -38,3 +38,6 @@ In the game or on the site, tell us on the [Issues page](https://github.com/chri
 
 Open the folder through any small web server (`python -m http.server`, for example) and edit away. `css/site.css` is shared by
 every page; `css/home.css` and `js/home.js` are the front page.
+
+What the site must do is in [`docs/specs/`](docs/specs/), and `python -m unittest discover tests` checks it. Change the spec
+first, then the test, then the page.

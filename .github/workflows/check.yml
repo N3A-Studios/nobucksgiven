@@ -1,0 +1,15 @@
+# Checks the site and compares the tests with docs/specs. The shared part: N3A-Studios/.github
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: N3A-Studios/.github/.github/workflows/check.yml@main
+    with:
+      test-command: python3 -m unittest discover -v tests
+      tests: tests
+      strict: false

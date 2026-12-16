@@ -114,11 +114,12 @@ class Privacy(unittest.TestCase):
 
     def test_PRIV_002_nothing_is_kept_or_sent(self):
         code = SCRIPT + "".join(p.path.read_text(encoding="utf-8") for p in SITE)
-        for word in ("document.cookie", "cookieStore", "localStorage", "sessionStorage", "indexedDB", "sendBeacon", "fetch(",
+        for word in ("document.cookie", "cookieStore", "localStorage", "sessionStorage", "indexedDB", "sendBeacon",
                      "XMLHttpRequest", "WebSocket", "EventSource", "gtag", "googletagmanager"):
             self.assertNotIn(word, code)
+        self.assertNotRegex(code, r"\bfetch\s*\(")
         sends = [(p.path.name, tag) for p in SITE for tag, a in p.tags
-                 if (tag == "form" and a.get("method") != "dialog") or "formaction" in a or "ping" in a]
+                 if (tag == "form" and a.get("method") != "dialog") or {"action", "formaction", "formmethod", "ping"} & a.keys()]
         self.assertEqual(sends, [])
 
     def test_PRIV_003_youtube_loads_only_after_pressing_play(self):

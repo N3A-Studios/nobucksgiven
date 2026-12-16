@@ -117,6 +117,9 @@ class Privacy(unittest.TestCase):
         for word in ("document.cookie", "cookieStore", "localStorage", "sessionStorage", "indexedDB", "sendBeacon", "fetch(",
                      "XMLHttpRequest", "WebSocket", "EventSource", "gtag", "googletagmanager"):
             self.assertNotIn(word, code)
+        sends = [(p.path.name, tag) for p in SITE for tag, a in p.tags
+                 if (tag == "form" and a.get("method") != "dialog") or "formaction" in a or "ping" in a]
+        self.assertEqual(sends, [])
 
     def test_PRIV_003_youtube_loads_only_after_pressing_play(self):
         self.assertEqual([p.path.name for p in SITE if p.all("iframe")], [])

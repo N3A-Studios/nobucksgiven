@@ -113,8 +113,28 @@ class Site(unittest.TestCase):
         for p in SITE:
             self.assertNotIn("question about something private", p.path.read_text(encoding="utf-8"))
 
+    def test_SITE_009_the_legal_pages_are_final(self):
+        for name in ("privacy", "terms"):
+            with self.subTest(page=name):
+                text = (ROOT / name / "index.html").read_text(encoding="utf-8")
+                self.assertRegex(text, r"<p>In effect since [A-Z][a-z]+ \d{1,2}, \d{4}\.</p>")
+                self.assertNotRegex(text, r"(?i)\bdraft\b")
+
+    def test_SITE_010_github_links_use_the_studio_address(self):
+        for f in [p.path for p in SITE] + [ROOT / "README.md"]:
+            self.assertNotIn("github.com/chrisdfennell/nobucksgiven", f.read_text(encoding="utf-8"), f.name)
+
 
 class Privacy(unittest.TestCase):
+    def test_PRIV_006_the_game_has_no_ads(self):
+        self.assertIn("The game has no ads, on Android or on Windows.", (ROOT / "privacy/index.html").read_text(encoding="utf-8"))
+        self.assertIn("<h2>Ads</h2>\n<p>There aren’t any.</p>", (ROOT / "terms/index.html").read_text(encoding="utf-8"))
+        for p in SITE:
+            self.assertNotRegex(p.path.read_text(encoding="utf-8"), r"(?i)admob|advertising id|personalized ads|shows? ads|my ad center|ad settings", p.path)
+
+    def test_PRIV_007_play_games_is_only_in_the_google_play_version(self):
+        self.assertIn("The test versions out now have no Play Games", (ROOT / "privacy/index.html").read_text(encoding="utf-8"))
+
     def test_PRIV_001_no_page_loads_anything_from_another_site(self):
         loaded = [(p.path.name, a) for p in SITE for a, loads in p.links() if loads and outside(a)]
         loaded += [(s.name, a) for s in STYLES for a in css_links(s.read_text(encoding="utf-8")) if outside(a)]

@@ -105,6 +105,14 @@ class Site(unittest.TestCase):
         pages = {HOME + "/" + p.relative_to(ROOT).as_posix().replace("index.html", "") for p in PAGES if p.name != "404.html"}
         self.assertEqual(listed, pages)
 
+    def test_SITE_008_private_questions_go_to_the_support_address(self):
+        for name in ("support", "privacy", "press"):
+            page = next(p for p in SITE if p.path.parent.name == name)
+            with self.subTest(page=name):
+                self.assertIn("mailto:support@n3astudios.com", [a.get("href") for a in page.all("a")])
+        for p in SITE:
+            self.assertNotIn("question about something private", p.path.read_text(encoding="utf-8"))
+
 
 class Privacy(unittest.TestCase):
     def test_PRIV_001_no_page_loads_anything_from_another_site(self):
@@ -179,6 +187,13 @@ class Press(unittest.TestCase):
     def test_PRESS_002_the_page_tells_the_size_of_the_zip(self):
         said = int(re.search(r"Download it all \((\d+) MB\)", self.PAGE)[1])
         self.assertLess(abs(said - self.ZIP.stat().st_size / 1e6), 1)
+
+    def test_PRESS_003_the_readme_tells_where_to_find_us(self):
+        with zipfile.ZipFile(self.ZIP) as z:
+            readme = z.read("No Bucks Given/README.txt").decode("utf-8")
+        self.assertIn("https://playnobucksgiven.com/", readme)
+        self.assertIn("support@n3astudios.com", readme)
+        self.assertNotIn("github.io", readme)
 
 
 if __name__ == "__main__":

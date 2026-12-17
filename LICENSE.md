@@ -1,6 +1,6 @@
 # What you may do with this
 
-© 2026 Fennell Presents
+© 2026 N3A Studios
 
 **Press, streamers, video makers and fans:** you may use the pictures, the logo and the words in this repository to talk about
 No Bucks Given. Articles, reviews, videos, streams, thumbnails, fan art, wikis. You may resize them, crop them and put words on

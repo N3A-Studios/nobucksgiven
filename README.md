@@ -32,7 +32,7 @@ it, please. Just don't sell the pictures themselves. The one-page version is in 
 
 ## Found a bug?
 
-In the game or on the site, tell us on the [Issues page](https://github.com/chrisdfennell/nobucksgiven/issues).
+In the game or on the site, tell us on the [Issues page](https://github.com/N3A-Studios/nobucksgiven/issues).
 
 ## Changing the website
 

@@ -10,3 +10,5 @@ True for every page: the game, press, support, privacy, terms, credits and the l
 - **SITE-007** Every page reads and works on a phone held upright. [manual]
 - **SITE-008** Support, privacy and press give support@n3astudios.com, and no page asks for private things on the
   public Issues page.
+- **SITE-009** The privacy policy and the terms say since when they apply, and neither is marked as a draft.
+- **SITE-010** Links to this site's GitHub repo use its address under N3A-Studios.

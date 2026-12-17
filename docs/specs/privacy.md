@@ -9,5 +9,6 @@ The privacy page makes these promises about the website. Changing one means chan
 - **PRIV-004** Without JavaScript, pressing play opens the same video on YouTube.
 - **PRIV-005** The site keeps nothing on the visitor's device and has no cookies, storage or analytics. Only the Leaderboard
   page asks for something: the list from our own server, without cookies and without saying which page asked.
-- **PRIV-006** The privacy policy says that Google's ads and Play Games come with the Google Play version, and that the test
-  versions have neither, until a build of the game has them.
+- **PRIV-006** The game has no ads on any system: the privacy policy and the terms say so, and no page explains ad settings.
+- **PRIV-007** The privacy policy says that Play Games comes with the Google Play version, and that the test versions don't
+  have it, until a build of the game has it.

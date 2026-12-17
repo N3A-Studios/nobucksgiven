@@ -169,6 +169,25 @@ class Privacy(unittest.TestCase):
             self.assertEqual(a["href"], "https://youtu.be/" + a["data-yt"])
 
 
+class Demo(unittest.TestCase):
+    def test_GET_001_two_buttons_give_the_newest_demo(self):
+        for name in ("index.html", "demo/index.html"):
+            links = [a.get("href") for a in Page(ROOT / name).all("a")]
+            for end in ("zip", "apk"):
+                self.assertIn("https://github.com/N3A-Studios/nobucksgiven/releases/latest/download/NoBucksGivenDemo." + end, links, name)
+
+    def test_GET_002_the_page_says_how_to_start_it(self):
+        text = (ROOT / "demo/index.html").read_text(encoding="utf-8")
+        for words in ("Extract All", "NoBucksGivenDemo.exe", "Run anyway", "may install apps"):
+            self.assertIn(words, text)
+
+    def test_GET_003_every_page_links_to_the_demo(self):
+        for page in PAGES:
+            if page.name != "404.html":
+                links = [a.get("href", "") for a in Page(page).all("a")]
+                self.assertTrue(page.parent.name == "demo" or any(h.endswith("demo/") for h in links), page)
+
+
 class Leaderboard(unittest.TestCase):
     PAGE = next(p for p in SITE if p.path.parent.name == "leaderboard")
     CODE = (ROOT / "js/leaderboard.js").read_text(encoding="utf-8")

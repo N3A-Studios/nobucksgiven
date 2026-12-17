@@ -78,6 +78,8 @@ span.sc b{position:absolute;font:900 1em/1 var(--sign);white-space:nowrap;transl
 .title div{text-shadow:0 0 6px #fbdcc0,0 0 10px #fbdcc0,0 0 18px #fbdcc0,0 0 26px #fbdcc0}
 .pitch{font:900 clamp(1.7rem,min(3.3vw,5.6vh),4.4rem)/1 var(--sign)}
 .when{font-weight:700;margin-top:.6em;font-size:clamp(1.05rem,1.25vw,1.3rem)}
+.title .arrow{text-shadow:none}
+.how-to{font-weight:700;margin-top:.5em}
 .hint{position:absolute;z-index:4;left:var(--side);bottom:calc(var(--eh)*1.5 + 7vw);padding:1.1rem 1.6rem 1.2rem;width:min(21rem,60vw)}
 .hint::after{content:"";position:absolute;z-index:-2;left:44%;top:90%;width:26px;height:9vw;background:var(--plank2);border:5px solid var(--bark)}
 .hint p{font:900 clamp(1.5rem,2vw,2rem)/1.02 var(--sign)}

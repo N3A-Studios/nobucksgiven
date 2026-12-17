@@ -9,6 +9,7 @@ and stays, and its number is never used again. The format is in the
 | File | What's in it | IDs |
 |---|---|---|
 | [pages.md](pages.md) | Links, titles, pictures, the sitemap | `SITE-` |
+| [demo.md](demo.md) | The demo to download | `GET-` |
 | [leaderboard.md](leaderboard.md) | The list of who bonked the most | `BOARD-` |
 | [privacy.md](privacy.md) | What the site promises not to do | `PRIV-` |
 | [press.md](press.md) | The press kit | `PRESS-` |

@@ -1,5 +1,5 @@
 // The list comes from the leaderboard's own server. Nothing about the visitor goes along (PRIV-005).
-const SERVER = 'https://scores.n3agaming.com/top';
+const SERVER = 'https://leaderboard.playnobucksgiven.com/top';
 // the game's name for each bush: [what people call it, its picture]
 const BUSHES = {
   Boxwood: ['Boxwood', 'bush'], Cactus: ['Cactus', 'shrub_cactus'], Rosebush: ['Rosebush', 'shrub_rose'],

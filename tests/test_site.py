@@ -121,7 +121,7 @@ class Privacy(unittest.TestCase):
         self.assertEqual(len(asks), 1)
         self.assertRegex(asks[0], r"^fetch\(`\$\{SERVER\}\?.*\{ credentials: 'omit', referrerPolicy: 'no-referrer'")
         self.assertIn(asks[0], Leaderboard.CODE)
-        self.assertEqual(re.findall(r"const SERVER = '(.+)'", code), ["https://scores.n3agaming.com/top"])
+        self.assertEqual(re.findall(r"const SERVER = '(.+)'", code), ["https://leaderboard.playnobucksgiven.com/top"])
         sends = [(p.path.name, tag) for p in SITE for tag, a in p.tags
                  if (tag == "form" and a.get("method") != "dialog") or {"action", "formaction", "formmethod", "ping"} & a.keys()]
         self.assertEqual(sends, [])

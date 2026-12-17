@@ -31,6 +31,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .arrow:hover{--fill:#FFC04D}
 .arrow:focus-visible{outline-color:#fff;box-shadow:none}
 
+.get{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin-top:1.1rem}
+
 /* torn, hilly edges between places */
 .edge{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:var(--eh);pointer-events:none}
 .edge .rim,.edge .hill,.trail .rim,.trail .hill{position:absolute;inset:0;-webkit-mask:var(--m) 50% 100%/max(100%,1100px) 100% no-repeat;mask:var(--m) 50% 100%/max(100%,1100px) 100% no-repeat}
@@ -50,6 +52,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .page.p-press{--g:url(../img/ground.webp);--mh:url(../img/edge/grass.svg);--mr:url(../img/edge/grass_rim.svg)}
 .page.p-privacy{--g:url(../img/ground_swamp.webp);--mh:url(../img/edge/swamp.svg);--mr:url(../img/edge/swamp_rim.svg)}
 .page.p-terms{--g:url(../img/ground_lawn.webp);--mh:url(../img/edge/lawn.svg);--mr:url(../img/edge/lawn_rim.svg)}
+.page.p-demo{--g:url(../img/ground_corn.webp);--mh:url(../img/edge/corn.svg);--mr:url(../img/edge/corn_rim.svg)}
 .page.p-support{--g:url(../img/ground_snow.webp);--mh:url(../img/edge/snow.svg);--mr:url(../img/edge/snow_rim.svg)}
 .page.p-credits{--g:url(../img/ground_fair.webp);--mh:url(../img/edge/fair.svg);--mr:url(../img/edge/fair_rim.svg)}
 .page.p-lost{--g:url(../img/ground_moon.webp);--mh:url(../img/edge/moon.svg);--mr:url(../img/edge/moon_rim.svg)}

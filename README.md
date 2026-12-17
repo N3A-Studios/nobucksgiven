@@ -22,7 +22,7 @@ This is the game's website and its pictures. The game itself isn't in here.
 | [`promo/paintings/`](promo/paintings/) | the two cover paintings, without words |
 | everything else | the website: plain HTML, CSS and JavaScript, no build step |
 
-All the pages: [the game](https://playnobucksgiven.com/), [press kit](https://playnobucksgiven.com/press/), [support](https://playnobucksgiven.com/support/), [privacy](https://playnobucksgiven.com/privacy/),
+All the pages: [the game](https://playnobucksgiven.com/), [leaderboard](https://leaderboard.playnobucksgiven.com/), [press kit](https://playnobucksgiven.com/press/), [support](https://playnobucksgiven.com/support/), [privacy](https://playnobucksgiven.com/privacy/),
 [terms](https://playnobucksgiven.com/terms/), [credits](https://playnobucksgiven.com/credits/), and [a lost page](https://playnobucksgiven.com/404.html).
 
 ## Using the pictures

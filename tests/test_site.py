@@ -112,12 +112,16 @@ class Privacy(unittest.TestCase):
         loaded += [(s.name, a) for s in STYLES for a in css_links(s.read_text(encoding="utf-8")) if outside(a)]
         self.assertEqual(loaded, [])
 
-    def test_PRIV_002_nothing_is_kept_or_sent(self):
+    def test_PRIV_005_nothing_is_kept_and_only_the_list_is_asked_for(self):
         code = SCRIPT + "".join(p.path.read_text(encoding="utf-8") for p in SITE)
         for word in ("document.cookie", "cookieStore", "localStorage", "sessionStorage", "indexedDB", "sendBeacon",
                      "XMLHttpRequest", "WebSocket", "EventSource", "gtag", "googletagmanager"):
             self.assertNotIn(word, code)
-        self.assertNotRegex(code, r"\bfetch\s*\(")
+        asks = re.findall(r"\bfetch\s*\(.*", code)
+        self.assertEqual(len(asks), 1)
+        self.assertRegex(asks[0], r"^fetch\(`\$\{SERVER\}\?.*\{ credentials: 'omit', referrerPolicy: 'no-referrer'")
+        self.assertIn(asks[0], Leaderboard.CODE)
+        self.assertEqual(re.findall(r"const SERVER = '(.+)'", code), ["https://scores.n3agaming.com/top"])
         sends = [(p.path.name, tag) for p in SITE for tag, a in p.tags
                  if (tag == "form" and a.get("method") != "dialog") or {"action", "formaction", "formmethod", "ping"} & a.keys()]
         self.assertEqual(sends, [])
@@ -135,6 +139,28 @@ class Privacy(unittest.TestCase):
         self.assertTrue(plays)
         for a in plays:
             self.assertEqual(a["href"], "https://youtu.be/" + a["data-yt"])
+
+
+class Leaderboard(unittest.TestCase):
+    PAGE = next(p for p in SITE if p.path.parent.name == "leaderboard")
+    CODE = (ROOT / "js/leaderboard.js").read_text(encoding="utf-8")
+
+    def test_BOARD_001_the_same_lists_as_the_game(self):
+        picks = {(a["name"], a["value"]) for a in self.PAGE.all("input")}
+        self.assertEqual(picks, {("span", "all"), ("span", "week"), ("trip", "Countryside"), ("trip", "Town"),
+                                 ("mean", "Mild"), ("mean", "Spicy"), ("mean", "OhDeer")})
+
+    def test_BOARD_002_every_bush_has_a_name_and_a_picture(self):
+        bushes = re.findall(r"(\w+): \['([^']+)', '(\w+)'\]", self.CODE)
+        self.assertEqual({kind for kind, _, _ in bushes}, set("""Boxwood Cactus Rosebush ChristmasTree Tumbleweed Bonsai Ivy Kale
+            Flytrap Palm Pumpkin Swan Tomato Bamboo Dandelion Houseplant Plastic Mushrooms Willow Golden""".split()))
+        self.assertEqual([f for _, _, f in bushes if not (ROOT / f"img/{f}.webp").is_file()], [])
+
+    def test_BOARD_003_a_name_is_only_text(self):
+        self.assertNotRegex(self.CODE, r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment|\beval\b")
+
+    def test_BOARD_005_links_work_at_its_own_address_too(self):
+        self.assertEqual([a["href"] for a in self.PAGE.all("a") if not a["href"].startswith(("https://", "#"))], [])
 
 
 class Press(unittest.TestCase):

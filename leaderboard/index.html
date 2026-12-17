@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard: No Bucks Given</title>
+<meta name="description" content="Who bonked the most critters in No Bucks Given, this week and of all time, for each trip and each meanness.">
+<meta name="theme-color" content="#F6B06A">
+<link rel="canonical" href="https://playnobucksgiven.com/leaderboard/">
+<meta property="og:title" content="Leaderboard: No Bucks Given">
+<meta property="og:description" content="Who bonked the most critters, this week and of all time.">
+<meta property="og:image" content="https://playnobucksgiven.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/leaderboard.css">
+<script src="../js/leaderboard.js" defer></script>
+</head>
+<!-- This page is also served at leaderboard.playnobucksgiven.com, so its links to the other pages are whole addresses. -->
+<body class="page p-scores">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+<a class="skip" href="#list">Skip to the list</a>
+<header class="band">
+  <a class="home" href="https://playnobucksgiven.com/"><img src="../img/logo.webp" width="900" height="357" alt="No Bucks Given: the game’s page"></a>
+  <ol class="stumps" id="stumps" aria-hidden="true"></ol>
+  <div class="edge" aria-hidden="true"><i class="rim"></i><i class="hill"></i></div>
+</header>
+<main class="scores board" id="list">
+<h1>Who bonked the most</h1>
+<div class="picks" id="picks">
+  <fieldset><legend>When</legend>
+    <label><input type="radio" name="span" value="all" checked><span>All time</span></label>
+    <label><input type="radio" name="span" value="week"><span>This week</span></label>
+  </fieldset>
+  <fieldset><legend>Where</legend>
+    <label><input type="radio" name="trip" value="Countryside" checked><span>The Countryside</span></label>
+    <label><input type="radio" name="trip" value="Town"><span>The Town</span></label>
+  </fieldset>
+  <fieldset><legend>How mean</legend>
+    <label><input type="radio" name="mean" value="Mild" checked><span>Mild</span></label>
+    <label><input type="radio" name="mean" value="Spicy"><span>Spicy</span></label>
+    <label><input type="radio" name="mean" value="OhDeer"><span>Oh Deer God Why</span></label>
+  </fieldset>
+</div>
+<p class="says" id="says" role="status">Counting deer...</p>
+<button class="arrow" id="again" type="button" hidden>Try again</button>
+<noscript><p class="says">The list needs JavaScript. The one in the game doesn’t.</p></noscript>
+<table id="table" hidden>
+  <thead><tr><th scope="col">Place</th><th scope="col">Bush</th><th scope="col">Bonked</th><th scope="col">Lasted</th><th scope="col" class="lv">Level</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</main>
+<section class="sheet how">
+<h2>Think you can do better?</h2>
+<p>Open the notebook in the game, go to the Leaderboard page and pick a name. After that, every run counts by itself, and the results card tells you your place.</p>
+<p>Only your best run on each list is shown, and a new week starts on Monday (UTC). Runs with changed numbers don’t count. Here’s <a href="https://playnobucksgiven.com/privacy/#leaderboard">what the game sends and how to delete it</a>.</p>
+</section>
+<footer class="foot">
+  <p class="who">N3A Gaming</p>
+  <nav aria-label="Footer"><a href="https://playnobucksgiven.com/">The game</a> <a href="https://playnobucksgiven.com/press/">Press kit</a> <a href="https://playnobucksgiven.com/support/">Support</a> <a href="https://playnobucksgiven.com/privacy/">Privacy</a> <a href="https://playnobucksgiven.com/terms/">Terms</a> <a href="https://playnobucksgiven.com/credits/">Credits</a> <a href="https://github.com/chrisdfennell/nobucksgiven">GitHub</a></nav>
+  <p>© 2026 Fennell Presents</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* The leaderboard: three stumps in the corn, and the big board under them. */
+.page.p-scores{--g:url(../img/ground_corn.webp);--mh:url(../img/edge/corn.svg);--mr:url(../img/edge/corn_rim.svg)}
+.p-scores .band{height:clamp(440px,42vw,600px)}
+.stumps{position:absolute;right:max(5vw,14px);bottom:clamp(26px,2.6vw,44px);z-index:2;display:flex;align-items:flex-end;gap:clamp(6px,1.6vw,26px);list-style:none;padding:0}
+.stumps li{--w:clamp(96px,13vw,190px);width:var(--w);display:flex;flex-direction:column;align-items:center}
+.stumps li:nth-child(1){order:2;--w:clamp(124px,18vw,262px)}
+.stumps li:nth-child(2){order:1;margin-bottom:clamp(4px,.8vw,12px)}
+.stumps li:nth-child(3){order:3}
+.stumps .shrub{height:calc(var(--w)*.8);width:auto;object-fit:contain;margin-bottom:-9%;z-index:1;transform-origin:50% 100%;animation:land .5s cubic-bezier(.3,.7,.4,1) both}
+.stumps li:nth-child(2) .shrub{animation-delay:.08s}
+.stumps li:nth-child(3) .shrub{animation-delay:.16s}
+.stumps .stump{width:88%}
+.stumps .tag{z-index:2;margin-top:-30%;background:var(--paper);border:4px solid var(--bark);border-radius:7px 4px 8px 5px;padding:.25em .5em .3em;text-align:center;font:900 clamp(.95rem,1.5vw,1.35rem)/1.05 var(--sign);max-width:100%;rotate:-1.5deg}
+.stumps li:nth-child(2) .tag{rotate:2deg}
+.stumps .tag b{display:block;font-weight:400;font-size:.86em}
+@keyframes land{0%{transform:translateY(-130%)}62%{transform:none}76%{transform:scale(1.14,.8)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.stumps .shrub{animation:none}}
+
+.scores{width:min(1060px,100% - 28px);margin:clamp(-40px,-2vw,-14px) auto 2.4rem;padding:clamp(1.6rem,4vw,3.2rem) clamp(1rem,4vw,3.4rem);z-index:2;min-height:30rem}
+.scores h1{font-size:clamp(2.7rem,6.4vw,4.8rem);margin-bottom:.35em}
+.picks{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-bottom:1.6rem}
+.picks fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.picks legend{font-weight:700;margin-bottom:.3rem;padding:0}
+.picks label{position:relative;cursor:pointer}
+.picks input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.picks span{display:block;padding:.5em .85em;font:400 1.25rem/1 var(--sign);border:4px solid var(--bark);border-radius:8px 5px 9px 4px}
+.picks label:hover span{background:#ffffff40}
+.picks input:checked+span{background:var(--paper);font-weight:900}
+.picks input:focus-visible+span{outline:4px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.says{font:400 1.7rem/1.15 var(--sign);margin:1rem 0}
+.says:empty,.scores [hidden]{display:none}
+.scores table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.scores[aria-busy=true] table{opacity:.45}
+.scores th{font-weight:700;font-size:1rem;text-align:right;padding:.3rem .6rem}
+.scores th:nth-child(2),.scores tbody th{text-align:left}
+.scores td,.scores tbody th{padding:.35rem .6rem;border-top:3px solid #2b160a4d;font:400 1.45rem/1.1 var(--sign);text-align:right;white-space:nowrap}
+.scores tbody th{white-space:normal;overflow-wrap:anywhere;width:100%}
+.scores tbody th div{display:flex;align-items:center;gap:.7rem}
+.scores tbody img{width:56px;height:48px;object-fit:contain;flex:none}
+.scores .n{font-weight:900}
+@media(max-width:760px){
+  .p-scores .band{height:430px}
+  .stumps{right:0;left:0;justify-content:center}
+  .stumps li{--w:28vw}
+  .stumps li:nth-child(1){--w:36vw}
+}
+@media(max-width:560px){
+  .scores .lv{display:none}
+  .scores td,.scores tbody th,.scores th{padding-inline:.3rem}
+  .scores td,.scores tbody th{font-size:1.2rem}
+  .scores tbody img{width:38px;height:34px}
+  .scores tbody th div{gap:.4rem}
+}
+.sheet.how{margin-top:0}
+.how h2{margin-top:0}

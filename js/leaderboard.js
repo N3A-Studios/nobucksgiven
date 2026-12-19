@@ -8,7 +8,7 @@ const BUSHES = {
   Palm: ['Palm Tree', 'shrub_palm'], Pumpkin: ['Pumpkin Patch', 'shrub_pumpkin'], Swan: ['Topiary Swan', 'shrub_swan'],
   Tomato: ['Tomato Plant', 'shrub_tomato'], Bamboo: ['Bamboo', 'shrub_bamboo'], Dandelion: ['Dandelion', 'shrub_dandelion'],
   Houseplant: ['Houseplant', 'shrub_houseplant'], Plastic: ['Plastic Plant', 'shrub_plastic'], Mushrooms: ['Mushrooms', 'shrub_mushroom'],
-  Willow: ['Weeping Willow', 'shrub_willow'], Golden: ['Golden Boxwood', 'shrub_golden'],
+  Willow: ['Weeping Willow', 'shrub_willow'], Golden: ['Golden Boxwood', 'shrub_golden'], Pepper: ['Ghost Pepper', 'shrub_pepper'],
 };
 const $ = id => document.getElementById(id);
 const el = (tag, props, ...inside) => { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; };

@@ -63,6 +63,7 @@ const JUNK = [
   ['couch', 3, 'The Couch', 'Three cushions, eleven dollars in change, one regret.'],
   ['bottomless_vacuum', 3, 'Bottomless Vacuum', 'It sucks. Literally.'],
   ['kevins_moms_number', 3, 'Kevin’s Mom’s Number', 'She isn’t mad. She’s disappointed.'],
+  ['hand_sanitizer', 1, 'Hand Sanitizer', 'Kills 99.9% of germs. The deer are the other 0.1%.'],
 ];
 const junkPic = kind => `img/junk/${kind}.webp`;
 
@@ -300,7 +301,7 @@ $('#throw').addEventListener('click', () => {
 });
 addEventListener('resize', () => { measure(); strip(); run(graze); });
 
-/* ------------------------------------------------ 2. twenty bushes (Dillion is on one of them) */
+/* ------------------------------------------------ 2. twenty-one bushes (Dillion is on one of them) */
 const BUSHES = [
   ['bush', 'Boxwood', 'A bush. Has a rock. Has had it.', 'None. You’re perfect.', 'You start as this.'],
   ['shrub_cactus', 'Cactus', 'Whoever touches you regrets it.', 'Slow. It’s the boots.', 'Last 5 minutes.'],
@@ -319,11 +320,12 @@ const BUSHES = [
   ['shrub_dandelion', 'Dandelion', 'Hops twice, and floats.', 'A sneeze sends it across the map.', 'Reach the Moon.'],
   ['shrub_houseplant', 'Houseplant', 'The pot takes the first three hits.', 'Dead since March. Two leaves.', 'Stand still for a whole minute in one run.'],
   ['shrub_plastic', 'Plastic Plant', 'Fake. Every other hit does nothing.', 'Fooling no one. Nothing grows back.', 'Wear 30 pieces of trash at once.'],
-  ['shrub_mushroom', 'Mushrooms', 'Whoever comes near forgets whose side they’re on.', 'So do you. Now and then, left is right.', 'Beat the Cow Queen.'],
+  ['shrub_mushroom', 'Mushrooms', 'Anyone near forgets whose side they’re on.', 'So do you. Now and then, left is right.', 'Beat Rabid Panda.'],
   ['shrub_willow', 'Weeping Willow', 'Cries puddles. They’re deep. Critters slip.', 'Can’t roll. It’s too sad.', 'Lose a run with a full row of weapons.'],
   ['shrub_golden', 'Golden Boxwood', 'Golden acorns, doubled.', 'The whole herd wants a piece.', 'Own every other bush.'],
+  ['shrub_pepper', 'Ghost Pepper', 'Hot. Everything you throw hits half again as hard.', 'Three leaves. Sweats through all of them.', 'Triple Dog Dare.'],
 ];
-const rack = $('#rack'), packet = $('.packet'), sat = 1 + Math.random() * 19 | 0;
+const rack = $('#rack'), packet = $('.packet'), sat = 1 + Math.random() * (BUSHES.length - 1) | 0;
 BUSHES.forEach(([pic, name], i) => {
   const b = document.createElement('button');
   b.type = 'button'; b.setAttribute('aria-pressed', i === 0); b.setAttribute('aria-label', i === sat ? `${name}, with Dillion on it` : name);

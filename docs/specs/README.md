@@ -13,3 +13,4 @@ and stays, and its number is never used again. The format is in the
 | [leaderboard.md](leaderboard.md) | The list of who bonked the most | `BOARD-` |
 | [privacy.md](privacy.md) | What the site promises not to do | `PRIV-` |
 | [press.md](press.md) | The press kit | `PRESS-` |
+| [game.md](game.md) | What the site says about the game: counts, bosses, modes, screenshots | `GAME-` |

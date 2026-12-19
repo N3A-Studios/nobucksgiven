@@ -200,7 +200,7 @@ class Leaderboard(unittest.TestCase):
     def test_BOARD_002_every_bush_has_a_name_and_a_picture(self):
         bushes = re.findall(r"(\w+): \['([^']+)', '(\w+)'\]", self.CODE)
         self.assertEqual({kind for kind, _, _ in bushes}, set("""Boxwood Cactus Rosebush ChristmasTree Tumbleweed Bonsai Ivy Kale
-            Flytrap Palm Pumpkin Swan Tomato Bamboo Dandelion Houseplant Plastic Mushrooms Willow Golden""".split()))
+            Flytrap Palm Pumpkin Swan Tomato Bamboo Dandelion Houseplant Plastic Mushrooms Willow Golden Pepper""".split()))
         self.assertEqual([f for _, _, f in bushes if not (ROOT / f"img/{f}.webp").is_file()], [])
 
     def test_BOARD_003_a_name_is_only_text(self):
@@ -233,6 +233,57 @@ class Press(unittest.TestCase):
         self.assertIn("https://playnobucksgiven.com/", readme)
         self.assertIn("support@n3astudios.com", readme)
         self.assertNotIn("github.io", readme)
+
+
+class Game(unittest.TestCase):
+    HOME_PAGE = (ROOT / "index.html").read_text(encoding="utf-8")
+    PRESS_PAGE = Press.PAGE
+    BOSSES = ["Rocky Bulboa", "Bigger Doug", "Rabid Panda", "Bruce the Moose", "Deborah from the HOA", "Cartzilla",
+              "The Prize Pig", "The Cow Who Jumped Over It"]   # the game's LevelTuning.BossNames, place by place
+
+    def list_in_script(self, name):
+        return re.findall(r"^  \['(\w+)',", re.search(rf"const {name} = \[\n(.+?)\n\];", SCRIPT, re.S)[1], re.M)
+
+    def test_GAME_001_the_counts_are_the_games(self):
+        junk, bushes = self.list_in_script("JUNK"), self.list_in_script("BUSHES")
+        self.assertEqual((len(junk), len(set(junk)), len(bushes)), (45, 45, 21))
+        self.assertEqual([j for j in junk if not (ROOT / f"img/junk/{j}.webp").is_file()], [])
+        self.assertEqual([b for b in bushes if not (ROOT / f"img/{b}.webp").is_file()], [])
+        self.assertEqual(len(re.findall(r'<button type="button" data-w=', self.HOME_PAGE)), 15)
+        for page, words in ((self.HOME_PAGE, ("45 kinds of junk", "Twenty-one bushes", "73 of them")),
+                            (self.PRESS_PAGE, ("45 kinds of junk", "Twenty-one of them", "fifteen weapons", "<dd>73,"))):
+            for w in words:
+                self.assertTrue(w in page, w)
+
+    def test_GAME_002_the_fight_card_has_every_boss(self):
+        card = re.search(r'<div class="bill"(.+?)<!-- /bill -->', self.HOME_PAGE, re.S)[1]
+        self.assertEqual(re.findall(r'<b class="who">([^<]+)</b>', card), self.BOSSES)
+        for words in ("7:30", "Herd Rage", "entrance", "ding ding"):
+            self.assertTrue(words in card, words)
+        for p in SITE:
+            text = p.path.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"(?i)moose</b>\s*boss of the meadow|cow queen</b>\s*boss of the swamp|Golden Moose", p.path)
+        cast = re.findall(r"<b>([^<]+)</b>Boss of", self.PRESS_PAGE)
+        self.assertEqual(sorted(cast), sorted(self.BOSSES))
+
+    def test_GAME_003_dares_and_the_daily_run(self):
+        for words in ("Dares", "golden acorns", "Daily run", "everybody", "One try"):
+            self.assertTrue(words in self.HOME_PAGE, words)
+
+    def test_GAME_004_what_came_with_the_newer_builds(self):
+        for words in ("seven secret combos", "pairs with", "hats", "Christmas in the Meadow", "mouse button", "Tell us",
+                      "build number", "N3A Studios film"):
+            self.assertTrue(words in self.HOME_PAGE, words)
+
+    def test_GAME_005_every_postcard_has_two_sizes(self):
+        cards = re.findall(r'<a href="img/shots/([\w-]+)\.webp" data-cap="([^"]+)"><img src="img/shots/([\w-]+)\.webp"', self.HOME_PAGE)
+        self.assertGreaterEqual(len(cards), 10)
+        self.assertEqual([big for big, _, small in cards if small != big + "_s"], [])
+        caps = " ".join(cap for _, cap, _ in cards)
+        for who in ("Rocky Bulboa", "Bruce the Moose", "entrance"):
+            self.assertIn(who, caps)
+        offered = set(re.findall(r'<img src="\.\./img/shots/([\w-]+)_s\.webp"', self.PRESS_PAGE))
+        self.assertEqual({big for big, _, _ in cards} - offered, set())
 
 
 if __name__ == "__main__":

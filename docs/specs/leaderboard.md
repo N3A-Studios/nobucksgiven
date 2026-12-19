@@ -15,3 +15,5 @@ server, see its docs/specs/leaderboard.md).
   picture named exists.
 - **BOARD-008** A run's video plays in its card. "Add your video" takes the code the game gives and a YouTube or Twitch link,
   says what the server answered, and shows the video at once.
+- **BOARD-009** "Add your video" has one short line on how to record one: the phone's screen recorder, or Win+Alt+R (Xbox Game
+  Bar) on a PC, then upload to YouTube and copy the link.

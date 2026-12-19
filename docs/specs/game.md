@@ -2,9 +2,12 @@
 What the front page and the press kit say about the game. The game's own code and data (N3A-Studios/no-bucks-given) are
 the truth; when they change, this changes with them. Only what is merged into the game goes on the site.
 
-- **GAME-001** The counts are the game's: 45 kinds of junk (the dumpster on the front page holds every one), 21 bushes
+- **GAME-007** The counts are the game's: 45 kinds of junk (the dumpster on the front page holds every one), 22 bushes
   (the rack shows every one), 73 things you probably shouldn't do, and fifteen weapons on the shelf. The front page and
   the press page say the same numbers.
+- **GAME-008** The bush rack is in the game's picker order: the three starters first, the Rosebush, the Hydrangry and the
+  Boxwood, then the others. It has 11 bushes a shelf on a wide screen (two shelves) and 6 on a phone; the Boxwood is
+  the one picked when the page opens, and Dillion never sits on it.
 - **GAME-002** The front page has a fight card with all eight bosses in the game's order, one for each place: Rocky
   Bulboa in the Meadow and Bruce the Moose on Snowy Ridge among them. It says the clock counts down 7:30 to the boss, that
   the boss makes an entrance, and that Herd Rage comes after. No page calls the Meadow's boss the Moose or the Swamp's the
@@ -17,3 +20,4 @@ the truth; when they change, this changes with them. Only what is merged into th
 - **GAME-005** Every postcard has a big picture and a small one (`_s`), and among them are Rocky Bulboa's fight, Bruce the
   Moose and a boss's entrance card. The press page offers each postcard as a full-size JPG.
 - **GAME-006** The pictures are from a build of the game, not mock-ups. [manual]
+- ~~**GAME-001**~~ Retired, replaced by GAME-007 (the game got its 22nd bush, the Hydrangry; it said 21).

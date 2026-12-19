@@ -14,7 +14,7 @@ The privacy page makes these promises about the website. Changing one means chan
 - **PRIV-007** The privacy policy says that Play Games comes with the Google Play version, and that the test versions don't
   have it, until a build of the game has it.
 - **PRIV-008** The site keeps nothing on the visitor's device and has no cookies, storage or analytics. Only the Leaderboard
-  page talks to a server, our own: it asks for the list, and sends a code and a link when the visitor adds their video. Never
+  page talks to a server, our own: it asks for the list, and sends a code, a link and which run it is for when the visitor adds their video. Never
   with cookies, never saying which page asked.
 - **PRIV-009** A run's video on the Leaderboard page loads nothing until the visitor presses play; then a YouTube video comes
   from youtube-nocookie.com and a Twitch one from player.twitch.tv or clips.twitch.tv. The privacy policy says so.

@@ -8,3 +8,10 @@ server, see its docs/specs/leaderboard.md).
 - **BOARD-004** The top three stand on the stumps. An empty list says so, and so does a server that doesn't answer, with
   a button to try again. [manual]
 - **BOARD-005** Its links to the other pages are whole addresses, because the page is also served at its own address.
+- **BOARD-006** Pressing a line opens its run's card: place, name, bonks, time, level and bush, and the build the game sent
+  (weapons and roots with their levels, combos, junk with counts, dares), with the game's pictures where the site has them
+  and the names always. A run from before builds were sent says "Build not recorded."
+- **BOARD-007** Every weapon, root, combo, junk and dare the leaderboard server takes has its game name here, and every
+  picture named exists.
+- **BOARD-008** A run's video plays in its card. "Add your video" takes the code the game gives and a YouTube or Twitch link,
+  says what the server answered, and shows the video at once.

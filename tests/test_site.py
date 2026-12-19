@@ -140,27 +140,42 @@ class Privacy(unittest.TestCase):
         loaded += [(s.name, a) for s in STYLES for a in css_links(s.read_text(encoding="utf-8")) if outside(a)]
         self.assertEqual(loaded, [])
 
-    def test_PRIV_005_nothing_is_kept_and_only_the_list_is_asked_for(self):
+    def test_PRIV_008_nothing_is_kept_and_only_our_server_is_asked(self):
         code = SCRIPT + "".join(p.path.read_text(encoding="utf-8") for p in SITE)
         for word in ("document.cookie", "cookieStore", "localStorage", "sessionStorage", "indexedDB", "sendBeacon",
                      "XMLHttpRequest", "WebSocket", "EventSource", "gtag", "googletagmanager"):
             self.assertNotIn(word, code)
         asks = re.findall(r"\bfetch\s*\(.*", code)
-        self.assertEqual(len(asks), 1)
-        self.assertRegex(asks[0], r"^fetch\(`\$\{SERVER\}\?.*\{ credentials: 'omit', referrerPolicy: 'no-referrer'")
-        self.assertIn(asks[0], Leaderboard.CODE)
-        self.assertEqual(re.findall(r"const SERVER = '(.+)'", code), ["https://leaderboard.playnobucksgiven.com/top"])
+        self.assertEqual(len(asks), 2)
+        self.assertRegex(asks[0], r"^fetch\(`\$\{SERVER\}/top\?.*\{ credentials: 'omit', referrerPolicy: 'no-referrer'")
+        self.assertRegex(asks[1], r"^fetch\(`\$\{SERVER\}/video`, \{ method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer'")
+        for ask in asks:
+            self.assertIn(ask, Leaderboard.CODE)
+        self.assertNotIn("headers", Leaderboard.CODE, "PRIV-008: nothing more goes along")
+        self.assertEqual(re.findall(r"const SERVER = '(.+)'", code), ["https://leaderboard.playnobucksgiven.com"])
         sends = [(p.path.name, tag) for p in SITE for tag, a in p.tags
                  if (tag == "form" and a.get("method") != "dialog") or {"action", "formaction", "formmethod", "ping"} & a.keys()]
         self.assertEqual(sends, [])
 
     def test_PRIV_003_youtube_loads_only_after_pressing_play(self):
         self.assertEqual([p.path.name for p in SITE if p.all("iframe")], [])
-        made = re.findall(r"createElement\('iframe'\)", SCRIPT)
-        press = re.search(r"\$\$\('\.play\[data-yt\]'\)\.forEach\(a => a\.addEventListener\('click', e => \{(.+?)\n\}\)\);", SCRIPT, re.S)
+        home = (ROOT / "js/home.js").read_text(encoding="utf-8")
+        made = re.findall(r"createElement\('iframe'\)", home)
+        press = re.search(r"\$\$\('\.play\[data-yt\]'\)\.forEach\(a => a\.addEventListener\('click', e => \{(.+?)\n\}\)\);", home, re.S)
         self.assertEqual(len(made), 1)
         self.assertIn("createElement('iframe')", press[1])
-        self.assertEqual(re.findall(r"https://[\w.-]*youtu[\w.-]*", SCRIPT), ["https://www.youtube-nocookie.com"])
+        self.assertEqual(set(re.findall(r"https://[\w.-]*youtu[\w.-]*", SCRIPT)), {"https://www.youtube-nocookie.com"})
+
+    def test_PRIV_009_a_runs_video_loads_only_after_pressing_play(self):
+        code = Leaderboard.CODE
+        self.assertEqual(len(re.findall(r"iframe", code)), 1)
+        play = re.search(r"\n(function play\(.+?\n\})", code, re.S)[1]
+        self.assertIn("el('iframe'", play)
+        self.assertEqual(re.findall(r"\bplay\(", code.replace(play, "")), ["play("], "PRIV-009: only a press on the play button")
+        self.assertIn("addEventListener('click', () => play(", code)
+        self.assertEqual(set(re.findall(r"https://([\w.-]+)", code)), {"leaderboard.playnobucksgiven.com", "www.youtube-nocookie.com", "player.twitch.tv", "clips.twitch.tv"})
+        policy = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
+        self.assertIn("nothing loads from YouTube or Twitch until you press play", policy)
 
     def test_PRIV_004_a_video_still_opens_without_javascript(self):
         plays = [a for p in SITE for a in p.all("a") if "data-yt" in a]
@@ -193,15 +208,43 @@ class Leaderboard(unittest.TestCase):
     CODE = (ROOT / "js/leaderboard.js").read_text(encoding="utf-8")
 
     def test_BOARD_001_the_same_lists_as_the_game(self):
-        picks = {(a["name"], a["value"]) for a in self.PAGE.all("input")}
+        picks = {(a["name"], a["value"]) for a in self.PAGE.all("input") if a.get("type") == "radio"}
         self.assertEqual(picks, {("span", "all"), ("span", "week"), ("trip", "Countryside"), ("trip", "Town"),
                                  ("mean", "Mild"), ("mean", "Spicy"), ("mean", "OhDeer")})
 
     def test_BOARD_002_every_bush_has_a_name_and_a_picture(self):
-        bushes = re.findall(r"(\w+): \['([^']+)', '(\w+)'\]", self.CODE)
+        bushes = re.findall(r"(\w+): \['([^']+)', '(\w+)'\]", re.search(r"const BUSHES = \{(.+?)\n\};", self.CODE, re.S)[1])
         self.assertEqual({kind for kind, _, _ in bushes}, set("""Boxwood Cactus Rosebush ChristmasTree Tumbleweed Bonsai Ivy Kale
             Flytrap Palm Pumpkin Swan Tomato Bamboo Dandelion Houseplant Plastic Mushrooms Willow Golden Pepper Hydrangry""".split()))
         self.assertEqual([f for _, _, f in bushes if not (ROOT / f"img/{f}.webp").is_file()], [])
+
+    ITEMS = """SplitRocks StickyPotatoes BiggerBoom ItchyTrigger Squirrel Beehive Turkey Fern Thorny RunnerBeans DeepRoots LoadedPotato
+        ThanksgivingReturns Slingshot Boomerang Crossbow Fireworks PotatoCannon RocketLauncher TurkeyLauncher Goats Gnome LeafBlower Skunk Chicken
+        Dogs Mower AirHorn Toaster GuineaPigs Disco SqueakySiren HurricaneOfSparks GnomeMulcher StinkBombDisco HerdingDogs
+        EnergyDrink BadMilk DuctTape HalfBrick FridgeMagnet ScratchTicket BubbleWrap SingleSock Coupons YardSign GasStationSushi LeftFlipFlop
+        WetCardboard PoolNoodle LostDogPoster MysteryRemote ToiletSeat TrafficCone GardenHose WhoopeeCushion ShoppingCart Flamingo JumperCables
+        OldTv GooseWhistle Fruitcake TubeMan KaraokeMachine BrokenTreadmill OfficeChair FireExtinguisher Microwave SpareTire StolenGnome
+        BusinessCard CarnivalGoldfish HauntedDoll Mixtape DivorcePapers Trophy GoldenToilet Couch BottomlessVacuum KevinsMomsNumber HandSanitizer
+        NoDumpsters TravelLight UntouchableStart AngryDoug SkippedNap Clipboard""".split()   # the server's lists (the game's server/leaderboard/worker.js)
+
+    def test_BOARD_007_every_item_the_server_takes_has_a_name(self):
+        items = re.search(r"const ITEMS = \{(.+?)\n\};", self.CODE, re.S)[1]
+        found = re.findall(r"(\w+): \['([^']+)', '([\w/]*)'\]", items)
+        self.assertEqual([k for k, _, _ in found], self.ITEMS)
+        self.assertEqual([f for _, _, f in found if f and not (ROOT / f"img/{f}.webp").is_file()], [])
+        self.assertTrue(all(name.strip() for _, name, _ in found))
+
+    def test_BOARD_006_a_line_opens_its_runs_card(self):
+        self.assertEqual([a.get("id") for a in self.PAGE.all("dialog")], ["card"])
+        for part in ("card-title", "card-build", "card-video", "add", "add-code", "add-link", "add-says"):
+            self.assertIn(part, {a.get("id") for _, a in self.PAGE.tags})
+        self.assertIn("'Build not recorded.'", self.CODE)
+        self.assertIn("showModal()", self.CODE)
+
+    def test_BOARD_008_adding_a_video_says_what_the_server_answered(self):
+        for status in ("200", "403", "404", "422", "429"):
+            self.assertRegex(self.CODE, rf"\b{status}: '")
+        self.assertIn("r.video = ", self.CODE, "BOARD-008: shown at once")
 
     def test_BOARD_003_a_name_is_only_text(self):
         self.assertNotRegex(self.CODE, r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment|\beval\b")

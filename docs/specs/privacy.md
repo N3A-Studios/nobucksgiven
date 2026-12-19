@@ -7,8 +7,14 @@ The privacy page makes these promises about the website. Changing one means chan
 - **PRIV-003** Nothing loads from YouTube until the visitor presses play; then the video comes from
   youtube-nocookie.com.
 - **PRIV-004** Without JavaScript, pressing play opens the same video on YouTube.
-- **PRIV-005** The site keeps nothing on the visitor's device and has no cookies, storage or analytics. Only the Leaderboard
-  page asks for something: the list from our own server, without cookies and without saying which page asked.
+- ~~**PRIV-005** The site keeps nothing on the visitor's device and has no cookies, storage or analytics. Only the Leaderboard
+  page asks for something: the list from our own server, without cookies and without saying which page asked.~~ Replaced by
+  PRIV-008 when runs got videos (2026-12-19).
 - **PRIV-006** The game has no ads on any system: the privacy policy and the terms say so, and no page explains ad settings.
 - **PRIV-007** The privacy policy says that Play Games comes with the Google Play version, and that the test versions don't
   have it, until a build of the game has it.
+- **PRIV-008** The site keeps nothing on the visitor's device and has no cookies, storage or analytics. Only the Leaderboard
+  page talks to a server, our own: it asks for the list, and sends a code, a link and which run it is for when the visitor adds their video. Never
+  with cookies, never saying which page asked.
+- **PRIV-009** A run's video on the Leaderboard page loads nothing until the visitor presses play; then a YouTube video comes
+  from youtube-nocookie.com and a Twitch one from player.twitch.tv or clips.twitch.tv. The privacy policy says so.

@@ -20,4 +20,7 @@ the truth; when they change, this changes with them. Only what is merged into th
 - **GAME-005** Every postcard has a big picture and a small one (`_s`), and among them are Rocky Bulboa's fight, Bruce the
   Moose and a boss's entrance card. The press page offers each postcard as a full-size JPG.
 - **GAME-006** The pictures are from a build of the game, not mock-ups. [manual]
+- **GAME-009** The site never says "bonk" in any form (bonk, bonks, bonked, BONK!...): no page, title, description, alt
+  text, script or the press kit's text. The game's verb is "whack". The only "bonked" in the files is the leaderboard
+  server's own name for the score (`r.bonked`), which nobody sees.
 - ~~**GAME-001**~~ Retired, replaced by GAME-007 (the game got its 22nd bush, the Hydrangry; it said 21).

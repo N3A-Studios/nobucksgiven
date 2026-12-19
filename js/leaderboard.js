@@ -86,7 +86,7 @@ async function show() {
   }));
 }
 
-// ---------------------------------------------------------------- a run's card (BOARD-006, BOARD-008)
+// ---------------------------------------------------------------- a run's card (BOARD-010, BOARD-008)
 
 const VIDEO = /^(yt|tv|tc):[\w-]{1,100}$/;
 const SITE = { yt: 'YouTube', tv: 'Twitch', tc: 'Twitch' };
@@ -119,7 +119,7 @@ function card(r) {
   shown = r;
   const [bushName] = BUSHES[r.shrub] ?? [''];
   $('card-title').textContent = `#${r.rank} ${r.name}`;
-  $('card-stats').textContent = `${count(r.bonked)} bonked, ${time(r.seconds)}, level ${r.level}${bushName ? `, as the ${bushName}` : ''}`;
+  $('card-stats').textContent = `${count(r.bonked)} whacked, ${time(r.seconds)}, level ${r.level}${bushName ? `, as the ${bushName}` : ''}`;
   $('card-bush').replaceChildren(bush(r.shrub, { alt: '' }));
   const l = r.loadout;
   $('card-build').replaceChildren(...(!l ? [el('p', {}, 'Build not recorded.')] : [

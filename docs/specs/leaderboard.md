@@ -8,7 +8,7 @@ server, see its docs/specs/leaderboard.md).
 - **BOARD-004** The top three stand on the stumps. An empty list says so, and so does a server that doesn't answer, with
   a button to try again. [manual]
 - **BOARD-005** Its links to the other pages are whole addresses, because the page is also served at its own address.
-- **BOARD-006** Pressing a line opens its run's card: place, name, bonks, time, level and bush, and the build the game sent
+- **BOARD-010** Pressing a line opens its run's card: place, name, how many it whacked, time, level and bush, and the build the game sent
   (weapons and roots with their levels, combos, junk with counts, dares), with the game's pictures where the site has them
   and the names always. A run from before builds were sent says "Build not recorded."
 - **BOARD-007** Every weapon, root, combo, junk and dare the leaderboard server takes has its game name here, and every
@@ -17,3 +17,7 @@ server, see its docs/specs/leaderboard.md).
   says what the server answered, and shows the video at once.
 - **BOARD-009** "Add your video" has one short line on how to record one: the phone's screen recorder, or Win+Alt+R (Xbox Game
   Bar) on a PC, then upload to YouTube and copy the link.
+
+## Retired
+
+- ~~**BOARD-006**~~ Retired, replaced by BOARD-010 (the card says "whacked", not "bonked").

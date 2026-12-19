@@ -4,7 +4,7 @@ const $ = (s, from = document) => from.querySelector(s), $$ = (s, from = documen
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const small = matchMedia('(max-width:900px)');
 const rnd = (a, b) => a + Math.random() * (b - a), pick = list => list[Math.random() * list.length | 0];
-const did = { bonk: 0, junk: 0, bin: 0, kevin: 0, goat: 0 };
+const did = { whack: 0, junk: 0, bin: 0, kevin: 0, goat: 0 };
 
 /* ------------------------------------------------ the loop */
 const jobs = new Set();            // each is called with the seconds since the last frame, and stays on while it returns true
@@ -163,7 +163,7 @@ new IntersectionObserver(list => { floating = list.at(-1).isIntersecting; run(wa
 $$('.bushlet').forEach(b => (b.dataset.wear || '').split(' ').filter(Boolean).forEach((kind, n) => { stick(b, kind, n); }));
 
 /* ------------------------------------------------ 1. the Meadow */
-const meadow = $('#meadow'), field = $('.field'), herd = $('.herd'), sign = $('#bonks');
+const meadow = $('#meadow'), field = $('.field'), herd = $('.herd'), sign = $('#whacks');
 // the meadow's own tilt, as in the CSS: how far along the grass (g) a thing stands says where it is on the screen and how big
 const P = 700, SIN = Math.sin(74 * Math.PI / 180), COS = Math.cos(74 * Math.PI / 180);
 const zoom = g => P / (P - g * SIN), toY = g => g * COS * zoom(g);
@@ -218,10 +218,10 @@ function graze(dt) {
   return !still || deer.some(d => d.wait > 0);
 }
 const SAID = {
-  1: 'Bonked: 1. How did that feel?', 3: 'Bonked: 3. Now try the stump.', 5: 'Bonked: 5. They’ve noticed.', 10: 'Bonked: 10. There’s a group chat about you now.',
-  15: 'Bonked: 15. The moose has been told.', 25: 'Bonked: 25. One of them is named Kevin. He saw.', 40: 'Bonked: 40. You’re a bush with a reputation.',
-  50: 'Bonked: 50. A nature show called. They’d like you to stop.', 75: 'Bonked: 75. Is your boss in the room?', 100: 'Bonked: 100. There’s a whole page down there, you know.',
-  150: 'Bonked: 150. It’s just you and the deer now.', 200: 'Bonked: 200. Fine. You’ve won the top of the page.',
+  1: 'Whacked: 1. How did that feel?', 3: 'Whacked: 3. Now try the stump.', 5: 'Whacked: 5. They’ve noticed.', 10: 'Whacked: 10. There’s a group chat about you now.',
+  15: 'Whacked: 15. The moose has been told.', 25: 'Whacked: 25. One of them is named Kevin. He saw.', 40: 'Whacked: 40. You’re a bush with a reputation.',
+  50: 'Whacked: 50. A nature show called. They’d like you to stop.', 75: 'Whacked: 75. Is your boss in the room?', 100: 'Whacked: 100. There’s a whole page down there, you know.',
+  150: 'Whacked: 150. It’s just you and the deer now.', 200: 'Whacked: 200. Fine. You’ve won the top of the page.',
 };
 let sayUntil = 0;
 function say(text, hold = 0) { if (performance.now() < sayUntil && !hold) return; sayUntil = performance.now() + hold; sign.textContent = text; }
@@ -233,10 +233,10 @@ function pop(text, x, y, gold) {
   b.animate([{ transform: at(.2, 0) }, { transform: at(1.25, -18), offset: .18 }, { transform: at(1, -22), offset: .7, opacity: 1 }, { transform: at(.9, -50), opacity: 0 }], { duration: 850, easing: 'ease-out' })
     .finished.finally(() => b.remove());
 }
-function bonk(d) {
-  const gold = d.kind[0] === 'gold', line = SAID[++did.bonk];
-  pop(gold ? 'KABONK!' : 'BONK!', d.x, d.y - d.h * .7, gold);
-  if (line) say(line, 2600); else say(`Bonked: ${did.bonk}`);
+function whack(d) {
+  const gold = d.kind[0] === 'gold', line = SAID[++did.whack];
+  pop(gold ? 'KA-WHACK!' : 'WHACK!', d.x, d.y - d.h * .7, gold);
+  if (line) say(line, 2600); else say(`Whacked: ${did.whack}`);
   tellDeborah();
   if (still) { enter(d); run(graze); return; }
   d.state = 'fly'; d.img.src = `img/${d.kind[1]}.webp`; d.y -= d.h * .5; d.t = 0; d.spin = 0;
@@ -247,7 +247,7 @@ function bonk(d) {
 function throwAt(x, y, d) {
   const f = field.getBoundingClientRect(), from = middle(swell), x0 = from.x - f.left, y0 = from.y - f.top;
   const land = () => {
-    if (d && d.state === 'run') return bonk(d);
+    if (d && d.state === 'run') return whack(d);
     if (y < -20) say('That was the sky. It did nothing to you.', 1600);
   };
   if (still) return land();
@@ -274,7 +274,7 @@ meadow.addEventListener('click', e => {
   }
   throwAt(x, y, best);
 });
-// the bouncy stump: up you go. Falling never hurts, and whoever you land on is bonked.
+// the bouncy stump: up you go. Falling never hurts, and whoever you land on is whacked.
 const stump = $('#stump'), stumpPic = $('img', stump);
 stump.addEventListener('click', async () => {
   if (stump.dataset.busy) return;
@@ -290,7 +290,7 @@ stump.addEventListener('click', async () => {
   stumpPic.src = 'img/bouncy_stump.webp';
   if (onMeadow) {
     const f = field.getBoundingClientRect(), c = middle(swell), x = c.x - f.left;
-    deer.filter(d => d.state === 'run' && !(d.wait > 0) && Math.abs(d.x - x) < W * .3 && d.y > H * .25).forEach(bonk);
+    deer.filter(d => d.state === 'run' && !(d.wait > 0) && Math.abs(d.x - x) < W * .3 && d.y > H * .25).forEach(whack);
     run(graze);
   }
   delete stump.dataset.busy;
@@ -310,7 +310,7 @@ const BUSHES = [
   ['shrub_tree', 'Christmas Tree', 'Drops ornaments. They explode.', 'Deer see you from everywhere.', 'Last until night (10:00).'],
   ['shrub_tumble', 'Tumbleweed', 'Ridiculously fast.', 'Steering is a suggestion.', 'Beat all four bosses.'],
   ['shrub_bonsai', 'Bonsai', 'Tiny. Half of what’s thrown misses.', 'Three leaves. Furious about it.', 'Spend two minutes on your last leaf.'],
-  ['shrub_ivy', 'Poison Ivy', 'Touch it and you itch. So does your friend.', 'Your leaves grow back at half speed.', 'Bonk 5,000 critters, all runs together.'],
+  ['shrub_ivy', 'Poison Ivy', 'Touch it and you itch. So does your friend.', 'Your leaves grow back at half speed.', 'Whack 5,000 critters, all runs together.'],
   ['shrub_kale', 'Kale', 'So healthy. A leaf grows back every 45 seconds.', 'Nobody likes you. Fewer acorns.', 'Get pruned before 2:00. Five times.'],
   ['shrub_flytrap', 'Venus Flytrap', 'Swallows one whole. Spits it out, dizzy, at the others.', 'Can’t throw with its mouth full.', 'Lose your last leaf to a fawn.'],
   ['shrub_palm', 'Palm Tree', 'Coconuts, from very high up.', 'On vacation. Everything reloads slower.', 'Take the bus to the Town.'],
@@ -467,7 +467,7 @@ if (!still) new IntersectionObserver(list => { onRidge = list.at(-1).isIntersect
 /* ------------------------------------------------ 5. what Deborah has on you */
 function tellDeborah() {
   const about = {
-    bonk: did.bonk && `Bonking deer during quiet hours (${did.bonk} ${did.bonk === 1 ? 'count' : 'counts'})`,
+    whack: did.whack && `Whacking deer during quiet hours (${did.whack} ${did.whack === 1 ? 'count' : 'counts'})`,
     junk: did.junk && `Wearing refuse in public view (${did.junk} ${did.junk === 1 ? 'piece' : 'pieces'})`,
     bin: did.bin && `Opening a dumpster without a permit${did.bin > 1 ? ` (${did.bin} times)` : ''}`,
     kevin: did.kevin && 'Encouraging Kevin', goat: did.goat && 'Being within earshot of a goat',

@@ -234,11 +234,12 @@ class Leaderboard(unittest.TestCase):
         self.assertEqual([f for _, _, f in found if f and not (ROOT / f"img/{f}.webp").is_file()], [])
         self.assertTrue(all(name.strip() for _, name, _ in found))
 
-    def test_BOARD_006_a_line_opens_its_runs_card(self):
+    def test_BOARD_010_a_line_opens_its_runs_card(self):
         self.assertEqual([a.get("id") for a in self.PAGE.all("dialog")], ["card"])
         for part in ("card-title", "card-build", "card-video", "add", "add-code", "add-link", "add-says"):
             self.assertIn(part, {a.get("id") for _, a in self.PAGE.tags})
         self.assertIn("'Build not recorded.'", self.CODE)
+        self.assertIn("} whacked, ", self.CODE)
         self.assertIn("showModal()", self.CODE)
 
     def test_BOARD_008_adding_a_video_says_what_the_server_answered(self):
@@ -290,6 +291,15 @@ class Game(unittest.TestCase):
 
     def list_in_script(self, name):
         return re.findall(r"^  \['(\w+)',", re.search(rf"const {name} = \[\n(.+?)\n\];", SCRIPT, re.S)[1], re.M)
+
+    def test_GAME_009_the_site_never_says_bonk(self):
+        files = [p for p in ROOT.rglob("*") if p.suffix in (".html", ".js", ".css", ".xml", ".txt", ".json")
+                 and not p.relative_to(ROOT).parts[0] in (".git", ".github", "docs", "tests")]
+        texts = [(str(p.relative_to(ROOT)), p.read_text(encoding="utf-8")) for p in files]
+        with zipfile.ZipFile(ROOT / "press/no-bucks-given-press-kit.zip") as z:
+            texts += [(n, z.read(n).decode("utf-8")) for n in z.namelist() if n.endswith((".txt", ".md", ".html"))]
+        said = [name for name, text in texts if "bonk" in text.replace(".bonked", "").lower()]   # r.bonked: the server's field
+        self.assertEqual(said, [], "GAME-009: say whack, not bonk")
 
     def test_GAME_007_the_counts_are_the_games(self):
         junk, bushes = self.list_in_script("JUNK"), self.list_in_script("BUSHES")

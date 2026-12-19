@@ -54,7 +54,7 @@
 .sheet.how{margin-top:0}
 .how h2{margin-top:0}
 
-/* A run's card (BOARD-006): a sheet of the notebook over the list. */
+/* A run's card (BOARD-010): a sheet of the notebook over the list. */
 .scores .run{all:unset;display:flex;align-items:center;gap:.7rem;cursor:pointer;width:100%;font:inherit}
 .scores .run:hover span{text-decoration:underline}
 .scores .run:focus-visible{outline:4px solid var(--navy);outline-offset:3px}

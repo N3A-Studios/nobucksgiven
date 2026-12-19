@@ -246,6 +246,10 @@ class Leaderboard(unittest.TestCase):
             self.assertRegex(self.CODE, rf"\b{status}: '")
         self.assertIn("r.video = ", self.CODE, "BOARD-008: shown at once")
 
+    def test_BOARD_009_the_form_says_how_to_record_a_video(self):
+        text = (ROOT / "leaderboard" / "index.html").read_text(encoding="utf-8")
+        self.assertRegex(text, r'id="add-record">[^<]*screen recorder[^<]*Win\+Alt\+R')
+
     def test_BOARD_003_a_name_is_only_text(self):
         self.assertNotRegex(self.CODE, r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment|\beval\b")
 

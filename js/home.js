@@ -301,11 +301,12 @@ $('#throw').addEventListener('click', () => {
 });
 addEventListener('resize', () => { measure(); strip(); run(graze); });
 
-/* ------------------------------------------------ 2. twenty-one bushes (Dillion is on one of them) */
+/* ------------------------------------------------ 2. twenty-two bushes (Dillion is on one of them), the starters first as in the game (GAME-008) */
 const BUSHES = [
+  ['shrub_rose', 'Rosebush', 'Charms a deer into fighting for you.', 'Four leaves. Delicate.', 'You start as this.'],
+  ['shrub_hydrangea', 'Hydrangry', 'Changes color every 30 seconds. And its mind.', 'Mood swings. You don’t get a say.', 'You start as this.'],
   ['bush', 'Boxwood', 'A bush. Has a rock. Has had it.', 'None. You’re perfect.', 'You start as this.'],
   ['shrub_cactus', 'Cactus', 'Whoever touches you regrets it.', 'Slow. It’s the boots.', 'Last 5 minutes.'],
-  ['shrub_rose', 'Rosebush', 'Charms a deer into fighting for you.', 'Four leaves. Delicate.', 'Beat Big Doug.'],
   ['shrub_tree', 'Christmas Tree', 'Drops ornaments. They explode.', 'Deer see you from everywhere.', 'Last until night (10:00).'],
   ['shrub_tumble', 'Tumbleweed', 'Ridiculously fast.', 'Steering is a suggestion.', 'Beat all four bosses.'],
   ['shrub_bonsai', 'Bonsai', 'Tiny. Half of what’s thrown misses.', 'Three leaves. Furious about it.', 'Spend two minutes on your last leaf.'],
@@ -325,10 +326,10 @@ const BUSHES = [
   ['shrub_golden', 'Golden Boxwood', 'Golden acorns, doubled.', 'The whole herd wants a piece.', 'Own every other bush.'],
   ['shrub_pepper', 'Ghost Pepper', 'Hot. Everything you throw hits half again as hard.', 'Three leaves. Sweats through all of them.', 'Triple Dog Dare.'],
 ];
-const rack = $('#rack'), packet = $('.packet'), sat = 1 + Math.random() * (BUSHES.length - 1) | 0;
+const rack = $('#rack'), packet = $('.packet'), boxwood = BUSHES.findIndex(([pic]) => pic === 'bush'), sat = (boxwood + 1 + Math.random() * (BUSHES.length - 1)) % BUSHES.length | 0;
 BUSHES.forEach(([pic, name], i) => {
   const b = document.createElement('button');
-  b.type = 'button'; b.setAttribute('aria-pressed', i === 0); b.setAttribute('aria-label', i === sat ? `${name}, with Dillion on it` : name);
+  b.type = 'button'; b.setAttribute('aria-pressed', i === boxwood); b.setAttribute('aria-label', i === sat ? `${name}, with Dillion on it` : name);
   b.innerHTML = `<img src="img/${pic}.webp" alt="" loading="lazy">` + (i === sat ? '<img class="cat" src="img/dillion_loaf.webp" alt="" loading="lazy">' : '');
   b.addEventListener('click', () => {
     if (i === sat) {                                // he does not move. He looks at you.
@@ -341,7 +342,7 @@ BUSHES.forEach(([pic, name], i) => {
     $$('button', rack).forEach(o => o.setAttribute('aria-pressed', o === b));
     $('img', packet).src = `img/${pic}.webp`; $('.what', packet).textContent = name;
     $('.plus', packet).textContent = plus; $('.minus', packet).textContent = minus; $('.how', packet).textContent = how;
-    $('.shrub', me).src = `img/${pic}.webp`; me.classList.toggle('other', i > 0);
+    $('.shrub', me).src = `img/${pic}.webp`; me.classList.toggle('other', i !== boxwood);
     if (!still) bod.animate([{ scale: '1.2 .8' }, { scale: '.92 1.1' }, { scale: '1 1' }], { duration: 360, easing: 'ease-out' });
   });
   rack.append(b);

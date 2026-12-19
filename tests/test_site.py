@@ -200,7 +200,7 @@ class Leaderboard(unittest.TestCase):
     def test_BOARD_002_every_bush_has_a_name_and_a_picture(self):
         bushes = re.findall(r"(\w+): \['([^']+)', '(\w+)'\]", self.CODE)
         self.assertEqual({kind for kind, _, _ in bushes}, set("""Boxwood Cactus Rosebush ChristmasTree Tumbleweed Bonsai Ivy Kale
-            Flytrap Palm Pumpkin Swan Tomato Bamboo Dandelion Houseplant Plastic Mushrooms Willow Golden Pepper""".split()))
+            Flytrap Palm Pumpkin Swan Tomato Bamboo Dandelion Houseplant Plastic Mushrooms Willow Golden Pepper Hydrangry""".split()))
         self.assertEqual([f for _, _, f in bushes if not (ROOT / f"img/{f}.webp").is_file()], [])
 
     def test_BOARD_003_a_name_is_only_text(self):
@@ -244,16 +244,24 @@ class Game(unittest.TestCase):
     def list_in_script(self, name):
         return re.findall(r"^  \['(\w+)',", re.search(rf"const {name} = \[\n(.+?)\n\];", SCRIPT, re.S)[1], re.M)
 
-    def test_GAME_001_the_counts_are_the_games(self):
+    def test_GAME_007_the_counts_are_the_games(self):
         junk, bushes = self.list_in_script("JUNK"), self.list_in_script("BUSHES")
-        self.assertEqual((len(junk), len(set(junk)), len(bushes)), (45, 45, 21))
+        self.assertEqual((len(junk), len(set(junk)), len(bushes), len(set(bushes))), (45, 45, 22, 22))
         self.assertEqual([j for j in junk if not (ROOT / f"img/junk/{j}.webp").is_file()], [])
         self.assertEqual([b for b in bushes if not (ROOT / f"img/{b}.webp").is_file()], [])
         self.assertEqual(len(re.findall(r'<button type="button" data-w=', self.HOME_PAGE)), 15)
-        for page, words in ((self.HOME_PAGE, ("45 kinds of junk", "Twenty-one bushes", "73 of them")),
-                            (self.PRESS_PAGE, ("45 kinds of junk", "Twenty-one of them", "fifteen weapons", "<dd>73,"))):
+        for page, words in ((self.HOME_PAGE, ("45 kinds of junk", "Twenty-two bushes", "73 of them")),
+                            (self.PRESS_PAGE, ("45 kinds of junk", "Twenty-two of them", "fifteen weapons", "<dd>73,"))):
             for w in words:
                 self.assertTrue(w in page, w)
+
+    def test_GAME_008_the_bush_rack_starts_with_the_starters_eleven_a_shelf(self):
+        bushes = self.list_in_script("BUSHES")
+        self.assertEqual(bushes[:3], ["shrub_rose", "shrub_hydrangea", "bush"])   # the game's picker: Rosebush, Hydrangry, Boxwood
+        css = (ROOT / "css/home.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"\.rack\{[^}]*grid-template-columns:repeat\(11,[^}]*100% 50%")
+        self.assertRegex(css, r"@media\(max-width:620px\)\{[^@]*\.rack\{grid-template-columns:repeat\(6,[^}]*25%")
+        self.assertIn("BUSHES.findIndex(([pic]) => pic === 'bush')", SCRIPT)   # the Boxwood is picked first, and Dillion sits elsewhere
 
     def test_GAME_002_the_fight_card_has_every_boss(self):
         card = re.search(r'<div class="bill"(.+?)<!-- /bill -->', self.HOME_PAGE, re.S)[1]

@@ -52,9 +52,24 @@
   <tbody id="rows"></tbody>
 </table>
 </main>
+<dialog class="run-card" id="card" aria-labelledby="card-title">
+  <form method="dialog" class="shut"><button class="arrow">Close</button></form>
+  <div class="head"><div><h2 id="card-title"></h2><p id="card-stats"></p></div><div id="card-bush" class="bush"></div></div>
+  <div id="card-build" class="build"></div>
+  <div id="card-video" class="video"></div>
+  <form id="add" method="dialog" class="add">
+    <h3>Add your video</h3>
+    <p>In the game, open this run on the Leaderboard page and press “Add video on the website” for a code. It works once, for 15 minutes.</p>
+    <label>The code<input id="add-code" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="7Q4K-M2XP"></label>
+    <label>A YouTube or Twitch link<input id="add-link" type="url" required autocomplete="off" spellcheck="false" maxlength="300" placeholder="https://youtu.be/..."></label>
+    <button class="arrow" type="submit">Add the video</button>
+    <p id="add-says" role="status"></p>
+  </form>
+</dialog>
 <section class="sheet how">
 <h2>Think you can do better?</h2>
 <p>The game asks the first time you start it. Said no? Choose Leaderboard on the main menu and pick a name. After that, every run counts by itself, and the results card tells you your place.</p>
+<p>Press a name to see that run’s build: the weapons, roots, combos, junk and dares it ended with, and its video if there is one.</p>
 <p>Only your best run on each list is shown, and a new week starts on Monday (UTC). Runs with changed numbers don’t count. Here’s <a href="https://playnobucksgiven.com/privacy/#leaderboard">what the game sends and how to delete it</a>.</p>
 </section>
 <footer class="foot">

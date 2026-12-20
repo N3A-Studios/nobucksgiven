@@ -13,8 +13,16 @@ The privacy page makes these promises about the website. Changing one means chan
 - **PRIV-006** The game has no ads on any system: the privacy policy and the terms say so, and no page explains ad settings.
 - **PRIV-007** The privacy policy says that Play Games comes with the Google Play version, and that the test versions don't
   have it, until a build of the game has it.
-- **PRIV-008** The site keeps nothing on the visitor's device and has no cookies, storage or analytics. Only the Leaderboard
+- ~~**PRIV-008** The site keeps nothing on the visitor's device and has no cookies, storage or analytics. Only the Leaderboard
   page talks to a server, our own: it asks for the list, and sends a code, a link and which run it is for when the visitor adds their video. Never
-  with cookies, never saying which page asked.
+  with cookies, never saying which page asked.~~ Replaced by PRIV-010 when the visit counter came (2026-12-19).
 - **PRIV-009** A run's video on the Leaderboard page loads nothing until the visitor presses play; then a YouTube video comes
   from youtube-nocookie.com and a Twitch one from player.twitch.tv or clips.twitch.tv. The privacy policy says so.
+- **PRIV-010** The site has no cookies, keeps nothing on the visitor's device and has no ads. Every page tells GoatCounter it was
+  visited: the page's address, where the visitor came from, the browser and screen size, and the country (GoatCounter works it out
+  from the IP address and doesn't keep the address). No personal profile, nothing that follows a visitor between sites. Besides
+  that, only the Leaderboard page talks to a server, our own: it asks for the list, and sends a code, a link and which run it is for
+  when the visitor adds their video. Never with cookies, never saying which page asked. The privacy policy says all this.
+- **PRIV-011** The counter script is our own copy, `js/count.js` (GoatCounter's, ISC license, unchanged), so PRIV-001 still holds.
+  Every page loads it with `data-goatcounter` pointing at `https://playnobucksgiven.goatcounter.com/count`, the only other site a page
+  talks to for counting.

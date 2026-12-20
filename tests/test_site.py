@@ -63,7 +63,8 @@ def target(address, source):
 
 SITE = [Page(p) for p in PAGES]
 STYLES = sorted(ROOT.rglob("*.css"))
-SCRIPT = "".join(f.read_text(encoding="utf-8") for f in sorted((ROOT / "js").glob("*.js")))
+COUNTER = "https://playnobucksgiven.goatcounter.com/count"
+SCRIPT = "".join(f.read_text(encoding="utf-8") for f in sorted((ROOT / "js").glob("*.js")) if f.name != "count.js")  # GoatCounter's own file: PRIV-011
 
 
 class Site(unittest.TestCase):
@@ -140,7 +141,7 @@ class Privacy(unittest.TestCase):
         loaded += [(s.name, a) for s in STYLES for a in css_links(s.read_text(encoding="utf-8")) if outside(a)]
         self.assertEqual(loaded, [])
 
-    def test_PRIV_008_nothing_is_kept_and_only_our_server_is_asked(self):
+    def test_PRIV_010_nothing_is_kept_and_only_our_server_is_asked(self):
         code = SCRIPT + "".join(p.path.read_text(encoding="utf-8") for p in SITE)
         for word in ("document.cookie", "cookieStore", "localStorage", "sessionStorage", "indexedDB", "sendBeacon",
                      "XMLHttpRequest", "WebSocket", "EventSource", "gtag", "googletagmanager"):
@@ -151,11 +152,24 @@ class Privacy(unittest.TestCase):
         self.assertRegex(asks[1], r"^fetch\(`\$\{SERVER\}/video`, \{ method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer'")
         for ask in asks:
             self.assertIn(ask, Leaderboard.CODE)
-        self.assertNotIn("headers", Leaderboard.CODE, "PRIV-008: nothing more goes along")
+        self.assertNotIn("headers", Leaderboard.CODE, "PRIV-010: nothing more goes along")
         self.assertEqual(re.findall(r"const SERVER = '(.+)'", code), ["https://leaderboard.playnobucksgiven.com"])
         sends = [(p.path.name, tag) for p in SITE for tag, a in p.tags
                  if (tag == "form" and a.get("method") != "dialog") or {"action", "formaction", "formmethod", "ping"} & a.keys()]
         self.assertEqual(sends, [])
+
+    def test_PRIV_011_every_page_counts_with_our_own_copy_of_goatcounter(self):
+        for p in SITE:
+            counters = [a for a in p.all("script") if "data-goatcounter" in a]
+            self.assertEqual(len(counters), 1, p.path)
+            self.assertEqual(counters[0]["data-goatcounter"], COUNTER, p.path)
+            self.assertEqual(target(counters[0]["src"], p.path).resolve(), ROOT / "js/count.js", p.path)
+            self.assertFalse([a["src"] for a in p.all("script") if a.get("src") and outside(a["src"])], p.path)
+        count = (ROOT / "js/count.js").read_text(encoding="utf-8")
+        self.assertIn("ISC license", count)
+        for word in ("document.cookie", "cookieStore", "sessionStorage", "indexedDB", "setItem('skip", "gtag"):
+            self.assertNotIn(word, count.replace("localStorage.setItem('skipgc'", ""))
+        self.assertIn("goatcounter", (ROOT / "privacy/index.html").read_text(encoding="utf-8").lower())
 
     def test_PRIV_003_youtube_loads_only_after_pressing_play(self):
         self.assertEqual([p.path.name for p in SITE if p.all("iframe")], [])

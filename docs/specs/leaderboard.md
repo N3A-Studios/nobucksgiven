@@ -17,6 +17,10 @@ server, see its docs/specs/leaderboard.md).
   says what the server answered, and shows the video at once.
 - **BOARD-009** "Add your video" has one short line on how to record one: the phone's screen recorder, or Win+Alt+R (Xbox Game
   Bar) on a PC, then upload to YouTube and copy the link.
+- **BOARD-011** In the list a player's name and the "video" button never break mid-word: the name stays on one line (shortened
+  with … and shown in full on hover if it can't fit) and the button never wraps, so a line with a video is as tall as one
+  without at desktop width. The bush picture beside the name is about 80 px wide there (the pictures are 176 px or more tall,
+  so it stays sharp). On a narrow phone the button is just its play mark and the table never scrolls sideways. [layout: manual]
 
 ## Retired
 

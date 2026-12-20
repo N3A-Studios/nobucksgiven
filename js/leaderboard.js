@@ -79,7 +79,7 @@ async function show() {
   stumps(rows ?? []);
   const lists = { trip: pick('trip'), mean: pick('mean') };
   $('rows').replaceChildren(...(rows ?? []).map(r => {
-    const open = el('button', { type: 'button', className: 'run' }, bush(r.shrub, { loading: 'lazy', alt: '' }), el('span', {}, r.name), ...(r.video ? [el('small', {}, 'video')] : []));
+    const open = el('button', { type: 'button', className: 'run' }, bush(r.shrub, { loading: 'lazy', alt: '' }), el('span', { title: r.name }, r.name), ...(r.video ? [el('small', { title: 'Has a video' }, '▶', el('span', {}, ' video'))] : []));
     open.addEventListener('click', () => card({ ...r, ...lists }));
     return el('tr', {}, el('td', { className: 'n' }, r.rank), el('th', { scope: 'row' }, open), el('td', { className: 'n' }, count(r.bonked)),
       el('td', {}, time(r.seconds)), el('td', { className: 'lv' }, r.level));

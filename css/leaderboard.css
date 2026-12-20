@@ -34,10 +34,11 @@
 .scores th{font-weight:700;font-size:1rem;text-align:right;padding:.3rem .6rem}
 .scores th:nth-child(2),.scores tbody th{text-align:left}
 .scores td,.scores tbody th{padding:.35rem .6rem;border-top:3px solid #2b160a4d;font:400 1.45rem/1.1 var(--sign);text-align:right;white-space:nowrap}
-.scores tbody th{white-space:normal;overflow-wrap:anywhere;width:100%}
+.scores tbody th{width:100%;max-width:0}   /* BOARD-011: takes what the number columns leave; the name inside shortens with … */
 .scores tbody th div{display:flex;align-items:center;gap:.7rem}
-.scores tbody img{width:56px;height:48px;object-fit:contain;flex:none}
+.scores tbody img{width:80px;height:68px;object-fit:contain;flex:none}
 .scores .n{font-weight:900}
+.scores td:nth-child(3),.scores td:nth-child(4){width:1%}
 @media(max-width:760px){
   .p-scores .band{height:430px}
   .stumps{right:0;left:0;justify-content:center}
@@ -48,7 +49,7 @@
   .scores .lv{display:none}
   .scores td,.scores tbody th,.scores th{padding-inline:.3rem}
   .scores td,.scores tbody th{font-size:1.2rem}
-  .scores tbody img{width:38px;height:34px}
+  .scores tbody img{width:48px;height:42px}
   .scores tbody th div{gap:.4rem}
 }
 .sheet.how{margin-top:0}
@@ -57,8 +58,9 @@
 /* A run's card (BOARD-010): a sheet of the notebook over the list. */
 .scores .run{all:unset;display:flex;align-items:center;gap:.7rem;cursor:pointer;width:100%;font:inherit}
 .scores .run:hover span{text-decoration:underline}
+.scores .run span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .scores .run:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
-.scores .run small{font:700 .8rem/1 var(--body,inherit);background:var(--paper);border:2px solid var(--bark);border-radius:5px;padding:.15em .35em;margin-left:auto}
+.scores .run small{font:700 .8rem/1 var(--body,inherit);background:var(--paper);border:2px solid var(--bark);border-radius:5px;padding:.15em .35em;margin-left:auto;white-space:nowrap;flex:none}
 .run-card{margin:auto;width:min(760px,100% - 24px);max-height:calc(100% - 24px);background:var(--paper);color:inherit;border:4px solid var(--bark);border-radius:4px 14px 5px 8px;padding:clamp(1rem,3vw,2rem)}
 .run-card::backdrop{background:#2b160acc}
 .run-card .shut{float:right;margin:0 0 .5rem 1rem}
@@ -77,3 +79,9 @@
 .run-card .add input{display:block;width:100%;font:inherit;padding:.45em .6em;border:3px solid var(--bark);border-radius:5px;background:#fff;margin-top:.2rem}
 .run-card .add p{margin:.4rem 0}
 #add-says:empty{display:none}
+@media(max-width:560px){
+  .scores .run{flex-wrap:wrap;row-gap:.1rem}   /* BOARD-011: on a phone the button drops under the name */
+  .scores .run span{flex:1 0 calc(100% - 62px)}
+  .scores .run small{margin-left:calc(48px + .7rem)}
+  .scores .run small span{flex:none}
+}

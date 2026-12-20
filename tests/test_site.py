@@ -265,6 +265,15 @@ class Leaderboard(unittest.TestCase):
         text = (ROOT / "leaderboard" / "index.html").read_text(encoding="utf-8")
         self.assertRegex(text, r'id="add-record">[^<]*screen recorder[^<]*Win\+Alt\+R')
 
+    def test_BOARD_011_names_and_the_video_button_never_break_mid_word(self):
+        css = (ROOT / "css/leaderboard.css").read_text(encoding="utf-8")
+        rule = lambda sel: next(b for s, b in re.findall(r"([^{}]+)\{([^}]*)\}", css) if s.strip().endswith(sel) and ":" not in s)
+        self.assertIn("white-space:nowrap", rule(".scores .run span"))
+        self.assertIn("text-overflow:ellipsis", rule(".scores .run span"))
+        self.assertIn("white-space:nowrap", rule(".scores .run small"))
+        self.assertNotRegex(css, r"break-all|overflow-wrap:\s*anywhere[^}]*\}\s*\.scores|\.scores tbody th\{[^}]*(break|anywhere)")
+        self.assertIn("title: r.name", self.CODE)
+
     def test_BOARD_003_a_name_is_only_text(self):
         self.assertNotRegex(self.CODE, r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|createContextualFragment|\beval\b")
 

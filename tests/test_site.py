@@ -272,6 +272,7 @@ class Leaderboard(unittest.TestCase):
         self.assertIn("text-overflow:ellipsis", rule(".scores .run span"))
         self.assertIn("white-space:nowrap", rule(".scores .run small"))
         self.assertNotRegex(css, r"break-all|overflow-wrap:\s*anywhere[^}]*\}\s*\.scores|\.scores tbody th\{[^}]*(break|anywhere)")
+        self.assertIn("width:80px;height:68px", rule(".scores tbody img"))
         self.assertIn("title: r.name", self.CODE)
 
     def test_BOARD_003_a_name_is_only_text(self):

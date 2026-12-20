@@ -36,7 +36,7 @@
 .scores td,.scores tbody th{padding:.35rem .6rem;border-top:3px solid #2b160a4d;font:400 1.45rem/1.1 var(--sign);text-align:right;white-space:nowrap}
 .scores tbody th{width:100%;max-width:0}   /* BOARD-011: takes what the number columns leave; the name inside shortens with … */
 .scores tbody th div{display:flex;align-items:center;gap:.7rem}
-.scores tbody img{width:56px;height:48px;object-fit:contain;flex:none}
+.scores tbody img{width:80px;height:68px;object-fit:contain;flex:none}
 .scores .n{font-weight:900}
 .scores td:nth-child(3),.scores td:nth-child(4){width:1%}
 @media(max-width:760px){
@@ -49,7 +49,7 @@
   .scores .lv{display:none}
   .scores td,.scores tbody th,.scores th{padding-inline:.3rem}
   .scores td,.scores tbody th{font-size:1.2rem}
-  .scores tbody img{width:38px;height:34px}
+  .scores tbody img{width:48px;height:42px}
   .scores tbody th div{gap:.4rem}
 }
 .sheet.how{margin-top:0}
@@ -81,7 +81,7 @@
 #add-says:empty{display:none}
 @media(max-width:560px){
   .scores .run{flex-wrap:wrap;row-gap:.1rem}   /* BOARD-011: on a phone the button drops under the name */
-  .scores .run span{flex:1 0 calc(100% - 52px)}
-  .scores .run small{margin-left:calc(38px + .7rem)}
+  .scores .run span{flex:1 0 calc(100% - 62px)}
+  .scores .run small{margin-left:calc(48px + .7rem)}
   .scores .run small span{flex:none}
 }

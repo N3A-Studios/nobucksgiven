@@ -429,7 +429,7 @@
   "privacy.your_saved_progress_your_best": "Fremgangen din, de beste tidene dine, prestasjonene du har oppnådd, innstillingene dine og notater om de siste 200 rundene dine. Hvis du blir med på topplista, også navnet ditt der og spillernummeret ditt. Det lagres på din egen telefon eller datamaskin, vi kan ikke se det, og det blir der til du sletter det. (Hvis telefonen din sikkerhetskopierer apper til Google-kontoen din, kan Android ta med lagringsfilen i den sikkerhetskopien. Det er mellom deg og Google, og du kan slå det av i Androids innstillinger for sikkerhetskopiering.)",
   "privacy.the_game_doesnt_ask_for": "Spillet spør ikke etter ditt virkelige navn, e-postadressen din, kontaktene dine, bilder, mikrofon, kamera eller nøyaktige posisjon.",
   "privacy.the_leaderboard": "Topplista",
-  "privacy.you_only_take_part_if": "Du deltar bare hvis du blir med. Spillet spør én gang, første gang du starter det, og du kan si nei. Du kan også bli med senere, med Topplista i hovedmenyen. Til du blir med, sender spillet ingenting til serveren vår.",
+  "privacy.you_only_take_part_if": "Du deltar bare hvis du blir med. Spillet spør én gang, første gang du starter det, og du kan si nei. Du kan også bli med senere, med Topplista i hovedmenyen. Til du blir med, sender spillet ingenting til topplista.",
   "privacy.once_youve_joined_the_game": "Når du har blitt med, sender spillet oss dette når en runde er slutt:",
   "privacy.the_name_you_picked_please": "navnet du valgte (bruk helst ikke ditt virkelige) og et tilfeldig spillernummer spillet fant på til deg (serveren vår lagrer bare en kodet kopi av det);",
   "privacy.the_run_how_many_critters": "runden: hvor mange krek du klasket, hvor lenge du holdt ut, nivået ditt, busken din, turen og hvor slem den var;",

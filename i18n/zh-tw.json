@@ -429,7 +429,7 @@
   "privacy.your_saved_progress_your_best": "你儲存的進度、你的最好成績、你獲得的成就、你的設定，以及最近 200 局的記錄。如果你加入了排行榜，還有你在那裡的名字和你的玩家編號。這些都存在你自己的手機或電腦上，我們看不到，會一直保留到你刪除為止。（如果你的手機把應用程式備份到你的 Google 帳號，Android 可能會把存檔也備份進去。那是你和 Google 之間的事，你可以在 Android 的備份設定裡關掉。）",
   "privacy.the_game_doesnt_ask_for": "遊戲不會向你索要真實姓名、電子郵箱、通訊錄、照片、麥克風、攝像頭或精確位置。",
   "privacy.the_leaderboard": "排行榜",
-  "privacy.you_only_take_part_if": "只有你加入了才會參與。遊戲在你第一次啟動時問一次，你可以拒絕。你也可以之後再加入，在主選單選「排行榜」。加入之前，遊戲不會向我們的伺服器傳送任何東西。",
+  "privacy.you_only_take_part_if": "只有你加入了才會參與。遊戲在你第一次啟動時問一次，你可以拒絕。你也可以之後再加入，在主選單選「排行榜」。加入之前，遊戲不會向排行榜傳送任何東西。",
   "privacy.once_youve_joined_the_game": "加入之後，每局結束時遊戲會向我們傳送這些內容：",
   "privacy.the_name_you_picked_please": "你選的名字（請不要用真名）和遊戲為你隨機生成的玩家編號（我們的伺服器只儲存它的打亂後的副本）；",
   "privacy.the_run_how_many_critters": "這一局的情況：你敲倒了多少小動物、你撐了多久、你的等級、你的灌木、旅程，以及難度；",

@@ -429,7 +429,7 @@
   "privacy.your_saved_progress_your_best": "Twój zapisany postęp, najlepsze czasy, zdobyte osiągnięcia, ustawienia i notatki o twoich ostatnich 200 biegach. Jeśli dołączysz do tablicy wyników, także twoje tam imię i numer gracza. Jest przechowywane na twoim własnym telefonie lub komputerze, nie widzimy go i zostaje, dopóki go nie usuniesz. (Jeśli twój telefon tworzy kopię aplikacji na koncie Google, Android może dołączyć zapis do tej kopii. To sprawa między tobą a Google i możesz to wyłączyć w ustawieniach kopii zapasowej Androida.)",
   "privacy.the_game_doesnt_ask_for": "Gra nie prosi o twoje prawdziwe imię, adres e-mail, kontakty, zdjęcia, mikrofon, aparat ani dokładną lokalizację.",
   "privacy.the_leaderboard": "Tablica wyników",
-  "privacy.you_only_take_part_if": "Bierzesz udział tylko wtedy, gdy dołączysz. Gra pyta raz, przy pierwszym uruchomieniu, i możesz odmówić. Możesz też dołączyć później, przez Tablicę wyników w głównym menu. Dopóki nie dołączysz, gra nie wysyła naszemu serwerowi nic.",
+  "privacy.you_only_take_part_if": "Bierzesz udział tylko wtedy, gdy dołączysz. Gra pyta raz, przy pierwszym uruchomieniu, i możesz odmówić. Możesz też dołączyć później, przez Tablicę wyników w głównym menu. Dopóki nie dołączysz, gra nie wysyła do tablicy wyników nic.",
   "privacy.once_youve_joined_the_game": "Gdy dołączysz, gra wysyła nam to po zakończeniu biegu:",
   "privacy.the_name_you_picked_please": "wybrane imię (prosimy, nie używaj prawdziwego) i losowy numer gracza, który gra dla ciebie wymyśliła (nasz serwer przechowuje tylko jego zakodowaną kopię);",
   "privacy.the_run_how_many_critters": "bieg: ile stworków walnąłeś, jak długo wytrwałeś, twój poziom, twój krzak, wyprawę i jak złośliwa była;",

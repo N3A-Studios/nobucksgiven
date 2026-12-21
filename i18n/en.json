@@ -465,7 +465,7 @@
   "privacy.your_saved_progress_your_best": "Your saved progress, your best times, the achievements you’ve earned, your settings and notes on your last 200 runs. If you join the leaderboard, your name there and your player number too. It’s stored on your own phone or computer, we can’t see it, and it stays until you delete it. (If your phone backs up apps to your Google account, Android may include the save in that backup. That’s between you and Google, and you can turn it off in Android’s backup settings.)",
   "privacy.the_game_doesnt_ask_for": "The game doesn’t ask for your real name, email address, contacts, photos, microphone, camera or exact location.",
   "privacy.the_leaderboard": "The leaderboard",
-  "privacy.you_only_take_part_if": "You only take part if you join. The game asks once, the first time you start it, and you can say no. You can also join later, with Leaderboard on the main menu. Until you join, the game sends our server nothing.",
+  "privacy.you_only_take_part_if": "You only take part if you join. The game asks once, the first time you start it, and you can say no. You can also join later, with Leaderboard on the main menu. Until you join, the game sends nothing to the leaderboard.",
   "privacy.once_youve_joined_the_game": "Once you’ve joined, the game sends us this when a run ends:",
   "privacy.the_name_you_picked_please": "the name you picked (please don’t use your real one) and a random player number the game made up for you (our server keeps only a scrambled copy of it);",
   "privacy.the_run_how_many_critters": "the run: how many critters you whacked, how long you lasted, your level, your bush, the trip and how mean it was;",

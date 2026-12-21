@@ -429,7 +429,7 @@
   "privacy.your_saved_progress_your_best": "Dina sparade framsteg, dina bästa tider, de prestationer du har fått, dina inställningar och anteckningar om dina senaste 200 rundor. Om du går med i topplistan även ditt namn där och ditt spelarnummer. Det lagras på din egen telefon eller dator, vi kan inte se det, och det finns kvar tills du raderar det. (Om din telefon säkerhetskopierar appar till ditt Google-konto kan Android ta med sparfilen i den säkerhetskopian. Det är mellan dig och Google, och du kan stänga av det i Androids säkerhetskopieringsinställningar.)",
   "privacy.the_game_doesnt_ask_for": "Spelet frågar inte efter ditt riktiga namn, din e-postadress, dina kontakter, foton, mikrofon, kamera eller exakta plats.",
   "privacy.the_leaderboard": "Topplistan",
-  "privacy.you_only_take_part_if": "Du deltar bara om du går med. Spelet frågar en gång, första gången du startar det, och du kan säga nej. Du kan också gå med senare, med Topplistan i huvudmenyn. Tills du går med skickar spelet ingenting till vår server.",
+  "privacy.you_only_take_part_if": "Du deltar bara om du går med. Spelet frågar en gång, första gången du startar det, och du kan säga nej. Du kan också gå med senare, med Topplistan i huvudmenyn. Tills du går med skickar spelet ingenting till topplistan.",
   "privacy.once_youve_joined_the_game": "När du har gått med skickar spelet det här till oss när en runda tar slut:",
   "privacy.the_name_you_picked_please": "namnet du valde (använd helst inte ditt riktiga) och ett slumpmässigt spelarnummer som spelet hittade på åt dig (vår server sparar bara en kodad kopia av det);",
   "privacy.the_run_how_many_critters": "rundan: hur många kryp du klappade till, hur länge du höll ut, din nivå, din buske, resan och hur elak den var;",

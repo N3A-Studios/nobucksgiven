@@ -429,7 +429,7 @@
   "privacy.your_saved_progress_your_best": "Tvůj uložený postup, tvé nejlepší časy, získané achievementy, tvá nastavení a poznámky o tvých posledních 200 bězích. Pokud se připojíš k žebříčku, i tvé jméno tam a číslo hráče. Ukládá se v tvém vlastním telefonu nebo počítači, nevidíme to a zůstává to, dokud to nesmažeš. (Pokud tvůj telefon zálohuje aplikace do tvého účtu Google, může Android uloženou hru zahrnout do této zálohy. To je mezi tebou a Googlem a můžeš to vypnout v nastavení zálohování Androidu.)",
   "privacy.the_game_doesnt_ask_for": "Hra se neptá na tvé skutečné jméno, e-mailovou adresu, kontakty, fotky, mikrofon, kameru ani přesnou polohu.",
   "privacy.the_leaderboard": "Žebříček",
-  "privacy.you_only_take_part_if": "Zapojíš se, jen když se připojíš. Hra se zeptá jednou, při prvním spuštění, a můžeš říct ne. Můžeš se připojit i později přes Žebříček v hlavní nabídce. Dokud se nepřipojíš, hra našemu serveru nic neodesílá.",
+  "privacy.you_only_take_part_if": "Zapojíš se, jen když se připojíš. Hra se zeptá jednou, při prvním spuštění, a můžeš říct ne. Můžeš se připojit i později přes Žebříček v hlavní nabídce. Dokud se nepřipojíš, hra do žebříčku nic neodesílá.",
   "privacy.once_youve_joined_the_game": "Jakmile ses připojil, hra nám po skončení běhu pošle tohle:",
   "privacy.the_name_you_picked_please": "jméno, které sis zvolil (prosím, nepoužívej to skutečné), a náhodné číslo hráče, které hra pro tebe vymyslela (náš server si ponechává jen jeho zašifrovanou kopii);",
   "privacy.the_run_how_many_critters": "běh: kolik potvor jsi napráskal, jak dlouho jsi vydržel, tvou úroveň, tvůj keř, cestu a jak zlá byla;",

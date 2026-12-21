@@ -429,7 +429,7 @@
   "privacy.your_saved_progress_your_best": "Tallennetun edistymisesi, parhaat aikasi, ansaitsemasi saavutukset, asetuksesi ja muistiinpanot viimeisistä 200 kierroksestasi. Jos liityt tulostauluun, myös nimesi siellä ja pelaajanumerosi. Se on tallennettu omaan puhelimeesi tai tietokoneeseesi, emme voi nähdä sitä, ja se pysyy, kunnes poistat sen. (Jos puhelimesi varmuuskopioi sovelluksia Google-tilillesi, Android voi sisällyttää tallennuksen varmuuskopioon. Se on sinun ja Googlen välinen asia, ja voit kytkeä sen pois Androidin varmuuskopioasetuksista.)",
   "privacy.the_game_doesnt_ask_for": "Peli ei kysy oikeaa nimeäsi, sähköpostiosoitettasi, yhteystietojasi, kuviasi, mikrofoniasi, kameraasi tai tarkkaa sijaintiasi.",
   "privacy.the_leaderboard": "Tulostaulu",
-  "privacy.you_only_take_part_if": "Osallistut vain, jos liityt. Peli kysyy kerran, ensimmäisellä käynnistyskerralla, ja voit sanoa ei. Voit myös liittyä myöhemmin päävalikon Tulostaulu-kohdasta. Kunnes liityt, peli ei lähetä palvelimellemme mitään.",
+  "privacy.you_only_take_part_if": "Osallistut vain, jos liityt. Peli kysyy kerran, ensimmäisellä käynnistyskerralla, ja voit sanoa ei. Voit myös liittyä myöhemmin päävalikon Tulostaulu-kohdasta. Kunnes liityt, peli ei lähetä tulostaululle mitään.",
   "privacy.once_youve_joined_the_game": "Kun olet liittynyt, peli lähettää meille tämän, kun kierros päättyy:",
   "privacy.the_name_you_picked_please": "valitsemasi nimi (älä käytä oikeaa nimeäsi) ja satunnainen pelaajanumero, jonka peli keksi sinulle (palvelimemme säilyttää siitä vain sekoitetun kopion);",
   "privacy.the_run_how_many_critters": "kierros: kuinka monta otusta mätkäisit, kuinka kauan kestit, tasosi, pensaasi, matka ja kuinka ilkeä se oli;",

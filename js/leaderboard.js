@@ -1,64 +1,67 @@
 // The list comes from the leaderboard's own server. Nothing about the visitor goes along, and only a code and a link when they add
 // their video (PRIV-008). A run's video loads only when play is pressed (PRIV-009).
 const SERVER = 'https://leaderboard.playnobucksgiven.com';
-// the game's name for each bush: [what people call it, its picture]
+// the game's name for each bush: its picture (what people call it is game.bush.<name> in i18n/en.json)
 const BUSHES = {
-  Boxwood: ['Boxwood', 'bush'], Cactus: ['Cactus', 'shrub_cactus'], Rosebush: ['Rosebush', 'shrub_rose'],
-  ChristmasTree: ['Christmas Tree', 'shrub_tree'], Tumbleweed: ['Tumbleweed', 'shrub_tumble'], Bonsai: ['Bonsai', 'shrub_bonsai'],
-  Ivy: ['Poison Ivy', 'shrub_ivy'], Kale: ['Kale', 'shrub_kale'], Flytrap: ['Venus Flytrap', 'shrub_flytrap'],
-  Palm: ['Palm Tree', 'shrub_palm'], Pumpkin: ['Pumpkin Patch', 'shrub_pumpkin'], Swan: ['Topiary Swan', 'shrub_swan'],
-  Tomato: ['Tomato Plant', 'shrub_tomato'], Bamboo: ['Bamboo', 'shrub_bamboo'], Dandelion: ['Dandelion', 'shrub_dandelion'],
-  Houseplant: ['Houseplant', 'shrub_houseplant'], Plastic: ['Plastic Plant', 'shrub_plastic'], Mushrooms: ['Mushrooms', 'shrub_mushroom'],
-  Willow: ['Weeping Willow', 'shrub_willow'], Golden: ['Golden Boxwood', 'shrub_golden'], Pepper: ['Ghost Pepper', 'shrub_pepper'],
-  Hydrangry: ['Hydrangry', 'shrub_hydrangea'],
+  Boxwood: 'bush', Cactus: 'shrub_cactus', Rosebush: 'shrub_rose',
+  ChristmasTree: 'shrub_tree', Tumbleweed: 'shrub_tumble', Bonsai: 'shrub_bonsai',
+  Ivy: 'shrub_ivy', Kale: 'shrub_kale', Flytrap: 'shrub_flytrap',
+  Palm: 'shrub_palm', Pumpkin: 'shrub_pumpkin', Swan: 'shrub_swan',
+  Tomato: 'shrub_tomato', Bamboo: 'shrub_bamboo', Dandelion: 'shrub_dandelion',
+  Houseplant: 'shrub_houseplant', Plastic: 'shrub_plastic', Mushrooms: 'shrub_mushroom',
+  Willow: 'shrub_willow', Golden: 'shrub_golden', Pepper: 'shrub_pepper',
+  Hydrangry: 'shrub_hydrangea',
 };
-// BOARD-007: what the game calls everything a build can have (Rules/Stampede.cs, Junk.cs, Dares.cs): [its name, its picture here or '']
+// BOARD-007: everything a build can have (Rules/Stampede.cs, Junk.cs, Dares.cs): its picture here or '' (its name is game.item.<name>)
 const ITEMS = {
-  SplitRocks: ['Split Rocks', 'rock'], StickyPotatoes: ['Sticky Potatoes', ''], BiggerBoom: ['Bigger Boom', ''], ItchyTrigger: ['Itchy Trigger', ''],
-  Squirrel: ['Caffeinated Squirrel', ''], Beehive: ['Angry Beehive', ''], Turkey: ['Frozen Turkey', ''], Fern: ['Firecracker Fern', ''],
-  Thorny: ['Extra Thorny', 'bush'], RunnerBeans: ['Runner Beans', ''], DeepRoots: ['Deep Roots', ''], LoadedPotato: ['Loaded Baked Potato', ''],
-  ThanksgivingReturns: ['Thanksgiving Returns', ''], Slingshot: ['Slingshot', 'vm_slingshot'], Boomerang: ['Boomerang', ''],
-  Crossbow: ['Plunger Crossbow', 'vm_crossbow'], Fireworks: ['Fireworks', 'vm_fireworks'], PotatoCannon: ['Potato Cannon', 'vm_potato'],
-  RocketLauncher: ['Rocket Launcher', 'vm_launcher'], TurkeyLauncher: ['Turkey Launcher', ''], Goats: ['The Goats', 'goat_buttercup'],
-  Gnome: ['Garden Gnome', 'w_gnome'], LeafBlower: ['Leaf Blower', 'w_leaf_blower'], Skunk: ['Skunk', 'w_skunk'],
-  Chicken: ['Rubber Chicken', 'w_chicken'], Dogs: ['Baxter and Ava', 'baxter_run'], Mower: ['Runaway Lawn Mower', 'w_mower'],
-  AirHorn: ['Air Horn', 'w_air_horn'], Toaster: ['Toaster', 'w_toaster'], GuineaPigs: ['Guinea Pig Cannon', 'w_guinea_pig'],
-  Disco: ['Disco Ball', 'w_disco'], SqueakySiren: ['Squeaky Siren', 'w_chicken'], HurricaneOfSparks: ['Hurricane of Sparks', 'w_leaf_blower'],
-  GnomeMulcher: ['Gnome Mulcher', 'w_mower'], StinkBombDisco: ['Stink Bomb Disco', 'w_disco'], HerdingDogs: ['Herding Dogs', 'baxter_run'],
-  EnergyDrink: ['Expired Energy Drink', 'junk/energy_drink'], BadMilk: ['Bad Milk', 'junk/bad_milk'], DuctTape: ['Duct Tape', 'junk/duct_tape'],
-  HalfBrick: ['Half a Brick', 'junk/half_brick'], FridgeMagnet: ['Fridge Magnet', 'junk/fridge_magnet'],
-  ScratchTicket: ['Scratch-Off Ticket', 'junk/scratch_ticket'], BubbleWrap: ['Bubble Wrap', 'junk/bubble_wrap'],
-  SingleSock: ['Single Sock', 'junk/single_sock'], Coupons: ['Expired Coupons', 'junk/coupons'], YardSign: ['Yard Sign', 'junk/yard_sign'],
-  GasStationSushi: ['Gas Station Sushi', 'junk/gas_station_sushi'], LeftFlipFlop: ['Left Flip-Flop', 'junk/left_flip_flop'],
-  WetCardboard: ['Wet Cardboard', 'junk/wet_cardboard'], PoolNoodle: ['Pool Noodle', 'junk/pool_noodle'],
-  LostDogPoster: ['Lost Goat Poster', 'junk/lost_dog_poster'], MysteryRemote: ['Mystery Remote', 'junk/mystery_remote'],
-  ToiletSeat: ['Toilet Seat', 'junk/toilet_seat'], TrafficCone: ['Traffic Cone', 'junk/traffic_cone'], GardenHose: ['Garden Hose', 'junk/garden_hose'],
-  WhoopeeCushion: ['Whoopee Cushion', 'junk/whoopee_cushion'], ShoppingCart: ['Shopping Cart', 'junk/shopping_cart'],
-  Flamingo: ['Lawn Flamingo', 'junk/flamingo'], JumperCables: ['Jumper Cables', 'junk/jumper_cables'], OldTv: ['Old TV', 'junk/old_tv'],
-  GooseWhistle: ['Goose Whistle', 'junk/goose_whistle'], Fruitcake: ['Fruitcake', 'junk/fruitcake'], TubeMan: ['Inflatable Tube Man', 'junk/tube_man'],
-  KaraokeMachine: ['Karaoke Machine', 'junk/karaoke_machine'], BrokenTreadmill: ['Broken Treadmill', 'junk/broken_treadmill'],
-  OfficeChair: ['Office Chair', 'junk/office_chair'], FireExtinguisher: ['Fire Extinguisher', 'junk/fire_extinguisher'],
-  Microwave: ['Microwave with a Fork in It', 'junk/microwave'], SpareTire: ['Spare Tire', 'junk/spare_tire'],
-  StolenGnome: ['Stolen Gnome', 'junk/stolen_gnome'], BusinessCard: ['Raccoon’s Business Card', 'junk/business_card'],
-  CarnivalGoldfish: ['Carnival Goldfish', 'junk/carnival_goldfish'], HauntedDoll: ['Haunted Doll', 'junk/haunted_doll'],
-  Mixtape: ['Somebody’s Mixtape', 'junk/mixtape'], DivorcePapers: ['Divorce Papers', 'junk/divorce_papers'],
-  Trophy: ['Participation Trophy', 'junk/trophy'], GoldenToilet: ['Golden Toilet', 'junk/golden_toilet'], Couch: ['The Couch', 'junk/couch'],
-  BottomlessVacuum: ['Bottomless Vacuum', 'junk/bottomless_vacuum'], KevinsMomsNumber: ['Kevin’s Mom’s Number', 'junk/kevins_moms_number'],
-  HandSanitizer: ['Hand Sanitizer', 'junk/hand_sanitizer'], NoDumpsters: ['No dumpsters', 'dumpster'], TravelLight: ['Travel light', 'trash_bag'],
-  UntouchableStart: ['Untouchable start', 'shrub_cactus'], AngryDoug: ['Doug is angry today', ''], SkippedNap: ['Rabid Panda skipped her nap', ''],
-  Clipboard: ['Deborah has a clipboard', 'deborah'],
+  SplitRocks: 'rock', StickyPotatoes: '', BiggerBoom: '', ItchyTrigger: '',
+  Squirrel: '', Beehive: '', Turkey: '', Fern: '',
+  Thorny: 'bush', RunnerBeans: '', DeepRoots: '', LoadedPotato: '',
+  ThanksgivingReturns: '', Slingshot: 'vm_slingshot', Boomerang: '',
+  Crossbow: 'vm_crossbow', Fireworks: 'vm_fireworks', PotatoCannon: 'vm_potato',
+  RocketLauncher: 'vm_launcher', TurkeyLauncher: '', Goats: 'goat_buttercup',
+  Gnome: 'w_gnome', LeafBlower: 'w_leaf_blower', Skunk: 'w_skunk',
+  Chicken: 'w_chicken', Dogs: 'baxter_run', Mower: 'w_mower',
+  AirHorn: 'w_air_horn', Toaster: 'w_toaster', GuineaPigs: 'w_guinea_pig',
+  Disco: 'w_disco', SqueakySiren: 'w_chicken', HurricaneOfSparks: 'w_leaf_blower',
+  GnomeMulcher: 'w_mower', StinkBombDisco: 'w_disco', HerdingDogs: 'baxter_run',
+  EnergyDrink: 'junk/energy_drink', BadMilk: 'junk/bad_milk', DuctTape: 'junk/duct_tape',
+  HalfBrick: 'junk/half_brick', FridgeMagnet: 'junk/fridge_magnet',
+  ScratchTicket: 'junk/scratch_ticket', BubbleWrap: 'junk/bubble_wrap',
+  SingleSock: 'junk/single_sock', Coupons: 'junk/coupons', YardSign: 'junk/yard_sign',
+  GasStationSushi: 'junk/gas_station_sushi', LeftFlipFlop: 'junk/left_flip_flop',
+  WetCardboard: 'junk/wet_cardboard', PoolNoodle: 'junk/pool_noodle',
+  LostDogPoster: 'junk/lost_dog_poster', MysteryRemote: 'junk/mystery_remote',
+  ToiletSeat: 'junk/toilet_seat', TrafficCone: 'junk/traffic_cone', GardenHose: 'junk/garden_hose',
+  WhoopeeCushion: 'junk/whoopee_cushion', ShoppingCart: 'junk/shopping_cart',
+  Flamingo: 'junk/flamingo', JumperCables: 'junk/jumper_cables', OldTv: 'junk/old_tv',
+  GooseWhistle: 'junk/goose_whistle', Fruitcake: 'junk/fruitcake', TubeMan: 'junk/tube_man',
+  KaraokeMachine: 'junk/karaoke_machine', BrokenTreadmill: 'junk/broken_treadmill',
+  OfficeChair: 'junk/office_chair', FireExtinguisher: 'junk/fire_extinguisher',
+  Microwave: 'junk/microwave', SpareTire: 'junk/spare_tire',
+  StolenGnome: 'junk/stolen_gnome', BusinessCard: 'junk/business_card',
+  CarnivalGoldfish: 'junk/carnival_goldfish', HauntedDoll: 'junk/haunted_doll',
+  Mixtape: 'junk/mixtape', DivorcePapers: 'junk/divorce_papers',
+  Trophy: 'junk/trophy', GoldenToilet: 'junk/golden_toilet', Couch: 'junk/couch',
+  BottomlessVacuum: 'junk/bottomless_vacuum', KevinsMomsNumber: 'junk/kevins_moms_number',
+  HandSanitizer: 'junk/hand_sanitizer', NoDumpsters: 'dumpster', TravelLight: 'trash_bag',
+  UntouchableStart: 'shrub_cactus', AngryDoug: '', SkippedNap: '',
+  Clipboard: 'deborah',
 };
 const $ = id => document.getElementById(id);
+// The words come with the page, in its language (i18n/*.json, built by tools/i18n.mjs).
+const T = JSON.parse($('i18n').textContent), LANG = document.documentElement.lang;
+const tr = (key, vars = {}) => T[key].replace(/\{(\w+)\}/g, (_, v) => vars[v]);
 const el = (tag, props, ...inside) => { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; };
-const bush = (kind, props) => { const [alt, file] = BUSHES[kind] ?? ['', 'bush']; return el('img', { src: `../img/${file}.webp`, alt, ...props }); };
-const count = n => n.toLocaleString('en-US');
+const bush = (kind, props) => { const alt = BUSHES[kind] ? tr('game.bush.' + kind) : '', file = BUSHES[kind] ?? 'bush'; return el('img', { src: `/img/${file}.webp`, alt, ...props }); };
+const count = n => n.toLocaleString(LANG);
 const time = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 function stumps(rows) {
   $('stumps').replaceChildren(...[0, 1, 2].map(i => {
-    const r = rows[i], stump = el('img', { src: '../img/bouncy_stump.webp', alt: '', className: 'stump' });
+    const r = rows[i], stump = el('img', { src: '/img/bouncy_stump.webp', alt: '', className: 'stump' });
     return r ? el('li', {}, bush(r.shrub, { alt: '', className: 'shrub' }), stump, el('span', { className: 'tag' }, r.name, el('b', {}, count(r.bonked))))
-      : el('li', {}, stump, el('span', { className: 'tag' }, 'Free stump'));
+      : el('li', {}, stump, el('span', { className: 'tag' }, tr('leaderboard.js.free_stump')));
   }));
 }
 
@@ -73,13 +76,13 @@ async function show() {
   } catch { /* no answer: rows stays null */ }
   if (mine !== asked) return;   // another list was picked meanwhile
   $('list').removeAttribute('aria-busy');
-  $('says').textContent = !rows ? 'The server didn’t answer.' : rows.length ? '' : 'Nobody yet. This could be you.';
+  $('says').textContent = !rows ? tr('leaderboard.js.no_answer') : rows.length ? '' : tr('leaderboard.js.nobody_yet');
   $('again').hidden = !!rows;
   $('table').hidden = !rows?.length;
   stumps(rows ?? []);
   const lists = { trip: pick('trip'), mean: pick('mean') };
   $('rows').replaceChildren(...(rows ?? []).map(r => {
-    const open = el('button', { type: 'button', className: 'run' }, bush(r.shrub, { loading: 'lazy', alt: '' }), el('span', { title: r.name }, r.name), ...(r.video ? [el('small', { title: 'Has a video' }, '▶', el('span', {}, ' video'))] : []));
+    const open = el('button', { type: 'button', className: 'run' }, bush(r.shrub, { loading: 'lazy', alt: '' }), el('span', { title: r.name }, r.name), ...(r.video ? [el('small', { title: tr('leaderboard.js.has_video') }, '▶', el('span', {}, ' ' + tr('leaderboard.js.video')))] : []));
     open.addEventListener('click', () => card({ ...r, ...lists }));
     return el('tr', {}, el('td', { className: 'n' }, r.rank), el('th', { scope: 'row' }, open), el('td', { className: 'n' }, count(r.bonked)),
       el('td', {}, time(r.seconds)), el('td', { className: 'lv' }, r.level));
@@ -96,15 +99,15 @@ function items(title, things, show) {
   const list = Object.entries(things ?? {});
   if (!list.length) return [];
   return [el('h3', {}, title), el('ul', { className: 'items' }, ...list.map(([key, n]) => {
-    const [name, file] = ITEMS[key] ?? [key, ''];   // a newer game's thing keeps its own name
-    return el('li', {}, ...(file ? [el('img', { src: `../img/${file}.webp`, alt: '', loading: 'lazy' })] : []), el('span', {}, name, ...(show(n) ? [el('b', {}, show(n))] : [])));
+    const name = T['game.item.' + key] ?? key, file = ITEMS[key] ?? '';   // a newer game's thing keeps its own name
+    return el('li', {}, ...(file ? [el('img', { src: `/img/${file}.webp`, alt: '', loading: 'lazy' })] : []), el('span', {}, name, ...(show(n) ? [el('b', {}, show(n))] : [])));
   }))];
 }
 
 function video(r) {
   const box = $('card-video');
   if (!VIDEO.test(r.video ?? '')) { box.replaceChildren(); return; }
-  const go = el('button', { type: 'button', className: 'arrow' }, `Play the video (${SITE[r.video.slice(0, 2)]})`);
+  const go = el('button', { type: 'button', className: 'arrow' }, tr('leaderboard.js.play_video', { site: SITE[r.video.slice(0, 2)] }));
   go.addEventListener('click', () => play(r.video));
   box.replaceChildren(go);
 }
@@ -112,35 +115,32 @@ function video(r) {
 function play(v) {
   const id = v.slice(3), host = location.hostname, src = v.startsWith('yt:') ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`
     : v.startsWith('tv:') ? `https://player.twitch.tv/?video=v${id}&parent=${host}&autoplay=true` : `https://clips.twitch.tv/embed?clip=${id}&parent=${host}&autoplay=true`;
-  $('card-video').replaceChildren(el('iframe', { src, title: 'The run’s video', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true }));
+  $('card-video').replaceChildren(el('iframe', { src, title: tr('leaderboard.js.video_title'), allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true }));
 }
 
 function card(r) {
   shown = r;
-  const [bushName] = BUSHES[r.shrub] ?? [''];
+  const bushName = BUSHES[r.shrub] ? tr('game.bush.' + r.shrub) : '';
   $('card-title').textContent = `#${r.rank} ${r.name}`;
-  $('card-stats').textContent = `${count(r.bonked)} whacked, ${time(r.seconds)}, level ${r.level}${bushName ? `, as the ${bushName}` : ''}`;
+  $('card-stats').textContent = tr(bushName ? 'leaderboard.js.stats_bush' : 'leaderboard.js.stats', { whacked: count(r.bonked), time: time(r.seconds), level: count(r.level), bush: bushName });
   $('card-bush').replaceChildren(bush(r.shrub, { alt: '' }));
   const l = r.loadout;
-  $('card-build').replaceChildren(...(!l ? [el('p', {}, 'Build not recorded.')] : [
-    ...items('Weapons', l.weapons, n => n), ...items('Roots', l.roots, n => n), ...items('Combos', Object.fromEntries((l.combos ?? []).map(c => [c, 0])), () => ''),
-    ...items('Junk', l.junk, n => n > 1 ? `x${n}` : ''), ...items('Dares', Object.fromEntries((l.dares ?? []).map(d => [d, 0])), () => '')]));
-  if (l && !$('card-build').children.length) $('card-build').append(el('p', {}, 'Just the Rock. Bold.'));
+  $('card-build').replaceChildren(...(!l ? [el('p', {}, tr('leaderboard.js.no_build'))] : [
+    ...items(tr('leaderboard.js.weapons'), l.weapons, n => n), ...items(tr('leaderboard.js.roots'), l.roots, n => n), ...items(tr('leaderboard.js.combos'), Object.fromEntries((l.combos ?? []).map(c => [c, 0])), () => ''),
+    ...items(tr('leaderboard.js.junk'), l.junk, n => n > 1 ? tr('leaderboard.js.times', { n: count(n) }) : ''), ...items(tr('leaderboard.js.dares'), Object.fromEntries((l.dares ?? []).map(d => [d, 0])), () => '')]));
+  if (l && !$('card-build').children.length) $('card-build').append(el('p', {}, tr('leaderboard.js.just_the_rock')));
   video(r);
   $('add').reset();
   $('add-says').textContent = '';
   $('card').showModal();
 }
 
-const SAID = {
-  200: 'Done. It’s on the board.', 403: 'That code doesn’t work. A code works once, for 15 minutes: get a new one in the game.',
-  404: 'That run isn’t on the board anymore.', 422: 'That’s not a YouTube or Twitch link.', 429: 'Too many tries. Wait a minute.',
-};
+const SAID = Object.fromEntries([200, 403, 404, 422, 429].map(status => [status, tr('leaderboard.js.said_' + status)]));   // BOARD-008
 $('add').addEventListener('submit', async e => {
   e.preventDefault();
   const r = shown, button = $('add').querySelector('button');
   button.disabled = true;
-  $('add-says').textContent = 'Asking...';
+  $('add-says').textContent = tr('leaderboard.js.asking');
   let status = 0, body = {};
   try {
     const answer = await fetch(`${SERVER}/video`, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(10000),
@@ -150,7 +150,7 @@ $('add').addEventListener('submit', async e => {
   } catch { /* no answer */ }
   button.disabled = false;
   if (r !== shown) return;
-  $('add-says').textContent = body.error === 'no videos' ? 'The server doesn’t take videos from this player.' : SAID[status] ?? 'No answer from the server. Try again.';
+  $('add-says').textContent = body.error === 'no videos' ? tr('leaderboard.js.no_videos') : SAID[status] ?? tr('leaderboard.js.no_answer_retry');
   if (status === 200) { r.video = body.video; video(r); $('add').reset(); show(); }
 });
 $('picks').addEventListener('change', show);

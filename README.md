@@ -36,8 +36,12 @@ In the game or on the site, tell us on the [Issues page](https://github.com/N3A-
 
 ## Changing the website
 
-Open the folder through any small web server (`python -m http.server`, for example) and edit away. `css/site.css` is shared by
-every page; `css/home.css` and `js/home.js` are the front page.
+Open the folder through any small web server (`python -m http.server`, for example). `css/site.css` is shared by every page;
+`css/home.css` and `js/home.js` are the front page.
 
-What the site must do is in [`docs/specs/`](docs/specs/), and `python -m unittest discover tests` checks it. Change the spec
-first, then the test, then the page.
+The site is in English and 27 more languages. The pages are built: edit the page in `templates/` and its words in
+`i18n/en.json`, then run `node tools/i18n.mjs` (Node 20 or newer, no packages) and commit what it rebuilt. How the words and the
+translations work is in [i18n/README.md](i18n/README.md).
+
+What the site must do is in [`docs/specs/`](docs/specs/), and `python -m unittest discover tests` checks it (it runs
+`node tools/i18n.mjs --check` too). Change the spec first, then the test, then the page.

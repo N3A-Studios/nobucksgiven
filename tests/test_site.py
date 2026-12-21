@@ -1,5 +1,7 @@
 """Checks the site against docs/specs, without a browser. Run: python -m unittest discover tests"""
+import json
 import re
+import subprocess
 import unittest
 import zipfile
 from html.parser import HTMLParser
@@ -8,7 +10,11 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = "https://playnobucksgiven.com"
-PAGES = sorted(p for p in ROOT.rglob("*.html") if not p.relative_to(ROOT).parts[0].startswith("."))
+PAGES = sorted(p for p in ROOT.rglob("*.html") if not p.relative_to(ROOT).parts[0].startswith(".") and p.relative_to(ROOT).parts[0] != "templates")
+# folder: (<html lang>, hreflang, own name), from the build script itself
+LANGS = {m[0]: m[1:] for m in re.findall(r"'?([\w-]+)'?: \['([\w-]+)', '([\w-]+)', '([^']+)'\]", (ROOT / "tools/i18n.mjs").read_text(encoding="utf-8"))}
+EN = json.loads((ROOT / "i18n/en.json").read_text(encoding="utf-8"))
+lang_of = lambda path: path.relative_to(ROOT).parts[0] if path.relative_to(ROOT).parts[0] in LANGS else "en"
 LOADS = {("img", "src"), ("script", "src"), ("iframe", "src"), ("audio", "src"), ("video", "src"), ("video", "poster"),
          ("source", "src"), ("embed", "src"), ("object", "data"), ("use", "href"), ("image", "href")}
 
@@ -64,6 +70,7 @@ def target(address, source):
 SITE = [Page(p) for p in PAGES]
 STYLES = sorted(ROOT.rglob("*.css"))
 COUNTER = "https://playnobucksgiven.goatcounter.com/count"
+LANG_JS = (ROOT / "js/lang.js").read_text(encoding="utf-8")
 SCRIPT = "".join(f.read_text(encoding="utf-8") for f in sorted((ROOT / "js").glob("*.js")) if f.name != "count.js")  # GoatCounter's own file: PRIV-011
 
 
@@ -88,11 +95,13 @@ class Site(unittest.TestCase):
         self.assertEqual(lost, [])
 
     def test_SITE_003_every_page_says_what_it_is(self):
-        self.assertEqual(len({p.title for p in SITE}), len(SITE), "two pages share a title")
+        for lang in LANGS:
+            titles = [p.title for p in SITE if lang_of(p.path) == lang]
+            self.assertEqual(len(set(titles)), len(titles), f"two {lang} pages share a title")
         for p in SITE:
             with self.subTest(page=str(p.path.relative_to(ROOT))):
                 self.assertTrue(p.title.strip())
-                self.assertEqual(p.all("html")[0].get("lang"), "en")
+                self.assertEqual(p.all("html")[0].get("lang"), LANGS[lang_of(p.path)][0])
                 self.assertEqual(len(p.all("h1")), 1)
                 if p.path.name != "404.html":
                     self.assertTrue([a for a in p.all("meta") if a.get("name") == "description" and a.get("content")])
@@ -141,8 +150,8 @@ class Privacy(unittest.TestCase):
         loaded += [(s.name, a) for s in STYLES for a in css_links(s.read_text(encoding="utf-8")) if outside(a)]
         self.assertEqual(loaded, [])
 
-    def test_PRIV_010_nothing_is_kept_and_only_our_server_is_asked(self):
-        code = SCRIPT + "".join(p.path.read_text(encoding="utf-8") for p in SITE)
+    def test_PRIV_012_nothing_is_kept_and_only_our_server_is_asked(self):
+        code = SCRIPT.replace(LANG_JS, "") + "".join(p.path.read_text(encoding="utf-8") for p in SITE)
         for word in ("document.cookie", "cookieStore", "localStorage", "sessionStorage", "indexedDB", "sendBeacon",
                      "XMLHttpRequest", "WebSocket", "EventSource", "gtag", "googletagmanager"):
             self.assertNotIn(word, code)
@@ -152,7 +161,7 @@ class Privacy(unittest.TestCase):
         self.assertRegex(asks[1], r"^fetch\(`\$\{SERVER\}/video`, \{ method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer'")
         for ask in asks:
             self.assertIn(ask, Leaderboard.CODE)
-        self.assertNotIn("headers", Leaderboard.CODE, "PRIV-010: nothing more goes along")
+        self.assertNotIn("headers", Leaderboard.CODE, "PRIV-012: nothing more goes along")
         self.assertEqual(re.findall(r"const SERVER = '(.+)'", code), ["https://leaderboard.playnobucksgiven.com"])
         sends = [(p.path.name, tag) for p in SITE for tag, a in p.tags
                  if (tag == "form" and a.get("method") != "dialog") or {"action", "formaction", "formmethod", "ping"} & a.keys()]
@@ -227,10 +236,11 @@ class Leaderboard(unittest.TestCase):
                                  ("mean", "Mild"), ("mean", "Spicy"), ("mean", "OhDeer")})
 
     def test_BOARD_002_every_bush_has_a_name_and_a_picture(self):
-        bushes = re.findall(r"(\w+): \['([^']+)', '(\w+)'\]", re.search(r"const BUSHES = \{(.+?)\n\};", self.CODE, re.S)[1])
-        self.assertEqual({kind for kind, _, _ in bushes}, set("""Boxwood Cactus Rosebush ChristmasTree Tumbleweed Bonsai Ivy Kale
+        bushes = re.findall(r"(\w+): '(\w+)'", re.search(r"const BUSHES = \{(.+?)\n\};", self.CODE, re.S)[1])
+        self.assertEqual([k for k, _ in bushes if not EN.get(f"game.bush.{k}", "").strip()], [])
+        self.assertEqual({kind for kind, _ in bushes}, set("""Boxwood Cactus Rosebush ChristmasTree Tumbleweed Bonsai Ivy Kale
             Flytrap Palm Pumpkin Swan Tomato Bamboo Dandelion Houseplant Plastic Mushrooms Willow Golden Pepper Hydrangry""".split()))
-        self.assertEqual([f for _, _, f in bushes if not (ROOT / f"img/{f}.webp").is_file()], [])
+        self.assertEqual([f for _, f in bushes if not (ROOT / f"img/{f}.webp").is_file()], [])
 
     ITEMS = """SplitRocks StickyPotatoes BiggerBoom ItchyTrigger Squirrel Beehive Turkey Fern Thorny RunnerBeans DeepRoots LoadedPotato
         ThanksgivingReturns Slingshot Boomerang Crossbow Fireworks PotatoCannon RocketLauncher TurkeyLauncher Goats Gnome LeafBlower Skunk Chicken
@@ -243,22 +253,23 @@ class Leaderboard(unittest.TestCase):
 
     def test_BOARD_007_every_item_the_server_takes_has_a_name(self):
         items = re.search(r"const ITEMS = \{(.+?)\n\};", self.CODE, re.S)[1]
-        found = re.findall(r"(\w+): \['([^']+)', '([\w/]*)'\]", items)
-        self.assertEqual([k for k, _, _ in found], self.ITEMS)
-        self.assertEqual([f for _, _, f in found if f and not (ROOT / f"img/{f}.webp").is_file()], [])
-        self.assertTrue(all(name.strip() for _, name, _ in found))
+        found = re.findall(r"(\w+): '([\w/]*)'", items)
+        self.assertEqual([k for k, _ in found], self.ITEMS)
+        self.assertEqual([f for _, f in found if f and not (ROOT / f"img/{f}.webp").is_file()], [])
+        self.assertEqual([k for k, _ in found if not EN.get(f"game.item.{k}", "").strip()], [])   # the names: i18n/en.json
 
     def test_BOARD_010_a_line_opens_its_runs_card(self):
         self.assertEqual([a.get("id") for a in self.PAGE.all("dialog")], ["card"])
         for part in ("card-title", "card-build", "card-video", "add", "add-code", "add-link", "add-says"):
             self.assertIn(part, {a.get("id") for _, a in self.PAGE.tags})
-        self.assertIn("'Build not recorded.'", self.CODE)
-        self.assertIn("} whacked, ", self.CODE)
+        self.assertEqual(EN["leaderboard.js.no_build"], "Build not recorded.")
+        self.assertIn("} whacked, ", EN["leaderboard.js.stats"])
         self.assertIn("showModal()", self.CODE)
 
     def test_BOARD_008_adding_a_video_says_what_the_server_answered(self):
         for status in ("200", "403", "404", "422", "429"):
-            self.assertRegex(self.CODE, rf"\b{status}: '")
+            self.assertTrue(EN[f"leaderboard.js.said_{status}"].strip())
+        self.assertIn("[200, 403, 404, 422, 429]", self.CODE)
         self.assertIn("r.video = ", self.CODE, "BOARD-008: shown at once")
 
     def test_BOARD_009_the_form_says_how_to_record_a_video(self):
@@ -280,6 +291,82 @@ class Leaderboard(unittest.TestCase):
 
     def test_BOARD_005_links_work_at_its_own_address_too(self):
         self.assertEqual([a["href"] for a in self.PAGE.all("a") if not a["href"].startswith(("https://", "#"))], [])
+
+
+class Languages(unittest.TestCase):
+    OTHERS = [l for l in LANGS if l != "en"]
+    ADDRESSES = ["", "demo/", "leaderboard/", "press/", "support/", "privacy/", "terms/", "credits/"]
+
+    def test_LANG_001_every_page_in_every_language(self):
+        self.assertEqual(len(self.OTHERS), 27)
+        for lang in self.OTHERS:
+            self.assertTrue((ROOT / f"i18n/{lang}.json").is_file(), lang)
+            for page in [ROOT / "404.html"] + [ROOT / a / "index.html" for a in self.ADDRESSES]:
+                self.assertTrue((ROOT / lang / page.relative_to(ROOT)).is_file(), f"{lang}/{page.relative_to(ROOT)}")
+
+    def test_LANG_002_the_languages_are_whole_and_the_pages_are_built(self):
+        run = subprocess.run(["node", "tools/i18n.mjs", "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_LANG_003_every_page_names_all_its_versions(self):
+        for p in SITE:
+            if p.path.name == "404.html":
+                continue
+            lang, rel = lang_of(p.path), p.path.relative_to(ROOT).as_posix().replace("index.html", "")
+            address = rel[len(lang) + 1:] if lang != "en" else rel
+            with self.subTest(page=rel):
+                links = [a for a in p.all("link") if a.get("rel") == "alternate"]
+                want = {LANGS[l][1]: f"{HOME}/{'' if l == 'en' else l + '/'}{address}" for l in LANGS} | {"x-default": f"{HOME}/{address}"}
+                self.assertEqual({a["hreflang"]: a["href"] for a in links}, want)
+                self.assertEqual(len(links), 29)
+                self.assertEqual([a["href"] for a in p.all("link") if a.get("rel") == "canonical"], [want[LANGS[lang][1]]])
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"<url>", sitemap)), 28 * 8)
+        self.assertTrue(all(u.count("<xhtml:link") == 29 for u in re.findall(r"<url>.*?</url>", sitemap)))
+        for lang in LANGS:
+            home = ROOT / ("" if lang == "en" else lang) / "index.html"
+            ld = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', home.read_text(encoding="utf-8"))[1])
+            self.assertEqual({x["inLanguage"] for x in ld}, {LANGS[lang][0]}, lang)
+
+    def test_LANG_004_every_footer_has_the_language_picker(self):
+        for p in SITE:
+            lang = lang_of(p.path)
+            with self.subTest(page=str(p.path.relative_to(ROOT))):
+                text = p.path.read_text(encoding="utf-8")
+                picker = re.search(r'<footer.*<details class="langs">(.+?)</details>', text, re.S)[1]
+                links = re.findall(r'<a href="([^"]+)" hreflang="[^"]+" lang="([^"]+)"( aria-current="page")?>([^<]+)</a>', picker)
+                self.assertEqual([(l, n) for _, l, _, n in links], [(v[0], v[2]) for v in LANGS.values()])
+                self.assertEqual([l for _, l, cur, _ in links if cur], [LANGS[lang][0]])
+                own = p.path.relative_to(ROOT).as_posix().replace("index.html", "")
+                own = own[len(lang) + 1:] if lang != "en" else own
+                self.assertTrue(all(h.endswith("/" + own) for h, _, _, _ in links), [h for h, _, _, _ in links])
+
+    def test_LANG_005_english_pages_offer_a_language_and_never_redirect(self):
+        self.assertNotRegex(LANG_JS, r"location|\.replace\(|navigate|<meta http-equiv")
+        self.assertIn("navigator.languages", LANG_JS)
+        for p in SITE:
+            text = p.path.read_text(encoding="utf-8")
+            self.assertNotIn('http-equiv="refresh"', text)
+            if lang_of(p.path) != "en":
+                self.assertNotIn('id="lang-offer"', text, p.path)
+        self.assertIn("lang.offer", EN)
+        self.assertIn("lang.offer_close", EN)
+
+    def test_LANG_006_translated_legal_pages_defer_to_the_english(self):
+        for lang in self.OTHERS:
+            for name in ("privacy", "terms"):
+                with self.subTest(page=f"{lang}/{name}"):
+                    text = (ROOT / lang / name / "index.html").read_text(encoding="utf-8")
+                    self.assertRegex(text, rf'<p class="binding">[^<]+<a href="{HOME}/{name}/" hreflang="en">')
+        for name in ("privacy", "terms"):
+            self.assertNotIn('class="binding"', (ROOT / name / "index.html").read_text(encoding="utf-8"))
+
+    def test_PRIV_012_the_language_note_is_all_that_is_kept(self):
+        self.assertEqual(re.findall(r"localStorage\.\w+\([^)]*\)", LANG_JS), ["localStorage.getItem(KEY)", "localStorage.setItem(KEY, 'closed')"])
+        self.assertIn("KEY = 'lang-offer'", LANG_JS)
+        self.assertNotRegex(LANG_JS, r"fetch|XMLHttpRequest|sendBeacon|cookie|sessionStorage|indexedDB")
+        policy = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
+        self.assertIn("that note is all the site saves on your device, and it never leaves it", policy)
 
 
 class Press(unittest.TestCase):

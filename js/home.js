@@ -5,6 +5,12 @@ const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const small = matchMedia('(max-width:900px)');
 const rnd = (a, b) => a + Math.random() * (b - a), pick = list => list[Math.random() * list.length | 0];
 const did = { whack: 0, junk: 0, bin: 0, kevin: 0, goat: 0 };
+// The words come with the page, in its language (i18n/*.json, built by tools/i18n.mjs).
+const T = JSON.parse($('#i18n').textContent), LANG = document.documentElement.lang, PLURAL = new Intl.PluralRules(LANG);
+const tr = (key, vars = {}) => T[key].replace(/\{(\w+)\}/g, (_, v) => vars[v]);
+const trn = (key, n) => tr(`${key}.${PLURAL.select(n)}` in T ? `${key}.${PLURAL.select(n)}` : `${key}.other`, { n: n.toLocaleString(LANG) });
+// a weapon's name inside a sentence: lower case, except in German, where nouns keep their capital
+const inSentence = name => LANG === 'de' ? name : name.toLocaleLowerCase(LANG);
 
 /* ------------------------------------------------ the loop */
 const jobs = new Set();            // each is called with the seconds since the last frame, and stays on while it returns true
@@ -17,55 +23,55 @@ function tick(now) {
 }
 
 /* ------------------------------------------------ the junk (the game's own list) */
-const RARE = ['Common', 'Rare', 'Suspiciously Nice', 'HOLY TRASH'], ODDS = [62, 26, 10, 2];
+const RARE = ['common', 'rare', 'nice', 'holy'].map(r => tr('home.js.rarity.' + r)), ODDS = [62, 26, 10, 2];
 const JUNK = [
-  ['energy_drink', 0, 'Expired Energy Drink', 'Best before: yes.'],
-  ['bad_milk', 0, 'Bad Milk', 'It moved. The milk moved.'],
-  ['duct_tape', 0, 'Duct Tape', 'Fixes everything except the reason you have it.'],
-  ['half_brick', 0, 'Half a Brick', 'The other half is in somebody’s windshield.'],
-  ['fridge_magnet', 0, 'Fridge Magnet', 'It says GREETINGS FROM FLORIDA. You have never been.'],
-  ['scratch_ticket', 0, 'Scratch-Off Ticket', 'Somebody already scratched it. You never know, though.'],
-  ['bubble_wrap', 0, 'Bubble Wrap', 'Pre-popped. Mostly by you.'],
-  ['single_sock', 0, 'Single Sock', 'The other one got away. It can teach you things.'],
-  ['coupons', 0, 'Expired Coupons', 'The raccoons do not check dates.'],
-  ['yard_sign', 0, 'Yard Sign', 'KEEP OFF. I MEAN IT, DEBORAH.'],
-  ['toilet_seat', 1, 'Toilet Seat', 'Left up. In space. Around you.'],
-  ['traffic_cone', 1, 'Traffic Cone', 'Technically the property of the county.'],
-  ['garden_hose', 1, 'Garden Hose', 'Kinked. Like everyone’s uncle.'],
-  ['whoopee_cushion', 1, 'Whoopee Cushion', 'Tactical.'],
-  ['shopping_cart', 1, 'Shopping Cart', 'One bad wheel. It is the one doing the work.'],
-  ['flamingo', 1, 'Lawn Flamingo', 'Classy.'],
-  ['jumper_cables', 1, 'Jumper Cables', 'Red to red. Black to deer.'],
-  ['old_tv', 1, 'Old TV', 'It only gets the channel about deer.'],
-  ['goose_whistle', 1, 'Goose Whistle', 'Only geese and ex-wives can hear it.'],
-  ['microwave', 2, 'Microwave with a Fork in It', 'Do not remove the fork. The fork is load-bearing.'],
-  ['spare_tire', 2, 'Spare Tire', 'Not the one around your middle.'],
-  ['stolen_gnome', 2, 'Stolen Gnome', 'He has seen things. He was in on most of them.'],
-  ['business_card', 2, 'Raccoon’s Business Card', '“Acquisitions.” No phone number, just a paw print.'],
-  ['divorce_papers', 3, 'Divorce Papers', 'She got the house. You got the bush.'],
-  ['trophy', 3, 'Participation Trophy', 'You were there. Everyone agrees you were there.'],
-  ['golden_toilet', 3, 'Golden Toilet', 'Solid gold. Nobody is asking why it is warm.'],
-  ['gas_station_sushi', 0, 'Gas Station Sushi', 'It was on sale. It is not on sale anymore.'],
-  ['left_flip_flop', 0, 'Left Flip-Flop', 'The right one made it out.'],
-  ['wet_cardboard', 0, 'Wet Cardboard', 'It used to be a box. It had plans.'],
-  ['pool_noodle', 0, 'Pool Noodle', 'Banned from two pools. The noodle, not you.'],
-  ['lost_dog_poster', 0, 'Lost Goat Poster', 'She was on the roof of the car the whole time.'],
-  ['mystery_remote', 0, 'Mystery Remote', 'It does something. Somewhere. To someone.'],
-  ['fruitcake', 1, 'Fruitcake', 'It has been to nine Christmases.'],
-  ['tube_man', 1, 'Inflatable Tube Man', 'Everything must go. Starting with you.'],
-  ['karaoke_machine', 1, 'Karaoke Machine', 'It knows one song. You don’t.'],
-  ['broken_treadmill', 1, 'Broken Treadmill', 'Goes nowhere. Very committed.'],
-  ['office_chair', 1, 'Office Chair', 'Per my last email: wheee.'],
-  ['fire_extinguisher', 1, 'Fire Extinguisher', 'In case of hop, pull pin.'],
-  ['carnival_goldfish', 2, 'Carnival Goldfish', 'It will outlive you.'],
-  ['haunted_doll', 2, 'Haunted Doll', 'It is never where you left it.'],
-  ['mixtape', 2, 'Somebody’s Mixtape', 'To Brenda, from somebody who is not your husband.'],
-  ['couch', 3, 'The Couch', 'Three cushions, eleven dollars in change, one regret.'],
-  ['bottomless_vacuum', 3, 'Bottomless Vacuum', 'It sucks. Literally.'],
-  ['kevins_moms_number', 3, 'Kevin’s Mom’s Number', 'She isn’t mad. She’s disappointed.'],
-  ['hand_sanitizer', 1, 'Hand Sanitizer', 'Kills 99.9% of germs. The deer are the other 0.1%.'],
+  ['energy_drink', 0, 'EnergyDrink'],
+  ['bad_milk', 0, 'BadMilk'],
+  ['duct_tape', 0, 'DuctTape'],
+  ['half_brick', 0, 'HalfBrick'],
+  ['fridge_magnet', 0, 'FridgeMagnet'],
+  ['scratch_ticket', 0, 'ScratchTicket'],
+  ['bubble_wrap', 0, 'BubbleWrap'],
+  ['single_sock', 0, 'SingleSock'],
+  ['coupons', 0, 'Coupons'],
+  ['yard_sign', 0, 'YardSign'],
+  ['toilet_seat', 1, 'ToiletSeat'],
+  ['traffic_cone', 1, 'TrafficCone'],
+  ['garden_hose', 1, 'GardenHose'],
+  ['whoopee_cushion', 1, 'WhoopeeCushion'],
+  ['shopping_cart', 1, 'ShoppingCart'],
+  ['flamingo', 1, 'Flamingo'],
+  ['jumper_cables', 1, 'JumperCables'],
+  ['old_tv', 1, 'OldTv'],
+  ['goose_whistle', 1, 'GooseWhistle'],
+  ['microwave', 2, 'Microwave'],
+  ['spare_tire', 2, 'SpareTire'],
+  ['stolen_gnome', 2, 'StolenGnome'],
+  ['business_card', 2, 'BusinessCard'],
+  ['divorce_papers', 3, 'DivorcePapers'],
+  ['trophy', 3, 'Trophy'],
+  ['golden_toilet', 3, 'GoldenToilet'],
+  ['gas_station_sushi', 0, 'GasStationSushi'],
+  ['left_flip_flop', 0, 'LeftFlipFlop'],
+  ['wet_cardboard', 0, 'WetCardboard'],
+  ['pool_noodle', 0, 'PoolNoodle'],
+  ['lost_dog_poster', 0, 'LostDogPoster'],
+  ['mystery_remote', 0, 'MysteryRemote'],
+  ['fruitcake', 1, 'Fruitcake'],
+  ['tube_man', 1, 'TubeMan'],
+  ['karaoke_machine', 1, 'KaraokeMachine'],
+  ['broken_treadmill', 1, 'BrokenTreadmill'],
+  ['office_chair', 1, 'OfficeChair'],
+  ['fire_extinguisher', 1, 'FireExtinguisher'],
+  ['carnival_goldfish', 2, 'CarnivalGoldfish'],
+  ['haunted_doll', 2, 'HauntedDoll'],
+  ['mixtape', 2, 'Mixtape'],
+  ['couch', 3, 'Couch'],
+  ['bottomless_vacuum', 3, 'BottomlessVacuum'],
+  ['kevins_moms_number', 3, 'KevinsMomsNumber'],
+  ['hand_sanitizer', 1, 'HandSanitizer'],
 ];
-const junkPic = kind => `img/junk/${kind}.webp`;
+const junkPic = kind => `/img/junk/${kind}.webp`;
 
 /** Where the n-th piece goes on a bush: the first few by hand (hat first), then around and around, off the face. */
 const SPOTS = [[50, 0, 40, -8], [3, 62, 38, -14], [97, 64, 40, 12], [80, 8, 38, 18], [17, 10, 36, -20], [22, 96, 36, 4], [100, 32, 36, 24], [0, 34, 34, -30], [78, 96, 36, 10], [38, -14, 34, -24]];
@@ -180,7 +186,7 @@ function measure() {
 function enter(d, first) {
   d.kind = pick([KINDS[0], KINDS[0], KINDS[1], KINDS[1], KINDS[2], Math.random() < .25 ? KINDS[3] : KINDS[0]]);
   const n = d.kind[0];
-  d.img.src = `img/${n}.webp`; d.img.style.height = tall * NEAR * d.kind[2] + 'px';
+  d.img.src = `/img/${n}.webp`; d.img.style.height = tall * NEAR * d.kind[2] + 'px';
   d.state = 'run'; d.wait = first ? 0 : rnd(.1, 1.4);
   if (d.wait) d.img.style.visibility = 'hidden';
   d.from = rnd(small.matches ? -.42 : -.12, .46); d.to = rnd(small.matches ? -.5 : -.1, .5); d.hop = rnd(0, 6);
@@ -217,12 +223,7 @@ function graze(dt) {
   }
   return !still || deer.some(d => d.wait > 0);
 }
-const SAID = {
-  1: 'Whacked: 1. How did that feel?', 3: 'Whacked: 3. Now try the stump.', 5: 'Whacked: 5. They’ve noticed.', 10: 'Whacked: 10. There’s a group chat about you now.',
-  15: 'Whacked: 15. The moose has been told.', 25: 'Whacked: 25. One of them is named Kevin. He saw.', 40: 'Whacked: 40. You’re a bush with a reputation.',
-  50: 'Whacked: 50. A nature show called. They’d like you to stop.', 75: 'Whacked: 75. Is your boss in the room?', 100: 'Whacked: 100. There’s a whole page down there, you know.',
-  150: 'Whacked: 150. It’s just you and the deer now.', 200: 'Whacked: 200. Fine. You’ve won the top of the page.',
-};
+const SAID = Object.fromEntries([1, 3, 5, 10, 15, 25, 40, 50, 75, 100, 150, 200].map(n => [n, tr('home.js.whacked_' + n)]));
 let sayUntil = 0;
 function say(text, hold = 0) { if (performance.now() < sayUntil && !hold) return; sayUntil = performance.now() + hold; sign.textContent = text; }
 function pop(text, x, y, gold) {
@@ -235,11 +236,11 @@ function pop(text, x, y, gold) {
 }
 function whack(d) {
   const gold = d.kind[0] === 'gold', line = SAID[++did.whack];
-  pop(gold ? 'KA-WHACK!' : 'WHACK!', d.x, d.y - d.h * .7, gold);
-  if (line) say(line, 2600); else say(`Whacked: ${did.whack}`);
+  pop(tr(gold ? 'home.js.ka_whack' : 'home.js.whack'), d.x, d.y - d.h * .7, gold);
+  if (line) say(line, 2600); else say(tr('home.js.whacked', { n: did.whack.toLocaleString(LANG) }));
   tellDeborah();
   if (still) { enter(d); run(graze); return; }
-  d.state = 'fly'; d.img.src = `img/${d.kind[1]}.webp`; d.y -= d.h * .5; d.t = 0; d.spin = 0;
+  d.state = 'fly'; d.img.src = `/img/${d.kind[1]}.webp`; d.y -= d.h * .5; d.t = 0; d.spin = 0;
   d.fh = tall * NEAR * d.kind[2] * .72; d.img.style.height = d.fh + 'px'; d.w = d.fh * 1.5;
   d.vx = (d.x < W * .5 ? -1 : 1) * rnd(120, 520); d.vy = rnd(-980, -720); d.turn = rnd(500, 900) * Math.sign(d.vx);
   d.img.style.zIndex = 800;
@@ -248,10 +249,10 @@ function throwAt(x, y, d) {
   const f = field.getBoundingClientRect(), from = middle(swell), x0 = from.x - f.left, y0 = from.y - f.top;
   const land = () => {
     if (d && d.state === 'run') return whack(d);
-    if (y < -20) say('That was the sky. It did nothing to you.', 1600);
+    if (y < -20) say(tr('home.js.sky'), 1600);
   };
   if (still) return land();
-  const img = new Image(); img.src = 'img/rock.webp'; img.alt = ''; img.style.cssText = 'width:54px;z-index:850'; herd.append(img);
+  const img = new Image(); img.src = '/img/rock.webp'; img.alt = ''; img.style.cssText = 'width:54px;z-index:850'; herd.append(img);
   bod.animate([{ rotate: '0deg' }, { rotate: '-12deg' }, { rotate: '7deg' }, { rotate: '0deg' }], 260);
   let t = 0;
   run(dt => {
@@ -279,15 +280,15 @@ const stump = $('#stump'), stumpPic = $('img', stump);
 stump.addEventListener('click', async () => {
   if (stump.dataset.busy) return;
   stump.dataset.busy = 1;
-  stumpPic.src = 'img/bouncy_stump_squash.webp'; await wait(170); stumpPic.src = 'img/bouncy_stump_pop.webp';
+  stumpPic.src = '/img/bouncy_stump_squash.webp'; await wait(170); stumpPic.src = '/img/bouncy_stump_pop.webp';
   if (!still) {
     const c = middle(swell), word = document.createElement('b');
-    word.className = 'whee'; word.textContent = 'WHEEEE!'; document.body.append(word);
+    word.className = 'whee'; word.textContent = tr('home.js.whee'); document.body.append(word);
     word.animate([{ transform: `translate(${c.x}px,${c.y - 80}px) translate(-50%,-50%) scale(.4)`, opacity: 0 }, { transform: `translate(${c.x - 60}px,${c.y - innerHeight * .42}px) translate(-50%,-50%) rotate(-8deg)`, opacity: 1, offset: .45 }, { transform: `translate(${c.x - 80}px,${c.y - innerHeight * .46}px) translate(-50%,-50%) rotate(-8deg)`, opacity: 0 }], 1300).finished.finally(() => word.remove());
     bod.animate([{ rotate: '0deg' }, { rotate: '-360deg' }], { duration: 900, easing: 'ease-in-out' });
     await me.animate([{ translate: '0 0' }, { translate: '0 -48vh', offset: .45, easing: 'ease-in' }, { translate: '0 0' }], { duration: 1150, easing: 'cubic-bezier(.2,.6,.4,1)' }).finished;
   }
-  stumpPic.src = 'img/bouncy_stump.webp';
+  stumpPic.src = '/img/bouncy_stump.webp';
   if (onMeadow) {
     const f = field.getBoundingClientRect(), c = middle(swell), x = c.x - f.left;
     deer.filter(d => d.state === 'run' && !(d.wait > 0) && Math.abs(d.x - x) < W * .3 && d.y > H * .25).forEach(whack);
@@ -303,46 +304,47 @@ addEventListener('resize', () => { measure(); strip(); run(graze); });
 
 /* ------------------------------------------------ 2. twenty-two bushes (Dillion is on one of them), the starters first as in the game (GAME-008) */
 const BUSHES = [
-  ['shrub_rose', 'Rosebush', 'Charms a deer into fighting for you.', 'Four leaves. Delicate.', 'You start as this.'],
-  ['shrub_hydrangea', 'Hydrangry', 'Changes color every 30 seconds. And its mind.', 'Mood swings. You don’t get a say.', 'You start as this.'],
-  ['bush', 'Boxwood', 'A bush. Has a rock. Has had it.', 'None. You’re perfect.', 'You start as this.'],
-  ['shrub_cactus', 'Cactus', 'Whoever touches you regrets it.', 'Slow. It’s the boots.', 'Last 5 minutes.'],
-  ['shrub_tree', 'Christmas Tree', 'Drops ornaments. They explode.', 'Deer see you from everywhere.', 'Last until night (10:00).'],
-  ['shrub_tumble', 'Tumbleweed', 'Ridiculously fast.', 'Steering is a suggestion.', 'Beat all four bosses.'],
-  ['shrub_bonsai', 'Bonsai', 'Tiny. Half of what’s thrown misses.', 'Three leaves. Furious about it.', 'Spend two minutes on your last leaf.'],
-  ['shrub_ivy', 'Poison Ivy', 'Touch it and you itch. So does your friend.', 'Your leaves grow back at half speed.', 'Whack 5,000 critters, all runs together.'],
-  ['shrub_kale', 'Kale', 'So healthy. A leaf grows back every 45 seconds.', 'Nobody likes you. Fewer acorns.', 'Get pruned before 2:00. Five times.'],
-  ['shrub_flytrap', 'Venus Flytrap', 'Swallows one whole. Spits it out, dizzy, at the others.', 'Can’t throw with its mouth full.', 'Lose your last leaf to a fawn.'],
-  ['shrub_palm', 'Palm Tree', 'Coconuts, from very high up.', 'On vacation. Everything reloads slower.', 'Take the bus to the Town.'],
-  ['shrub_pumpkin', 'Pumpkin Patch', 'Hit it and it blows up. All of it.', 'One leaf fewer. Worth it?', 'Beat Bigger Doug.'],
-  ['shrub_swan', 'Topiary Swan', 'Fancy. Dumpsters save the good stuff for you.', 'Fragile. A hit and it needs a moment.', 'Open 100 dumpsters, all runs together.'],
-  ['shrub_tomato', 'Tomato Plant', 'Three tomatoes at a time.', 'In a cage. Turns like a truck.', 'Finish a run with a full row of weapons at level 5.'],
-  ['shrub_bamboo', 'Bamboo', 'A little stronger every minute. Forever.', 'The first three minutes are humbling.', 'Last 20 minutes.'],
-  ['shrub_dandelion', 'Dandelion', 'Hops twice, and floats.', 'A sneeze sends it across the map.', 'Reach the Moon.'],
-  ['shrub_houseplant', 'Houseplant', 'The pot takes the first three hits.', 'Dead since March. Two leaves.', 'Stand still for a whole minute in one run.'],
-  ['shrub_plastic', 'Plastic Plant', 'Fake. Every other hit does nothing.', 'Fooling no one. Nothing grows back.', 'Wear 30 pieces of trash at once.'],
-  ['shrub_mushroom', 'Mushrooms', 'Anyone near forgets whose side they’re on.', 'So do you. Now and then, left is right.', 'Beat Rabid Panda.'],
-  ['shrub_willow', 'Weeping Willow', 'Cries puddles. They’re deep. Critters slip.', 'Can’t roll. It’s too sad.', 'Lose a run with a full row of weapons.'],
-  ['shrub_golden', 'Golden Boxwood', 'Golden acorns, doubled.', 'The whole herd wants a piece.', 'Own every other bush.'],
-  ['shrub_pepper', 'Ghost Pepper', 'Hot. Everything you throw hits half again as hard.', 'Three leaves. Sweats through all of them.', 'Triple Dog Dare.'],
+  ['shrub_rose', 'Rosebush'],
+  ['shrub_hydrangea', 'Hydrangry'],
+  ['bush', 'Boxwood'],
+  ['shrub_cactus', 'Cactus'],
+  ['shrub_tree', 'ChristmasTree'],
+  ['shrub_tumble', 'Tumbleweed'],
+  ['shrub_bonsai', 'Bonsai'],
+  ['shrub_ivy', 'Ivy'],
+  ['shrub_kale', 'Kale'],
+  ['shrub_flytrap', 'Flytrap'],
+  ['shrub_palm', 'Palm'],
+  ['shrub_pumpkin', 'Pumpkin'],
+  ['shrub_swan', 'Swan'],
+  ['shrub_tomato', 'Tomato'],
+  ['shrub_bamboo', 'Bamboo'],
+  ['shrub_dandelion', 'Dandelion'],
+  ['shrub_houseplant', 'Houseplant'],
+  ['shrub_plastic', 'Plastic'],
+  ['shrub_mushroom', 'Mushrooms'],
+  ['shrub_willow', 'Willow'],
+  ['shrub_golden', 'Golden'],
+  ['shrub_pepper', 'Pepper'],
 ];
 const rack = $('#rack'), packet = $('.packet'), boxwood = BUSHES.findIndex(([pic]) => pic === 'bush'), sat = (boxwood + 1 + Math.random() * (BUSHES.length - 1)) % BUSHES.length | 0;
-BUSHES.forEach(([pic, name], i) => {
+BUSHES.forEach(([pic, kind], i) => {
+  const name = tr('game.bush.' + kind);
   const b = document.createElement('button');
-  b.type = 'button'; b.setAttribute('aria-pressed', i === boxwood); b.setAttribute('aria-label', i === sat ? `${name}, with Dillion on it` : name);
-  b.innerHTML = `<img src="img/${pic}.webp" alt="" loading="lazy">` + (i === sat ? '<img class="cat" src="img/dillion_loaf.webp" alt="" loading="lazy">' : '');
+  b.type = 'button'; b.setAttribute('aria-pressed', i === boxwood); b.setAttribute('aria-label', i === sat ? tr('home.js.dillion.on_it', { bush: name }) : name);
+  b.innerHTML = `<img src="/img/${pic}.webp" alt="" loading="lazy">` + (i === sat ? '<img class="cat" src="/img/dillion_loaf.webp" alt="" loading="lazy">' : '');
   b.addEventListener('click', () => {
     if (i === sat) {                                // he does not move. He looks at you.
-      $('.what', packet).textContent = 'Dillion'; $('.plus', packet).textContent = 'He is sitting on that one.';
-      $('.minus', packet).textContent = 'He is not going to move.'; $('.how', packet).textContent = 'There is no way to get it. He has looked at you.';
-      $('img', packet).src = 'img/dillion_loaf.webp';
+      $('.what', packet).textContent = tr('home.js.dillion.name'); $('.plus', packet).textContent = tr('home.js.dillion.plus');
+      $('.minus', packet).textContent = tr('home.js.dillion.minus'); $('.how', packet).textContent = tr('home.js.dillion.how');
+      $('img', packet).src = '/img/dillion_loaf.webp';
       return;
     }
-    const [, , plus, minus, how] = BUSHES[i];
+    const [plus, minus, how] = ['plus', 'minus', 'how'].map(p => tr(`home.js.bush.${kind}.${p}`));
     $$('button', rack).forEach(o => o.setAttribute('aria-pressed', o === b));
-    $('img', packet).src = `img/${pic}.webp`; $('.what', packet).textContent = name;
+    $('img', packet).src = `/img/${pic}.webp`; $('.what', packet).textContent = name;
     $('.plus', packet).textContent = plus; $('.minus', packet).textContent = minus; $('.how', packet).textContent = how;
-    $('.shrub', me).src = `img/${pic}.webp`; me.classList.toggle('other', i !== boxwood);
+    $('.shrub', me).src = `/img/${pic}.webp`; me.classList.toggle('other', i !== boxwood);
     if (!still) bod.animate([{ scale: '1.2 .8' }, { scale: '.92 1.1' }, { scale: '1 1' }], { duration: 360, easing: 'ease-out' });
   });
   rack.append(b);
@@ -354,8 +356,8 @@ const wait = ms => new Promise(ok => setTimeout(ok, ms));
 basket.addEventListener('click', async () => {
   if (!tyson.hidden) return;
   ty.loading = 'eager';
-  const pose = async n => { ty.src = `img/tyson_${n}.webp`; await ty.decode().catch(() => {}); tyson.dataset.pose = n; };
-  for (const n of ['eat', 'sit']) new Image().src = `img/tyson_${n}.webp`;
+  const pose = async n => { ty.src = `/img/tyson_${n}.webp`; await ty.decode().catch(() => {}); tyson.dataset.pose = n; };
+  for (const n of ['eat', 'sit']) new Image().src = `/img/tyson_${n}.webp`;
   tyson.hidden = false;
   const r = tyson.getBoundingClientRect(), w = r.width, at = x => ({ transform: `translateX(${x}px)` });
   const run = async (from, to, ms, easing) => {
@@ -377,7 +379,7 @@ basket.addEventListener('click', async () => {
 
 /* ------------------------------------------------ 3. the dumpster */
 const bin = $('#dumpster'), found = $('#found'), wearing = $('#wearing'), holy = $('#holy');
-const THOUGHTS = { 5: 'You’re wearing 5. People are starting to look.', 10: 'You’re wearing 10. The raccoons would like their stuff back.', 25: 'You’re wearing 25. You’re less of a bush and more of a location.', 50: 'You’re wearing 50. The county has given you a zip code.' };
+const THOUGHTS = Object.fromEntries([5, 10, 25, 50].map(n => [n, tr('home.js.wearing_' + n)]));
 let busy = false;
 function roll() {
   let r = Math.random() * 100, rarity = 0;
@@ -390,20 +392,20 @@ let asked = 0;
 bin.addEventListener('click', async () => {
   if (busy) return;
   if (asked < 2) {
-    stencil.textContent = ['That’s Dillion.', 'He heard you.'][asked++];
+    stencil.textContent = tr('home.js.stencil_' + ++asked);
     if (!still) bin.animate([{ transform: 'none' }, { transform: 'rotate(1.4deg)' }, { transform: 'rotate(-1.4deg)' }, { transform: 'none' }], 240);
     return;
   }
   busy = true; stencil.classList.add('gone');
   if (asked++ === 2) {
     if (!still) {
-      loaf.src = 'img/dillion_sit.webp'; loaf.style.width = '33%';
+      loaf.src = '/img/dillion_sit.webp'; loaf.style.width = '33%';
       await wait(650);
       await loaf.animate([{ transform: 'none' }, { transform: 'translate(-60%,-34%) rotate(-10deg)', offset: .3 }, { transform: 'translate(-190%,150%) rotate(-24deg)', opacity: 1, offset: .9 }, { transform: 'translate(-215%,190%) rotate(-28deg)', opacity: 0 }], { duration: 900, easing: 'ease-in' }).finished;
     }
     loaf.remove();
   }
-  const [kind, rarity, name, joke] = roll(), pic = new Image();
+  const [kind, rarity, item] = roll(), name = tr('game.item.' + item), joke = tr('home.js.junk_joke.' + item), pic = new Image();
   pic.src = junkPic(kind);
   if (!still) {
     bin.animate(Array.from({ length: 9 }, (_, i) => ({ transform: i === 8 ? 'none' : `rotate(${i % 2 ? 3 : -3}deg) translateY(${i % 2 ? -5 : 0}px)` })), 430);
@@ -418,7 +420,7 @@ bin.addEventListener('click', async () => {
   const c = middle(bin);
   flyToMe(pic.src, { x: c.x, y: c.y - 60 }, () => {
     wear(kind);
-    wearing.textContent = THOUGHTS[did.junk] || `You’re wearing ${did.junk}.`;
+    wearing.textContent = THOUGHTS[did.junk] || tr('home.js.wearing', { n: did.junk.toLocaleString(LANG) });
   }, 110);
   await wait(still ? 250 : 620);
   bin.classList.remove('pop'); busy = false;
@@ -448,7 +450,7 @@ function prowl(dt) {
   if (!onRidge) return false;
   seen = Math.max(0, seen - dt);
   const looked = seen > 0 || document.activeElement === wolfAt && wolfAt.matches(':focus-visible');
-  if (looked !== caught) { caught = looked; wolf.src = looked ? 'img/wolf_howl.webp' : 'img/wolf.webp'; }
+  if (looked !== caught) { caught = looked; wolf.src = looked ? '/img/wolf_howl.webp' : '/img/wolf.webp'; }
   if (!looked) {
     wstep += dt * 9; wx += dt * 34 * (back ? 1 : -1);
     if (wx < -wolfAt.parentElement.clientWidth * .34) back = true; else if (wx > 0) back = false;
@@ -467,10 +469,8 @@ if (!still) new IntersectionObserver(list => { onRidge = list.at(-1).isIntersect
 /* ------------------------------------------------ 5. what Deborah has on you */
 function tellDeborah() {
   const about = {
-    whack: did.whack && `Whacking deer during quiet hours (${did.whack} ${did.whack === 1 ? 'count' : 'counts'})`,
-    junk: did.junk && `Wearing refuse in public view (${did.junk} ${did.junk === 1 ? 'piece' : 'pieces'})`,
-    bin: did.bin && `Opening a dumpster without a permit${did.bin > 1 ? ` (${did.bin} times)` : ''}`,
-    kevin: did.kevin && 'Encouraging Kevin', goat: did.goat && 'Being within earshot of a goat',
+    whack: did.whack && trn('home.js.deborah.whack', did.whack), junk: did.junk && trn('home.js.deborah.junk', did.junk),
+    bin: did.bin && trn('home.js.deborah.bin', did.bin), kevin: did.kevin && tr('home.js.deborah.kevin'), goat: did.goat && tr('home.js.deborah.goat'),
   };
   for (const [key, text] of Object.entries(about)) if (text) {
     const li = $(`[data-box=${key}]`);
@@ -483,7 +483,7 @@ const tally = $('.tally');
 $$('.todo button').forEach(b => b.addEventListener('click', () => {
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
   const n = $$('.todo [aria-pressed=true]').length;
-  tally.textContent = n === 0 ? 'Nothing? Deborah is pleased.' : n === 10 ? 'All ten. That’s 10 of 60. The other fifty are in the game.' : n === 1 ? '1 of 60. On a website. Bold.' : `${n} of 60. Self-reported.`;
+  tally.textContent = tr(n === 0 ? 'home.js.tally_none' : n === 10 ? 'home.js.tally_all' : n === 1 ? 'home.js.tally_one' : 'home.js.tally_some', { n: n.toLocaleString(LANG) });
 }));
 
 /* ------------------------------------------------ 6. four branches */
@@ -500,26 +500,26 @@ $$('#shelf button').forEach(b => {
     } else {
       const free = taken.indexOf(null);
       if (free < 0) {
-        pa.textContent = 'You have four branches. Put something back.';
+        pa.textContent = tr('home.js.shelf.full');
         if (!still) pa.animate([{ translate: '0' }, { translate: '-9px' }, { translate: '9px' }, { translate: '-6px' }, { translate: '0' }], 300);
         return;
       }
-      const [x, y, w, turn] = BRANCH[free], img = new Image(), src = `img/${b.dataset.w}.webp`;
+      const [x, y, w, turn] = BRANCH[free], img = new Image(), src = `/img/${b.dataset.w}.webp`;
       img.src = src; img.alt = ''; img.style.cssText = `left:${x}%;top:${y}%;width:${w}%;rotate:${turn}deg;visibility:hidden`;
-      held.append(img); taken[free] = { b, img, src, name, putBack }; tag.textContent = 'On your bush'; b.setAttribute('aria-pressed', true);
+      held.append(img); taken[free] = { b, img, src, name, putBack }; tag.textContent = tr('home.js.shelf.on_bush'); b.setAttribute('aria-pressed', true);
       flyToMe(src, middle(b), () => { img.style.visibility = ''; });
       if (b.dataset.w === 'w_guinea_pig') launch(b);
     }
     const left = taken.filter(t => !t).length;
-    pa.textContent = at >= 0 ? `The ${name.toLowerCase()} is back on the shelf. Nobody saw.` : left ? `${['', 'One branch', 'Two branches', 'Three branches'][left]} left.` : 'All four branches full. You look ridiculous.';
+    pa.textContent = at >= 0 ? tr('home.js.shelf.back', { weapon: inSentence(name) }) : tr(left ? 'home.js.shelf.left_' + left : 'home.js.shelf.all_full');
   });
 });
 
 // The guinea pig cannon is loaded the only way it can be.
 function launch(from) {
   const c = middle(from), pig = new Image(), word = document.createElement('b');
-  pig.src = 'img/w_guinea_pig.webp'; pig.alt = ''; pig.className = 'fly'; pig.width = 90;
-  word.className = 'wheek'; word.textContent = 'WHEEK!'; word.setAttribute('aria-hidden', true);
+  pig.src = '/img/w_guinea_pig.webp'; pig.alt = ''; pig.className = 'fly'; pig.width = 90;
+  word.className = 'wheek'; word.textContent = tr('home.js.wheek'); word.setAttribute('aria-hidden', true);
   document.body.append(pig, word);
   const floor = innerHeight - 50, at = (x, y, r) => ({ transform: `translate(${x}px,${y}px) translate(-50%,-50%) rotate(${r}deg)` });
   const done = () => { pig.remove(); word.remove(); };
@@ -535,20 +535,20 @@ let pushing = false;
 dillion.addEventListener('click', async () => {
   const t = pick(taken.filter(Boolean));
   if (pushing) return;
-  if (!t) { pa.textContent = 'Dillion would push something of yours off the shelf, but you don’t own anything.'; return; }
+  if (!t) { pa.textContent = tr('home.js.dillion.nothing'); return; }
   pushing = true;
   t.putBack(taken.indexOf(t));
   if (!still) {
     const img = new Image(); img.src = t.src; img.alt = ''; dillion.parentElement.append(img);
     await img.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.1)' }, { transform: 'none' }], 300).finished;
     await wait(700);
-    cat.src = 'img/dillion_push.webp'; cat.className = 'push';
+    cat.src = '/img/dillion_push.webp'; cat.className = 'push';
     await img.animate([{ transform: 'none' }, { transform: 'translateX(22%)', offset: .4 }, { transform: 'translateX(22%)', offset: .55 }, { transform: 'translateX(75%) rotate(14deg)' }], { duration: 2800, fill: 'forwards' }).finished;
     img.animate([{ transform: 'translateX(75%) rotate(14deg)' }, { transform: `translate(130%,${innerHeight}px) rotate(260deg)` }], { duration: 900, easing: 'ease-in', fill: 'forwards' }).finished.finally(() => img.remove());
     await wait(900);
-    cat.src = 'img/dillion_sit.webp'; cat.className = '';
+    cat.src = '/img/dillion_sit.webp'; cat.className = '';
   }
-  pa.textContent = `Dillion pushed your ${t.name.toLowerCase()} off the shelf. He looked right at you.`;
+  pa.textContent = tr('home.js.dillion.pushed', { weapon: inSentence(t.name) });
   pushing = false;
 });
 
@@ -556,10 +556,10 @@ dillion.addEventListener('click', async () => {
 $$('[data-goat]').forEach(b => {
   let sound;
   b.addEventListener('click', () => {
-    sound ??= new Audio(`audio/goat${b.dataset.goat}.mp3`);
+    sound ??= new Audio(`/audio/goat${b.dataset.goat}.mp3`);
     sound.currentTime = 0; sound.play().catch(() => {});
     did.goat++; tellDeborah();
-    const maa = document.createElement('i'); maa.className = 'maa'; maa.textContent = pick(['MAAAA!', 'BLEH-EH-EH!', 'MEHHH!']); maa.setAttribute('aria-hidden', true); b.append(maa);
+    const maa = document.createElement('i'); maa.className = 'maa'; maa.textContent = tr('home.js.bleat_' + pick([1, 2, 3])); maa.setAttribute('aria-hidden', true); b.append(maa);
     maa.animate([{ transform: 'scale(.3)' }, { transform: 'scale(1.15) rotate(-5deg)', offset: .2 }, { transform: 'rotate(-5deg)', opacity: 1, offset: .75 }, { opacity: 0 }], 1100).finished.finally(() => maa.remove());
     if (!still) $('img', b).animate([{ transform: 'none' }, { transform: 'scale(1.06,.9)' }, { transform: 'translateY(-34px) rotate(-5deg)' }, { transform: 'scale(1.04,.94)' }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
   });
@@ -568,15 +568,15 @@ $$('[data-goat]').forEach(b => {
 $('[data-dog=ava]').addEventListener('click', async e => {
   const img = $('img', e.currentTarget);
   if (still || img.getAnimations().length) return;
-  img.src = 'img/ava_trot.webp';
+  img.src = '/img/ava_trot.webp';
   const trot = (from, to, dir) => img.animate(Array.from({ length: 9 }, (_, i) => ({ transform: `translate(${from + (to - from) * i / 8}px,${i % 2 ? -8 : 0}px) scaleX(${dir})` })), 700).finished;
   await trot(0, -70, 1); await trot(-70, 0, -1);
-  img.src = 'img/ava_sit.webp';
+  img.src = '/img/ava_sit.webp';
   img.animate([{ transform: 'scale(1.04,.92)' }, { transform: 'scale(.97,1.05)' }, { transform: 'none' }], 300);
 });
 const baxter = $('[data-dog=baxter]'), bax = $('img', baxter);
 let nap = 0;
-const asleep = on => { bax.src = `img/baxter_${on ? 'asleep' : 'run'}.webp`; baxter.dataset.nap = on ? 1 : ''; };
+const asleep = on => { bax.src = `/img/baxter_${on ? 'asleep' : 'run'}.webp`; baxter.dataset.nap = on ? 1 : ''; };
 if (Math.random() < .5) asleep(true);
 baxter.addEventListener('click', () => {
   const woke = baxter.dataset.nap; asleep(false);
@@ -593,7 +593,7 @@ for (let i = 1; i < 34; i++) {
 
 /* ------------------------------------------------ Kevin: after a few still seconds, at most three times */
 const kevin = $('#kevin'), kSay = $('.say', kevin);
-const LINES = ['I kept your leaf. I named it Leaf.', 'It brings out my eyes.', 'I know where you photosynthesize.', 'I told my mom about you.', 'Long time no prune.', 'Do you water yourself, or...?', 'I put you on my resume.', 'It’s not you. It’s shrub.', 'Finders keepers. Ask my lawyer.', 'I’d turn over a new leaf, but I like yours.', 'Nice foliage. Would be a shame.'];
+const LINES = Array.from({ length: 11 }, (_, i) => tr('home.js.kevin_' + (i + 1)));
 let visits = 0, idle = 0, leave = 0, hush = false;
 function stayed() { clearTimeout(idle); if (visits < 3 && kevin.hidden) idle = setTimeout(peek, visits ? 14000 : 7000); }
 function peek() {
@@ -613,14 +613,14 @@ new IntersectionObserver(list => { hush = list.at(-1).isIntersecting; if (hush) 
 
 /* ------------------------------------------------ the crayon map: where you have been is drawn in */
 const map = $('#map'), bigmap = $('#bigmap');
-// id, name, the dot, its color, where its name goes and which way it reads
-const PLACES = [['meadow', 'The Meadow', 58, 140, '#8CB84C', 58, 164, 'middle'], ['cornfield', 'The Cornfield', 86, 116, '#D7A84F', 74, 121, 'end'], ['swamp', 'The Swamp', 50, 82, '#6B5A24', 50, 106, 'middle'], ['ridge', 'Snowy Ridge', 84, 46, '#E4F1F8', 84, 30, 'middle'],
-  ['suburbs', 'The Suburbs', 128, 66, '#5E8A2E', 139, 70, 'start'], ['megamart', 'The Mega-Mart', 150, 106, '#8A8A8E', 150, 130, 'middle'], ['fair', 'The County Fair', 112, 150, '#9C7A52', 116, 172, 'middle'], ['moon', 'The Moon', 162, 48, '#C9C4BE', 150, 52, 'end']];
+// id, the dot, its color, where its name goes and which way it reads
+const PLACES = [['meadow', 58, 140, '#8CB84C', 58, 164, 'middle'], ['cornfield', 86, 116, '#D7A84F', 74, 121, 'end'], ['swamp', 50, 82, '#6B5A24', 50, 106, 'middle'], ['ridge', 84, 46, '#E4F1F8', 84, 30, 'middle'],
+  ['suburbs', 128, 66, '#5E8A2E', 139, 70, 'start'], ['megamart', 150, 106, '#8A8A8E', 150, 130, 'middle'], ['fair', 112, 150, '#9C7A52', 116, 172, 'middle'], ['moon', 162, 48, '#C9C4BE', 150, 52, 'end']];
 const NS = 'http://www.w3.org/2000/svg';
 function drawMap(svg, big) {
-  const pts = PLACES.slice(0, 7).map(p => p[2] + ' ' + p[3]).join(' L');
+  const pts = PLACES.slice(0, 7).map(p => p[1] + ' ' + p[2]).join(' L');
   svg.innerHTML = `<circle class="paper" cx="100" cy="100" r="94"/><path class="trail-line" d="M${pts}"/><path class="bus-line" d="M112 150 Q186 130 162 48"/>` +
-    PLACES.map(([id, name, x, y, c, tx, ty, anchor]) => (big ? `<a href="#${id}">` : '') + `<g class="spot" data-at="${id}"><circle cx="${x}" cy="${y}" r="${big ? 7 : 8}" fill="${c}"/><text x="${tx}" y="${ty}" text-anchor="${anchor}">${name}</text></g>` + (big ? '</a>' : '')).join('') +
+    PLACES.map(([id, x, y, c, tx, ty, anchor]) => (big ? `<a href="#${id}">` : '') + `<g class="spot" data-at="${id}"><circle cx="${x}" cy="${y}" r="${big ? 7 : 8}" fill="${c}"/><text x="${tx}" y="${ty}" text-anchor="${anchor}">${tr('game.place.' + id).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text></g>` + (big ? '</a>' : '')).join('') +
     `<path class="me-leaf" d="M-9 7C-10-5-2-13 12-12c1 12-7 19-21 19Z" fill="#6DB33A" stroke="#2B160A" stroke-width="2.5"/>`;
 }
 drawMap($('svg', map)); drawMap($('svg', bigmap), true);
@@ -631,7 +631,7 @@ function whereAmI() {
   let i = 0; while (i < placeEls.length - 1 && placeEls[i + 1].offsetTop <= y) i++;
   const a = placeEls[i], b = placeEls[i + 1], f = b ? Math.min(1, (y - a.offsetTop) / (b.offsetTop - a.offsetTop)) : 0;
   been.add(PLACES[i][0]);
-  const [x0, y0] = [PLACES[i][2], PLACES[i][3]], [x1, y1] = b && i < 6 ? [PLACES[i + 1][2], PLACES[i + 1][3]] : [x0, y0];
+  const [x0, y0] = [PLACES[i][1], PLACES[i][2]], [x1, y1] = b && i < 6 ? [PLACES[i + 1][1], PLACES[i + 1][2]] : [x0, y0];
   for (const svg of [$('svg', map), $('svg', bigmap)]) {
     $('.me-leaf', svg).setAttribute('transform', `translate(${x0 + (x1 - x0) * f} ${y0 + (y1 - y0) * f - 14}) rotate(${-20 + f * 40})`);
     $$('.spot', svg).forEach(s => s.classList.toggle('seen', been.has(s.dataset.at)));
@@ -672,5 +672,5 @@ measure();
 for (const img of $$('.herd img')) { img.removeAttribute('style'); const d = { img }; enter(d, true); deer.push(d); place(d); img.onload = () => d.state === 'run' && place(d); }
 new IntersectionObserver(list => { onMeadow = list.at(-1).isIntersecting; if (onMeadow) run(graze); }).observe(meadow);
 run(graze);
-addEventListener('load', () => KINDS.forEach(k => { for (const n of [k[0], k[1]]) new Image().src = `img/${n}.webp`; }));
+addEventListener('load', () => KINDS.forEach(k => { for (const n of [k[0], k[1]]) new Image().src = `/img/${n}.webp`; }));
 stayed();

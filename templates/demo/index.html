@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{demo.meta.title}}</title>
+<meta name="description" content="{{demo.meta.description}}">
+<meta name="theme-color" content="#F6B06A">
+<link rel="canonical" href="https://playnobucksgiven.com/demo/">
+{{@alternates}}
+<meta property="og:title" content="{{demo.meta.title}}">
+<meta property="og:description" content="{{demo.meta.og_description}}">
+<meta property="og:image" content="https://playnobucksgiven.com/img/share.jpg">
+<meta property="og:site_name" content="No Bucks Given">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playnobucksgiven.com/demo/">
+<meta name="twitter:title" content="{{demo.meta.title}}">
+<meta name="twitter:description" content="{{demo.meta.og_description}}">
+<meta name="twitter:image" content="https://playnobucksgiven.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/site.css">
+<script data-goatcounter="https://playnobucksgiven.goatcounter.com/count" async src="../js/count.js"></script>{{@offer}}
+</head>
+<body class="page p-demo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+<a class="skip" href="#text">{{common.skip_to_the_text}}</a>
+<header class="band">
+  <a class="home" href="../"><img src="../img/logo.webp" width="900" height="357" alt="{{common.no_bucks_given_the_games_alt}}"></a>
+  <img class="who" style="right:22%" src="../img/buck.webp" width="353" height="420" alt="">
+  <img class="who" style="right:6%;height:84%" src="../img/scarecrow.webp" width="464" height="500" alt="">
+  <div class="edge" aria-hidden="true"><i class="rim"></i><i class="hill"></i></div>
+</header>
+<main class="sheet" id="text">
+<h1>{{demo.be_the_bush_for_15}}</h1>
+<p>{{demo.the_demo_is_free_its}}</p>
+<p class="get"><a class="arrow" href="https://github.com/N3A-Studios/nobucksgiven/releases/latest/download/NoBucksGivenDemo.zip">{{common.demo_for_windows}}</a> <a class="arrow alt" href="https://github.com/N3A-Studios/nobucksgiven/releases/latest/download/NoBucksGivenDemo.apk">{{common.demo_for_android}}</a></p>
+<p>{{demo.about_150_mb_for_windows}}</p>
+<p class="heads-up">{{demo.windows_may_say_it_doesnt}}</p>
+
+<h2 id="windows">{{demo.on_windows}}</h2>
+<ol>
+  <li>{{demo.download_the_zip_right_click}}</li>
+  <li>{{demo.open_the_new_folder_and}}</li>
+  <li>{{demo.windows_may_say_it_protected}}</li>
+</ol>
+
+<h2 id="android">{{demo.on_android}}</h2>
+<ol>
+  <li>{{demo.download_the_apk_and_open}}</li>
+  <li>{{demo.your_phone_asks_if_your}}</li>
+  <li>{{demo.play_protect_may_want_to}}</li>
+</ol>
+<p>{{demo.it_needs_a_64_bit}}</p>
+
+<h2 id="good-to-know">{{demo.good_to_know}}</h2>
+<ul>
+  <li>{{demo.theres_no_leaderboard_in_the}}</li>
+  <li>{{demo.only_get_it_from_this}}</li>
+  <li>{{demo.theres_no_demo_for_iphone}}</li>
+  <li>{{demo.something_broke_tell_us_on}}</li>
+</ul>
+</main>
+<footer class="foot">
+  <p class="who">N3A Studios</p>
+  <nav aria-label="{{common.footer_label}}"><a href="../">{{common.the_game}}</a> <a href="../demo/">{{common.demo}}</a> <a href="../leaderboard/">{{common.leaderboard}}</a> <a href="../press/">{{common.press_kit}}</a> <a href="../support/">{{common.support}}</a> <a href="../privacy/">{{common.privacy}}</a> <a href="../terms/">{{common.terms}}</a> <a href="../credits/">{{common.credits}}</a> <a href="https://github.com/N3A-Studios/nobucksgiven">GitHub</a></nav>
+  {{@picker}}
+  <p>© 2026 N3A Studios</p>
+</footer>
+</body>
+</html>

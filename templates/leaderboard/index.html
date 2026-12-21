@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{leaderboard.meta.title}}</title>
+<meta name="description" content="{{leaderboard.meta.description}}">
+<meta name="theme-color" content="#F6B06A">
+<link rel="canonical" href="https://playnobucksgiven.com/leaderboard/">
+{{@alternates}}
+<meta property="og:title" content="{{leaderboard.meta.title}}">
+<meta property="og:description" content="{{leaderboard.meta.og_description}}">
+<meta property="og:image" content="https://playnobucksgiven.com/img/share.jpg">
+<meta property="og:site_name" content="No Bucks Given">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://playnobucksgiven.com/leaderboard/">
+<meta name="twitter:title" content="{{leaderboard.meta.title}}">
+<meta name="twitter:description" content="{{leaderboard.meta.og_description}}">
+<meta name="twitter:image" content="https://playnobucksgiven.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/leaderboard.css">
+<script type="application/json" id="i18n">{{@json leaderboard.js game.bush game.item}}</script>
+<script src="../js/leaderboard.js" defer></script>
+<script data-goatcounter="https://playnobucksgiven.goatcounter.com/count" async src="../js/count.js"></script>{{@offer}}
+</head>
+<!-- This page is also served at leaderboard.playnobucksgiven.com, so its links to the other pages are whole addresses. -->
+<body class="page p-scores">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+<a class="skip" href="#list">{{leaderboard.skip_to_the_list}}</a>
+<header class="band">
+  <a class="home" href="https://playnobucksgiven.com/"><img src="../img/logo.webp" width="900" height="357" alt="{{common.no_bucks_given_the_games_alt}}"></a>
+  <ol class="stumps" id="stumps" aria-hidden="true"></ol>
+  <div class="edge" aria-hidden="true"><i class="rim"></i><i class="hill"></i></div>
+</header>
+<main class="scores board" id="list">
+<h1>{{leaderboard.who_whacked_the_most}}</h1>
+<div class="picks" id="picks">
+  <fieldset><legend>{{leaderboard.when}}</legend>
+    <label><input type="radio" name="span" value="all" checked><span>{{leaderboard.all_time}}</span></label>
+    <label><input type="radio" name="span" value="week"><span>{{leaderboard.this_week}}</span></label>
+  </fieldset>
+  <fieldset><legend>{{leaderboard.where}}</legend>
+    <label><input type="radio" name="trip" value="Countryside" checked><span>{{leaderboard.the_countryside}}</span></label>
+    <label><input type="radio" name="trip" value="Town"><span>{{leaderboard.the_town}}</span></label>
+  </fieldset>
+  <fieldset><legend>{{leaderboard.how_mean}}</legend>
+    <label><input type="radio" name="mean" value="Mild" checked><span>{{leaderboard.mild}}</span></label>
+    <label><input type="radio" name="mean" value="Spicy"><span>{{leaderboard.spicy}}</span></label>
+    <label><input type="radio" name="mean" value="OhDeer"><span>{{leaderboard.oh_deer_god_why}}</span></label>
+  </fieldset>
+</div>
+<p class="says" id="says" role="status">{{leaderboard.counting_deer}}</p>
+<button class="arrow" id="again" type="button" hidden>{{leaderboard.try_again}}</button>
+<noscript><p class="says">{{leaderboard.the_list_needs_javascript_the}}</p></noscript>
+<table id="table" hidden>
+  <thead><tr><th scope="col">{{leaderboard.place}}</th><th scope="col">{{leaderboard.bush}}</th><th scope="col">{{leaderboard.whacked}}</th><th scope="col">{{leaderboard.lasted}}</th><th scope="col" class="lv">{{leaderboard.level}}</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</main>
+<dialog class="run-card" id="card" aria-labelledby="card-title">
+  <form method="dialog" class="shut"><button class="arrow">{{common.close}}</button></form>
+  <div class="head"><div><h2 id="card-title"></h2><p id="card-stats"></p></div><div id="card-bush" class="bush"></div></div>
+  <div id="card-build" class="build"></div>
+  <div id="card-video" class="video"></div>
+  <form id="add" method="dialog" class="add">
+    <h3>{{leaderboard.add_your_video}}</h3>
+    <p>{{leaderboard.in_the_game_open_this}}</p>
+    <p id="add-record">{{leaderboard.no_video_yet_record_one}}</p>
+    <label>{{leaderboard.the_code}}<input id="add-code" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="7Q4K-M2XP"></label>
+    <label>{{leaderboard.a_youtube_or_twitch_link}}<input id="add-link" type="url" required autocomplete="off" spellcheck="false" maxlength="300" placeholder="https://youtu.be/..."></label>
+    <button class="arrow" type="submit">{{leaderboard.add_the_video}}</button>
+    <p id="add-says" role="status"></p>
+  </form>
+</dialog>
+<section class="sheet how">
+<h2>{{leaderboard.think_you_can_do_better}}</h2>
+<p>{{leaderboard.the_game_asks_the_first}}</p>
+<p>{{leaderboard.press_a_name_to_see}}</p>
+<p>{{leaderboard.only_your_best_run_on}}</p>
+</section>
+<footer class="foot">
+  <p class="who">N3A Studios</p>
+  <nav aria-label="{{common.footer_label}}"><a href="https://playnobucksgiven.com/">{{common.the_game}}</a> <a href="https://playnobucksgiven.com/demo/">{{common.demo}}</a> <a href="https://playnobucksgiven.com/press/">{{common.press_kit}}</a> <a href="https://playnobucksgiven.com/support/">{{common.support}}</a> <a href="https://playnobucksgiven.com/privacy/">{{common.privacy}}</a> <a href="https://playnobucksgiven.com/terms/">{{common.terms}}</a> <a href="https://playnobucksgiven.com/credits/">{{common.credits}}</a> <a href="https://github.com/N3A-Studios/nobucksgiven">GitHub</a></nav>
+  {{@picker}}
+  <p>© 2026 N3A Studios</p>
+</footer>
+</body>
+</html>

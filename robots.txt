@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /templates/
+Disallow: /i18n/
 
 Sitemap: https://playnobucksgiven.com/sitemap.xml

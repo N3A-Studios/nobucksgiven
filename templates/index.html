@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{home.meta.title}}</title>
+<meta name="description" content="{{home.meta.description}}">
+<meta name="theme-color" content="#F6B06A">
+<link rel="canonical" href="https://playnobucksgiven.com/">
+{{@alternates}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="No Bucks Given">
+<meta property="og:title" content="{{home.meta.title}}">
+<meta property="og:description" content="{{home.meta.og_description}}">
+<meta property="og:url" content="https://playnobucksgiven.com/">
+<meta property="og:image" content="https://playnobucksgiven.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{home.meta.image_alt}}">
+<meta name="twitter:title" content="{{home.meta.title}}">
+<meta name="twitter:description" content="{{home.meta.og_description}}">
+<meta name="twitter:image" content="https://playnobucksgiven.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "No Bucks Given", "alternateName": ["NBG", "NoBucksGiven", "No Bucks Given game"], "url": "https://playnobucksgiven.com/", "inLanguage": "{{@lang}}"}, {"@context": "https://schema.org", "@type": "VideoGame", "name": "No Bucks Given", "alternateName": ["NBG", "NoBucksGiven"], "description": "{{home.meta.description}}", "inLanguage": "{{@lang}}", "genre": ["Action", "Adventure"], "gamePlatform": ["PC", "Android"], "publisher": {"@type": "Organization", "name": "N3A Studios"}, "author": {"@type": "Organization", "name": "N3A Studios"}, "image": "https://playnobucksgiven.com/img/share.jpg", "url": "https://playnobucksgiven.com/", "sameAs": ["https://github.com/N3A-Studios/nobucksgiven"]}]</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/londrina-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/json" id="i18n">{{@json home.js game leaderboard.js.dares}}</script>
+<script src="js/home.js" defer></script>
+<script data-goatcounter="https://playnobucksgiven.goatcounter.com/count" async src="js/count.js"></script>{{@offer}}
+</head>
+<body class="home">
+
+<!-- Shapes used all over: a wobbly crayon edge, the leaf, the prize ribbon. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+  <filter id="wood" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".006 .03" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter>
+  <filter id="ripped" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="2"/><feDisplacementMap in="SourceGraphic" scale="13"/></filter>
+  <symbol id="face" viewBox="0 0 420 344"><g fill="#fff" stroke="#2B160A" stroke-width="9"><circle cx="163" cy="158" r="43"/><circle cx="257" cy="158" r="43"/></g><g fill="#2B160A"><circle cx="163" cy="160" r="15"/><circle cx="257" cy="160" r="15"/></g><g fill="none" stroke="#2B160A" stroke-width="20" stroke-linecap="round"><path d="M108 92 196 126"/><path d="M312 92 224 126"/></g><path d="M160 250q50-32 100 0l-6 18q-44-22-88 0Z" fill="#fff" stroke="#2B160A" stroke-width="8" stroke-linejoin="round"/><path d="M186 238v20M210 234v20M234 238v20" stroke="#2B160A" stroke-width="5"/></symbol>
+  <symbol id="leaf" viewBox="0 0 60 50"><path d="M4 46C2 20 18 3 56 4c2 26-14 42-40 36Z" fill="#6DB33A" stroke="#2B160A" stroke-width="4" stroke-linejoin="round"/><path d="M5 45C18 30 30 20 44 14" fill="none" stroke="#2B160A" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="ribbon" viewBox="0 0 100 150"><path d="M30 78 18 146l22-14 10 16 10-16 22 14-12-68Z" fill="var(--rb)" stroke="#2B160A" stroke-width="5" stroke-linejoin="round"/><path d="M50 3l11 8 13-3 6 12 13 4-1 14 8 11-8 11 1 14-13 4-6 12-13-3-11 8-11-8-13 3-6-12-13-4 1-14-8-11 8-11-1-14 13-4 6-12 13 3Z" fill="var(--rb)" stroke="#2B160A" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="49" r="27" fill="#FFF8E6" stroke="#2B160A" stroke-width="4"/></symbol>
+</svg>
+
+<a class="skip" href="#cornfield">{{home.ui.skip_the_deer}}</a>
+
+<main>
+
+<!-- ===================== 1. The Meadow: playable ===================== -->
+<header class="place meadow near" id="meadow">
+  <div class="sky" aria-hidden="true"><div class="paint"><img class="sarge" src="img/sarge_guard.webp" width="166" height="180" alt=""><img class="tyson-far" src="img/tyson_far.webp" width="103" height="160" alt=""></div></div>
+  <div class="field" aria-hidden="true">
+    <div class="woods"></div><div class="grass"></div>
+    <img class="far" style="--x:57%;--h:118px;--y:20px" src="img/tree2.webp" width="423" height="560" alt="">
+    <img class="far" style="--x:61%;--h:82px;--y:12px" src="img/tree1.webp" width="250" height="560" alt="">
+    <img class="far" style="--x:93%;--h:150px;--y:26px" src="img/tree1.webp" width="250" height="560" alt="">
+    <img class="far" style="--x:98%;--h:190px;--y:40px" src="img/tree2.webp" width="423" height="560" alt="">
+    <img class="far" style="--x:3%;--h:110px;--y:22px" src="img/tree1.webp" width="250" height="560" alt="">
+    <div class="herd">
+      <img src="img/doe.webp" width="395" height="420" alt="" style="left:58%;top:38%;width:110px">
+      <img src="img/buck.webp" width="353" height="420" alt="" style="left:72%;top:26%;width:90px">
+      <img src="img/fawn.webp" width="420" height="357" alt="" style="left:47%;top:52%;width:90px">
+    </div>
+  </div>
+  <nav class="top" aria-label="{{home.meadow.site_label}}"><a href="#postcards">{{common.screenshots}}</a> <a href="leaderboard/">{{common.leaderboard}}</a> <a href="press/">{{common.press_kit}}</a></nav>
+  <div class="title">
+    <h1><img class="logo" src="img/logo.webp" width="900" height="357" alt="No Bucks Given" fetchpriority="high"></h1>
+    <div>
+    <p class="pitch">{{home.meadow.youre_a_bush_the_deer}}</p>
+    <p class="when">{{home.meadow.coming_to_steam_and_android}}</p>
+    <p class="get"><a class="arrow" href="https://github.com/N3A-Studios/nobucksgiven/releases/latest/download/NoBucksGivenDemo.zip">{{common.demo_for_windows}}</a> <a class="arrow alt" href="https://github.com/N3A-Studios/nobucksgiven/releases/latest/download/NoBucksGivenDemo.apk">{{common.demo_for_android}}</a></p>
+    <p class="how-to">{{home.meadow.free_about_15_minutes_how}}</p>
+    <p class="tune">{{home.meadow.tune_banjo_unsupervised}}</p>
+    <!-- STORE LINKS GO HERE, once the Steam and Google Play pages are public:
+    <p class="stores"><a href="">Wishlist on Steam</a> <a href="">Pre-register on Google Play</a></p> -->
+    </div>
+  </div>
+  <div class="board hint">
+    <p id="whacks" aria-live="polite">{{home.meadow.go_on_click_a_deer}}</p>
+    <button type="button" id="throw">{{home.meadow.throw_a_rock}}</button>
+  </div>
+  <button type="button" class="stump js-only" id="stump" aria-label="{{home.meadow.jump_on_the_bouncy_stump_label}}"><img src="img/bouncy_stump.webp" width="300" height="268" alt=""></button>
+</header>
+
+<!-- ===================== 2. The Cornfield ===================== -->
+<section class="place corn" id="cornfield" aria-labelledby="h-corn">
+  <div class="edge" aria-hidden="true">
+    <div class="back">
+      <img class="sc" style="--x:2%;--h:1.15" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc" style="--x:13%;--h:1" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc flip" style="--x:50%;--h:.95" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc" style="--x:61%;--h:1.2" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc flip" style="--x:73%;--h:1.05" src="img/corn.webp" width="396" height="440" alt="" loading="lazy"><img class="sc" style="--x:97%;--h:1.25" src="img/corn.webp" width="396" height="440" alt="" loading="lazy">
+    </div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:31%;--h:1.35" src="img/scarecrow.webp" width="464" height="500" alt="" loading="lazy"><img class="sc" style="--x:80%;--h:.62" src="img/cow.webp" width="420" height="280" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <p class="post">{{game.place.cornfield}}</p>
+    <p class="tune">{{home.cornfield.tune_hoedown_with_consequences}}</p>
+    <div class="board plank">
+      <h2 id="h-corn">{{home.cornfield.start_as_a_bush_end}}</h2>
+      <p>{{home.cornfield.you_begin_with_five_leaves}}</p>
+    </div>
+    <ul class="grow">
+      <li><span class="bushlet" data-wear=""><img src="img/bush.webp" width="420" height="344" alt="{{home.cornfield.a_plain_bush_alt}}" loading="lazy"><svg class="face" aria-hidden="true"><use href="#face"/></svg></span><b class="stake">{{home.cornfield.minute_1}}</b></li>
+      <li><span class="bushlet" data-wear="traffic_cone toilet_seat single_sock duct_tape"><img src="img/bush.webp" width="420" height="344" alt="{{home.cornfield.the_same_bush_wearing_a_alt}}" loading="lazy"><svg class="face" aria-hidden="true"><use href="#face"/></svg></span><b class="stake">{{home.cornfield.minute_5}}</b></li>
+      <li><span class="bushlet" data-wear="traffic_cone spare_tire toilet_seat flamingo microwave half_brick spare_tire garden_hose stolen_gnome shopping_cart toilet_seat yard_sign old_tv whoopee_cushion spare_tire jumper_cables trophy toilet_seat"><img src="img/bush.webp" width="420" height="344" alt="{{home.cornfield.the_same_bush_twice_the_alt}}" loading="lazy"><svg class="face" aria-hidden="true"><use href="#face"/></svg></span><b class="stake">{{home.cornfield.minute_15}}</b></li>
+    </ul>
+    <div class="seeds">
+      <h3>{{home.cornfield.twenty_two_bushes}}</h3>
+      <p class="lead">{{home.cornfield.you_dont_have_to_be}}</p>
+      <div class="rack" id="rack"></div>
+      <div class="packet" aria-live="polite"><img src="img/bush.webp" width="420" height="344" alt=""><div><p class="what">{{game.bush.Boxwood}}</p><p class="plus">{{home.js.bush.Boxwood.plus}}</p><p class="minus">{{home.js.bush.Boxwood.minus}}</p><p class="how">{{home.js.bush.Boxwood.how}}</p></div></div>
+    </div>
+    <div class="picnic"><button type="button" id="basket" aria-label="{{home.cornfield.open_the_picnic_basket_label}}"><img src="img/basket.webp" width="300" height="278" alt="" loading="lazy"></button><div class="tyson" aria-hidden="true" hidden><img src="img/tyson_run.webp" width="420" height="333" alt="" loading="lazy"></div></div>
+    <img class="litter" data-junk="traffic_cone" src="img/junk/traffic_cone.webp" width="168" height="200" alt="" style="right:30%;bottom:6%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 3. The Swamp: the dumpster ===================== -->
+<section class="place swamp" id="swamp" aria-labelledby="h-swamp">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><img class="sc" style="--x:8%;--h:1.75" src="img/tree_swamp.webp" width="540" height="521" alt="" loading="lazy"><img class="sc flip" style="--x:66%;--h:1.35" src="img/tree_swamp.webp" width="540" height="521" alt="" loading="lazy"><img class="sc" style="--x:93%;--h:1.8" src="img/tree_swamp.webp" width="540" height="521" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:27%;--h:.72" src="img/cattail.webp" width="440" height="415" alt="" loading="lazy"><img class="sc flip" style="--x:56%;--h:.6" src="img/cattail.webp" width="440" height="415" alt="" loading="lazy"><img class="sc" style="--x:79%;--h:.8" src="img/cattail.webp" width="440" height="415" alt="" loading="lazy"></div>
+  </div>
+  <img class="puddle" src="img/pond.webp" width="640" height="345" alt="" loading="lazy">
+  <div class="in dive">
+    <div class="bin">
+      <button type="button" id="dumpster" aria-label="{{home.swamp.open_the_dumpster_label}}">
+        <img class="loaf" src="img/dillion_loaf.webp" width="400" height="299" alt="" loading="lazy">
+        <img class="shut" src="img/dumpster.webp" width="560" height="434" alt="" loading="lazy"><img class="open" src="img/dumpster_open.webp" width="559" height="560" alt="" loading="lazy">
+      </button>
+      <p class="stencil js-only" aria-live="polite">{{home.swamp.press_it}}</p>
+    </div>
+    <div class="card rip">
+      <p class="post in-rip">{{game.place.swamp}}</p>
+      <h2 id="h-swamp">{{home.swamp.wear_the_garbage}}</h2>
+      <p>{{home.swamp.raccoons_run_the_dumpsters_inside}}</p>
+      <div class="found" id="found" data-rarity="1" aria-live="polite">
+        <div class="pic"><img src="img/junk/toilet_seat.webp" width="180" height="200" alt="" loading="lazy"></div>
+        <div><p class="what">{{game.item.ToiletSeat}}</p><p class="joke">{{home.js.junk_joke.ToiletSeat}}</p><p class="rare">{{home.js.rarity.rare}}</p></div>
+      </div>
+      <p class="tune">{{home.swamp.tune_mud_between_my_roots}}</p>
+      <p class="wearing" id="wearing">{{home.swamp.out_of_a_hundred_62}}</p>
+    </div>
+    <img class="litter" data-junk="toilet_seat" src="img/junk/toilet_seat.webp" width="180" height="200" alt="" style="right:4%;bottom:-6%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 4. Snowy Ridge: the lineup ===================== -->
+<section class="place snow" id="ridge" aria-labelledby="h-snow">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><img class="sc" style="--x:5%;--h:1.5" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"><img class="sc" style="--x:14%;--h:1.15" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"><img class="sc" style="--x:45%;--h:1.2" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"><img class="sc" style="--x:66%;--h:1.05" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"><img class="sc" style="--x:88%;--h:1.6" src="img/tree_snow.webp" width="337" height="560" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:24%;--h:.95" src="img/snowman.webp" width="465" height="560" alt="" loading="lazy"><img class="sc" style="--x:75%;--h:.95" src="img/cabin.webp" width="560" height="411" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <p class="post">{{game.place.ridge}}</p>
+    <p class="tune">{{home.ridge.tune_cold_antlers}}</p>
+    <div class="lineup">
+      <div class="room">
+        <h2 id="h-snow">{{home.ridge.the_usual_suspects}}</h2>
+        <p class="lead js-only">{{home.ridge.pick_one_and_read_the}}</p>
+      </div>
+      <div class="wall" data-from="1">
+        <button type="button" style="--ft:2.7" data-who="fawn"><img src="img/fawn.webp" width="420" height="357" alt="" loading="lazy"><span>{{home.ridge.fawn}}</span></button>
+        <button type="button" style="--ft:2.5" data-who="goose"><img src="img/goose.webp" width="420" height="308" alt="" loading="lazy"><span>{{home.ridge.goose}}</span></button>
+        <button type="button" style="--ft:2.1" data-who="porcupine"><img src="img/porcupine.webp" width="420" height="342" alt="" loading="lazy"><span>{{home.ridge.porcupine}}</span></button>
+        <button type="button" style="--ft:2.9" data-who="bandit"><img src="img/bandit.webp" width="392" height="420" alt="" loading="lazy"><span>{{home.ridge.bandit}}</span></button>
+        <button type="button" style="--ft:2.6" data-who="beaver"><img src="img/beaver.webp" width="420" height="410" alt="" loading="lazy"><span>{{home.ridge.beaver}}</span></button>
+      </div>
+      <div class="wall">
+        <button type="button" style="--ft:1.9" data-who="bunny"><img src="img/bunny.webp" width="420" height="367" alt="" loading="lazy"><span>{{home.ridge.dust_bunny}}</span></button>
+        <button type="button" style="--ft:5" data-who="bearnice"><img src="img/bearnice.webp" width="420" height="370" alt="" loading="lazy"><span>{{home.ridge.bearnice}}</span></button>
+        <button type="button" style="--ft:6.4" data-who="wolf"><img src="img/wolf.webp" width="393" height="420" alt="" loading="lazy"><span>{{home.ridge.wherewolf}}</span></button>
+      </div>
+    </div>
+    <div class="charges" aria-live="polite">
+      <article class="charge on" id="c-goose"><h3>{{home.ridge.the_goose}}</h3><p>{{home.ridge.charge_assault_from_above_its}}</p><p>{{home.ridge.your_move_step_off_the}}</p></article>
+      <article class="charge" id="c-fawn"><h3>{{home.ridge.the_fawns}}</h3><p>{{home.ridge.charge_disorderly_cuteness_in_packs}}</p><p>{{home.ridge.your_move_one_good_splash}}</p></article>
+      <article class="charge" id="c-porcupine"><h3>{{home.ridge.the_porcupine}}</h3><p>{{home.ridge.charge_littering_with_quills_all}}</p><p>{{home.ridge.your_move_whack_it_from}}</p></article>
+      <article class="charge" id="c-bandit"><h3>{{home.ridge.the_raccoon_bandit}}</h3><p>{{home.ridge.charge_grand_theft_acorn_takes}}</p><p>{{home.ridge.your_move_catch_him_he}}</p></article>
+      <article class="charge" id="c-beaver"><h3>{{home.ridge.the_beaver}}</h3><p>{{home.ridge.charge_reckless_logging_wears_a}}</p><p>{{home.ridge.your_move_dont_stand_where}}</p></article>
+      <article class="charge" id="c-bunny"><h3>{{home.ridge.the_dust_bunny}}</h3><p>{{home.ridge.charge_allergens_with_intent_hops}}</p><p>{{home.ridge.your_move_shoot_early_vacuum}}</p></article>
+      <article class="charge" id="c-bearnice"><h3>{{home.ridge.bearnice}}</h3><p>{{home.ridge.charge_mistaken_identity_she_thinks}}</p><p>{{home.ridge.your_move_run_she_gets}}</p></article>
+      <article class="charge" id="c-wolf"><h3>{{home.ridge.the_wherewolf}}</h3><p>{{home.ridge.charge_loitering_only_moves_when}}</p><p>{{home.ridge.your_move_look_at_it}}</p></article>
+    </div>
+    <div class="bill" id="bosses">
+      <p class="ring">{{home.ridge.tonight_the_main_event}}</p>
+      <h3>{{home.ridge.eight_places_eight_bosses_ding}}</h3>
+      <div class="corners">
+        <figure><img src="img/rocky_bulboa.webp" width="394" height="420" alt="{{home.ridge.rocky_bulboa_a_raccoon_in_alt}}" loading="lazy"><figcaption>{{home.ridge.in_this_corner_rocky_bulboa}}</figcaption></figure>
+        <p class="vs" aria-hidden="true">{{home.ridge.vs}}</p>
+        <figure><img src="img/moose.webp" width="409" height="420" alt="{{home.ridge.bruce_the_moose_a_very_alt}}" loading="lazy"><figcaption>{{home.ridge.and_in_this_corner_bruce}}</figcaption></figure>
+      </div>
+      <p>{{home.ridge.the_clock_by_the_places}}</p>
+      <ol class="roster">
+        <li>{{home.ridge.the_meadow_rocky_bulboa_trained}}</li>
+        <li>{{home.ridge.the_cornfield_bigger_doug_bigger}}</li>
+        <li>{{home.ridge.the_swamp_rabid_panda_skipped}}</li>
+        <li>{{home.ridge.snowy_ridge_bruce_the_moose}}</li>
+        <li>{{home.ridge.the_suburbs_deborah_from_the}}</li>
+        <li>{{home.ridge.the_mega_mart_cartzilla_born}}</li>
+        <li>{{home.ridge.the_county_fair_the_prize}}</li>
+        <li>{{home.ridge.the_moon_the_cow_who}}</li>
+      </ol>
+    </div><!-- /bill -->
+    <img class="litter" data-junk="spare_tire" src="img/junk/spare_tire.webp" width="171" height="200" alt="" style="right:6%;bottom:2%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 5. The Suburbs: two flyers ===================== -->
+<section class="place lawn" id="suburbs" aria-labelledby="h-lawn">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><img class="sc" style="--x:13%;--h:1.0" src="img/house.webp" width="560" height="356" alt="" loading="lazy"><img class="sc" style="--x:38%;--h:1.0" src="img/house.webp" width="560" height="356" alt="" loading="lazy"><img class="sc" style="--x:63%;--h:1.0" src="img/house.webp" width="560" height="356" alt="" loading="lazy"><img class="sc" style="--x:88%;--h:1.0" src="img/house.webp" width="560" height="356" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:25%;--h:.7" src="img/mailbox.webp" width="406" height="560" alt="" loading="lazy"><img class="sc" style="--x:74%;--h:.62" src="img/trampoline.webp" width="560" height="335" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <p class="post">{{game.place.suburbs}}</p>
+    <p class="tune">{{home.suburbs.tune_please_trim_your_hedges}}</p>
+    <h2 id="h-lawn" class="sr">{{home.suburbs.two_flyers_on_a_fence}}</h2>
+    <div class="fence">
+      <div class="flyer wanted">
+        <h3>{{home.suburbs.wanted}}</h3>
+        <div class="mug"><img src="img/buck.webp" width="353" height="420" alt="{{home.suburbs.a_buck_with_a_very_alt}}" loading="lazy"><svg class="aleaf"><use href="#leaf"/></svg></div>
+        <p class="name">{{home.suburbs.kevin}}</p>
+        <p class="seen">{{home.suburbs.last_seen_wearing_your_leaf}}</p>
+        <p>{{home.suburbs.whoever_takes_your_last_leaf}}</p>
+        <p>{{home.suburbs.reward_one_leaf_slightly_used}}</p>
+      </div>
+      <div class="flyer hoa">
+        <img class="deb" src="img/deborah.webp" width="289" height="420" alt="{{home.suburbs.deborah_a_doe_with_reading_alt}}" loading="lazy">
+        <h3>{{home.suburbs.notice_of_violation}}</h3>
+        <p>{{home.suburbs.from_deborah_homeowners_associationto_the}}</p>
+        <ul class="boxes">
+          <li data-box="whack"><span>{{home.suburbs.whacking_deer_during_quiet_hours}}</span></li>
+          <li data-box="junk"><span>{{home.suburbs.wearing_refuse_in_public_view}}</span></li>
+          <li data-box="bin"><span>{{home.js.deborah.bin.one}}</span></li>
+          <li data-box="kevin"><span>{{home.js.deborah.kevin}}</span></li>
+          <li data-box="goat"><span>{{home.js.deborah.goat}}</span></li>
+          <li class="yes"><span>{{home.suburbs.exceeding_the_approved_shrub_height}}</span></li>
+        </ul>
+        <p class="fine">{{home.suburbs.you_have_ten_seconds_to}}</p>
+        <p class="sig">{{home.suburbs.deborah}}</p>
+      </div>
+    </div>
+    <div class="todo">
+      <h3>{{home.suburbs.things_you_probably_shouldnt_do}}</h3>
+      <p>{{home.suburbs.there_are_73_of_them}}</p>
+      <ul>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.closure_whack_whoever_has_been}}</button></li>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.bested_by_poultry_lose_your}}</button></li>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.just_a_bush_officer_stand}}</button></li>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.struck_by_beef_lose_your}}</button></li>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.rocky_meet_rock_beat_rocky}}</button></li>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.wheek_republic_let_the_guinea}}</button></li>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.its_called_layering_wear_30}}</button></li>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.new_personal_worst_get_pruned}}</button></li>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.night_on_the_town_beat}}</button></li>
+        <li><button type="button" aria-pressed="false">{{home.suburbs.commitment_issues_spend_two_minutes}}</button></li>
+      </ul>
+      <p class="tally js-only" aria-live="polite">{{home.suburbs.check_off_the_ones_youve}}</p>
+    </div>
+    <div class="flyer dare">
+      <h3>{{leaderboard.js.dares}}</h3>
+      <p>{{home.suburbs.too_easy_the_shed_has}}</p>
+      <ul class="boxes">
+        <li><span>{{game.item.NoDumpsters}}</span></li>
+        <li><span>{{game.item.TravelLight}}</span></li>
+        <li><span>{{game.item.UntouchableStart}}</span></li>
+        <li><span>{{game.item.AngryDoug}}</span></li>
+        <li><span>{{game.item.SkippedNap}}</span></li>
+        <li><span>{{game.item.Clipboard}}</span></li>
+      </ul>
+      <p class="fine">{{home.suburbs.daily_run_the_same_stampede}}</p>
+    </div>
+    <img class="litter" data-junk="flamingo" src="img/junk/flamingo.webp" width="138" height="200" alt="" style="left:-1%;bottom:-13%" loading="lazy">
+    <img class="litter" data-junk="stolen_gnome" src="img/junk/stolen_gnome.webp" width="146" height="200" alt="" style="right:8%;bottom:-12%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 6. The Mega-Mart: four branches ===================== -->
+<section class="place asphalt" id="megamart" aria-labelledby="h-mart">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><span class="sc mart" style="--x:30%;--h:1.15"><img src="img/mega_mart.webp" width="560" height="257" loading="lazy" alt=""><b>{{home.megamart.mega_mart}}</b></span><img class="sc" style="--x:72%;--h:1.7" src="img/light_pole.webp" width="351" height="560" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><img class="sc" style="--x:8%;--h:.62" src="img/car.webp" width="560" height="247" alt="" loading="lazy"><img class="sc" style="--x:58%;--h:.75" src="img/cart_corral.webp" width="440" height="267" alt="" loading="lazy"><img class="sc flip" style="--x:88%;--h:.66" src="img/car.webp" width="560" height="247" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <p class="post">{{home.megamart.the_mega_mart_parking_lot}}</p>
+    <p class="tune">{{home.megamart.tune_attention_shoppers}}</p>
+    <h2 id="h-mart">{{home.megamart.you_have_four_branches}}</h2>
+    <p class="lead">{{home.megamart.so_four_weapons_and_fifteen}}</p>
+    <div class="ledge js-only"><button type="button" id="dillion"><img src="img/dillion_sit.webp" width="268" height="360" alt="" loading="lazy"><span>{{home.megamart.dillion_not_for_sale}}</span></button></div>
+    <div class="shelf" id="shelf">
+      <button type="button" data-w="vm_rock"><img src="img/vm_rock.webp" width="216" height="300" alt="" loading="lazy"><b>{{home.megamart.rock}}</b><span>{{home.megamart.free_it_was_on_the}}</span></button>
+      <button type="button" data-w="vm_slingshot"><img src="img/vm_slingshot.webp" width="300" height="212" alt="" loading="lazy"><b>{{game.item.Slingshot}}</b><span>{{home.megamart.one_shoelace}}</span></button>
+      <button type="button" data-w="vm_crossbow"><img src="img/vm_crossbow.webp" width="300" height="229" alt="" loading="lazy"><b>{{game.item.Crossbow}}</b><span>{{home.megamart.used_dont_ask}}</span></button>
+      <button type="button" data-w="vm_fireworks"><img src="img/vm_fireworks.webp" width="228" height="300" alt="" loading="lazy"><b>{{game.item.Fireworks}}</b><span>{{home.megamart.not_legal_here}}</span></button>
+      <button type="button" data-w="vm_potato"><img src="img/vm_potato.webp" width="300" height="284" alt="" loading="lazy"><b>{{game.item.PotatoCannon}}</b><span>{{home.megamart.potato_sold_separately}}</span></button>
+      <button type="button" data-w="vm_launcher"><img src="img/vm_launcher.webp" width="300" height="215" alt="" loading="lazy"><b>{{game.item.RocketLauncher}}</b><span>{{home.megamart.ask_a_manager}}</span></button>
+      <button type="button" data-w="w_gnome"><img src="img/w_gnome.webp" width="300" height="285" alt="" loading="lazy"><b>{{game.item.Gnome}}</b><span>{{home.megamart.comes_back_on_his_own}}</span></button>
+      <button type="button" data-w="w_leaf_blower"><img src="img/w_leaf_blower.webp" width="300" height="163" alt="" loading="lazy"><b>{{game.item.LeafBlower}}</b><span>{{home.megamart.returned_twice}}</span></button>
+      <button type="button" data-w="w_skunk"><img src="img/w_skunk.webp" width="300" height="279" alt="" loading="lazy"><b>{{game.item.Skunk}}</b><span>{{home.megamart.no_refunds}}</span></button>
+      <button type="button" data-w="w_chicken"><img src="img/w_chicken.webp" width="300" height="193" alt="" loading="lazy"><b>{{game.item.Chicken}}</b><span>{{home.megamart.final_sale}}</span></button>
+      <button type="button" data-w="w_mower"><img src="img/w_mower.webp" width="300" height="241" alt="" loading="lazy"><b>{{game.item.Mower}}</b><span>{{home.megamart.starts_every_time_stops_never}}</span></button>
+      <button type="button" data-w="w_air_horn"><img src="img/w_air_horn.webp" width="276" height="300" alt="" loading="lazy"><b>{{game.item.AirHorn}}</b><span>{{home.megamart.free_hearing_test}}</span></button>
+      <button type="button" data-w="w_toaster"><img src="img/w_toaster.webp" width="235" height="300" alt="" loading="lazy"><b>{{game.item.Toaster}}</b><span>{{home.megamart.bread_not_included}}</span></button>
+      <button type="button" data-w="w_guinea_pig"><img src="img/w_guinea_pig.webp" width="300" height="269" alt="" loading="lazy"><b>{{game.item.GuineaPigs}}</b><span>{{home.megamart.the_ammo_squeaks}}</span></button>
+      <button type="button" data-w="w_disco"><img src="img/w_disco.webp" width="291" height="300" alt="" loading="lazy"><b>{{game.item.Disco}}</b><span>{{home.megamart.brings_its_own_party}}</span></button>
+    </div>
+    <p class="pa js-only" id="branches" aria-live="polite">{{home.megamart.trash_has_no_limit_though}}</p>
+    <p class="lead">{{home.megamart.get_the_right_two_to}}</p>
+    <img class="litter" data-junk="shopping_cart" src="img/junk/shopping_cart.webp" width="195" height="200" alt="" style="left:44%;bottom:-14%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 7. The County Fair: three real goats ===================== -->
+<section class="place fair" id="fair" aria-labelledby="h-fair">
+  <div class="edge" aria-hidden="true">
+    <div class="back"><img class="sc" style="--x:16%;--h:1.2" src="img/tent.webp" width="560" height="406" alt="" loading="lazy"><img class="sc" style="--x:50%;--h:2.1" src="img/ferris_wheel.webp" width="491" height="560" alt="" loading="lazy"><img class="sc flip" style="--x:90%;--h:1.35" src="img/tent.webp" width="560" height="406" alt="" loading="lazy"></div>
+    <i class="rim"></i><i class="hill"></i>
+    <div class="front"><span class="sc booth" style="--x:33%;--h:.95"><img src="img/ticket_booth.webp" width="440" height="412" loading="lazy" alt=""><b>{{home.fair.tickets}}</b></span><img class="sc" style="--x:72%;--h:.85" src="img/prize_pig.webp" width="560" height="448" alt="" loading="lazy"></div>
+  </div>
+  <div class="in">
+    <svg class="lights" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8Q150 120 300 40T600 40T900 40T1200 8" fill="none" stroke="#2B160A" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
+    <p class="post">{{game.place.fair}}</p>
+    <p class="tune">{{home.fair.tune_funnel_cake_fever}}</p>
+    <h2 id="h-fair">{{home.fair.three_real_goats}}</h2>
+    <p class="lead">{{home.fair.buttercup_cookie_and_tater_tot}}</p>
+    <div class="goats">
+      <button type="button" data-goat="1" style="--rb:#2F7FD6"><img src="img/goat_buttercup.webp" width="560" height="454" alt="" loading="lazy"><svg class="rb" aria-hidden="true"><use href="#ribbon"/></svg><b>{{home.fair.buttercup}}</b><span>{{home.fair.first_place_in_eating_you}}</span></button>
+      <button type="button" data-goat="2" style="--rb:#D93B3B"><img src="img/goat_cookie.webp" width="560" height="460" alt="" loading="lazy"><svg class="rb" aria-hidden="true"><use href="#ribbon"/></svg><b>{{home.fair.cookie}}</b><span>{{home.fair.most_surprised_every_time}}</span></button>
+      <button type="button" data-goat="3" style="--rb:#F2B91D"><img src="img/goat_tatertot.webp" width="560" height="471" alt="" loading="lazy"><svg class="rb" aria-hidden="true"><use href="#ribbon"/></svg><b>{{home.fair.tater_tot}}</b><span>{{home.fair.least_sorry}}</span></button>
+    </div>
+    <p class="aside js-only">{{home.fair.press_a_goat_maybe_turn}}</p>
+    <h3 class="too">{{home.fair.and_two_real_dogs}}</h3>
+    <p class="lead">{{home.fair.ava_brings_back_an_acorn}}</p>
+    <div class="dogs">
+      <button type="button" data-dog="ava"><img src="img/ava_sit.webp" width="390" height="420" alt="" loading="lazy"><b>{{home.fair.ava}}</b></button>
+      <button type="button" data-dog="baxter"><img src="img/baxter_run.webp" width="440" height="277" alt="" loading="lazy"><b>{{home.fair.baxter}}</b></button>
+    </div>
+    <img class="litter" data-junk="coupons" src="img/junk/coupons.webp" width="200" height="188" alt="" style="left:2%;bottom:-10%" loading="lazy">
+    <img class="litter" data-junk="garden_hose" src="img/junk/garden_hose.webp" width="200" height="161" alt="" style="right:26%;bottom:-12%" loading="lazy">
+  </div>
+</section>
+
+<!-- ===================== 8. The Moon ===================== -->
+<section class="place space" id="moon" aria-labelledby="h-moon">
+  <div class="edge" aria-hidden="true"><i class="rim"></i><i class="hill"></i></div>
+  <img class="earth" src="img/earth.webp" width="560" height="560" alt="{{home.moon.the_earth_looking_worried_about_alt}}" loading="lazy">
+  <div class="in">
+    <h2 id="h-moon">{{home.moon.how_did_you_get_to}}</h2>
+    <p class="bus">{{common.wrong_bus}}</p>
+    <p class="tune">{{home.moon.tune_wrong_bus}}</p>
+    <p class="lead">{{home.moon.thats_the_whole_explanation_up}}</p>
+    <p class="lead">{{home.moon.back_on_earth_its_christmas}}</p>
+    <p class="lead">{{home.moon.no_bucks_given_comes_to}}</p>
+    <p class="go"><a class="arrow" href="https://github.com/N3A-Studios/nobucksgiven">{{home.moon.follow_along_on_github}}</a> <a class="arrow alt" href="press/">{{home.moon.get_the_press_kit}}</a></p>
+    <img class="jump" src="img/moon_cow.webp" width="560" height="322" alt="" loading="lazy">
+    <div class="trip" id="postcards">
+      <h3>{{home.moon.postcards_from_the_trip}}</h3>
+      <!-- The videos load from youtube-nocookie.com only when pressed; until then it is our own picture and a link. -->
+      <div class="tvs">
+      <div class="tv">
+        <div class="screen"><a class="play" href="https://youtu.be/G_-CSg85kTo" data-yt="G_-CSg85kTo" data-title="{{home.moon.no_bucks_given_official_trailer_title}}"><img src="img/shots/stampede_s.webp" width="560" height="315" alt="" loading="lazy"><b>{{home.moon.play_the_trailer_0_58}}</b></a></div>
+        <i class="knob"></i><i class="knob"></i>
+      </div>
+      <div class="tv small">
+        <div class="screen"><a class="play" href="https://youtu.be/Ha1p163YKpY" data-yt="Ha1p163YKpY" data-title="{{home.moon.no_bucks_given_gameplay_goatzilla_title}}"><img src="img/shots/boss_s.webp" width="560" height="315" alt="" loading="lazy"><b>{{home.moon.gameplay_goatzilla_ate_my_hedge}}</b></a></div>
+        <i class="knob"></i><i class="knob"></i>
+      </div>
+      </div>
+      <ul class="cards">
+      <li><a href="img/shots/stampede.webp" data-cap="{{home.moon.the_meadow_it_escalated}}"><img src="img/shots/stampede_s.webp" width="560" height="315" alt="{{home.moon.a_green_bush_in_a_alt}}" loading="lazy"></a><p>{{home.moon.the_meadow_it_escalated}}</p></li>
+      <li><a href="img/shots/level-up.webp" data-cap="{{home.moon.level_up_pick_one_dillion}}"><img src="img/shots/level-up_s.webp" width="560" height="315" alt="{{home.moon.three_upgrade_cards_a_tabby_alt}}" loading="lazy"></a><p>{{home.moon.level_up_pick_one_dillion}}</p></li>
+      <li><a href="img/shots/boss.webp" data-cap="{{home.moon.cartzilla_raccoon_king_of_the}}"><img src="img/shots/boss_s.webp" width="560" height="315" alt="{{home.moon.a_raccoon_riding_a_wall_alt}}" loading="lazy"></a><p>{{home.moon.cartzilla_raccoon_king_of_the}}</p></li>
+      <li><a href="img/shots/snowy-ridge.webp" data-cap="{{home.moon.snowy_ridge_ka_klonk}}"><img src="img/shots/snowy-ridge_s.webp" width="560" height="315" alt="{{home.moon.the_bush_on_a_snowy_alt}}" loading="lazy"></a><p>{{home.moon.snowy_ridge_ka_donk}}</p></li>
+      <li><a href="img/shots/moon.webp" data-cap="{{home.moon.the_moon_wrong_bus}}"><img src="img/shots/moon_s.webp" width="560" height="315" alt="{{home.moon.deer_in_fishbowl_helmets_on_alt}}" loading="lazy"></a><p>{{home.moon.the_moon_wrong_bus}}</p></li>
+      <li><a href="img/shots/map.webp" data-cap="{{home.moon.the_crayon_map_tab_opens}}"><img src="img/shots/map_s.webp" width="560" height="315" alt="{{home.moon.a_round_crayon_map_of_alt}}" loading="lazy"></a><p>{{home.moon.the_crayon_map_tab_opens}}</p></li>
+      <li><a href="img/shots/title.webp" data-cap="{{home.moon.the_title_screen_todays_daily}}"><img src="img/shots/title_s.webp" width="560" height="315" alt="{{home.moon.the_title_screen_in_the_alt}}" loading="lazy"></a><p>{{home.moon.the_title_screen_todays_daily}}</p></li>
+      <li><a href="img/shots/entrance.webp" data-cap="{{home.moon.a_fight_night_entrance_the}}"><img src="img/shots/entrance_s.webp" width="560" height="315" alt="{{home.moon.rocky_bulboas_entrance_card_the_alt}}" loading="lazy"></a><p>{{home.moon.a_fight_night_entrance_the}}</p></li>
+      <li><a href="img/shots/rocky.webp" data-cap="{{home.moon.rocky_bulboa_fight_ding_ding}}"><img src="img/shots/rocky_s.webp" width="560" height="315" alt="{{home.moon.rocky_bulboas_health_bar_over_alt}}" loading="lazy"></a><p>{{home.moon.rocky_bulboa_fight_ding_ding}}</p></li>
+      <li><a href="img/shots/bruce.webp" data-cap="{{home.moon.bruce_the_moose_missed_stuck}}"><img src="img/shots/bruce_s.webp" width="560" height="315" alt="{{home.moon.bruce_the_moose_on_snowy_alt}}" loading="lazy"></a><p>{{home.moon.bruce_the_moose_missed_stuck}}</p></li>
+      <li><a href="img/shots/christmas.webp" data-cap="{{home.moon.christmas_in_the_meadow_one}}"><img src="img/shots/christmas_s.webp" width="560" height="315" alt="{{home.moon.a_herd_of_reindeer_in_alt}}" loading="lazy"></a><p>{{home.moon.christmas_in_the_meadow_one}}</p></li>
+      <li><a href="img/shots/dares.webp" data-cap="{{home.moon.dares_two_on_up_to}}"><img src="img/shots/dares_s.webp" width="560" height="315" alt="{{home.moon.the_dares_page_six_dares_alt}}" loading="lazy"></a><p>{{home.moon.dares_two_on_up_to}}</p></li>
+      </ul>
+      <figure class="wide"><a href="img/shots/wide_stampede.webp" data-cap="{{home.moon.any_screen_from_16_9}}"><img src="img/shots/wide_stampede_s.webp" width="1200" height="338" alt="{{home.moon.the_stampede_stretched_across_a_alt}}" loading="lazy"></a><figcaption>{{home.moon.any_screen_from_16_9_2}}</figcaption></figure>
+    </div>
+    <img class="litter" data-junk="old_tv" src="img/junk/old_tv.webp" width="197" height="200" alt="" style="right:8%;bottom:4%" loading="lazy">
+  </div>
+  <div class="place lunar">
+    <div class="edge" aria-hidden="true">
+      <div class="back"><img class="sc" style="--x:60%;--h:1.5" src="img/moon_lander.webp" width="560" height="518" alt="" loading="lazy"></div>
+      <i class="rim"></i><i class="hill"></i>
+      <div class="front"><img class="sc" style="--x:27%;--h:.95" src="img/doe_moon.webp" width="560" height="475" alt="" loading="lazy"><img class="sc" style="--x:8%;--h:.5" src="img/crater.webp" width="560" height="231" alt="" loading="lazy"></div>
+    </div>
+    <footer class="foot"><div class="board plaque">
+      <p class="who">N3A Studios</p>
+      <p>{{home.moon.no_bucks_given_nbg_is}}</p>
+      <nav aria-label="{{common.footer_label}}"><a href="demo/">{{common.demo}}</a> <a href="leaderboard/">{{common.leaderboard}}</a> <a href="press/">{{common.press_kit}}</a> <a href="support/">{{common.support}}</a> <a href="privacy/">{{common.privacy}}</a> <a href="terms/">{{common.terms}}</a> <a href="credits/">{{common.credits}}</a> <a href="https://github.com/N3A-Studios/nobucksgiven">GitHub</a></nav>
+      {{@picker}}
+      <p class="c">© 2026 N3A Studios</p>
+    </div>
+      <p class="for"><img src="img/tyson_sit.webp" width="194" height="300" alt="Tyson" loading="lazy"><img src="img/sarge_look.webp" width="219" height="260" alt="Sarge" loading="lazy">{{common.for_tyson_and_sarge}}</p>
+    </footer>
+  </div>
+</section>
+</main>
+
+<!-- The crayon map of the trip, as in the game: small in the corner, big when pressed. -->
+<button type="button" class="map" id="map" aria-label="{{home.ui.open_the_map_label}}" hidden><svg viewBox="0 0 200 200" aria-hidden="true"></svg></button>
+<dialog class="bigmap" id="bigmap" aria-label="{{home.ui.map_of_the_trip_label}}"><svg viewBox="0 0 200 200"></svg><form method="dialog"><button class="arrow alt">{{home.ui.close_the_map}}</button></form></dialog>
+
+<!-- The visitor. -->
+<div class="trail" aria-hidden="true"><i class="rim"></i><i class="hill"></i></div>
+<div class="me" id="me" aria-hidden="true">
+  <div class="shade"></div>
+  <div class="bod">
+    <svg class="legs" viewBox="0 0 120 60"><g class="leg"><path d="M0 0V36H15"/></g><g class="leg"><path d="M0 0V36H15"/></g></svg>
+    <div class="swell">
+      <img class="shrub" src="img/bush.webp" width="420" height="344" alt="">
+      <div class="worn"></div>
+      <svg class="face" viewBox="0 0 420 344"><g fill="#fff" stroke="#2B160A" stroke-width="9"><circle cx="163" cy="158" r="43"/><circle cx="257" cy="158" r="43"/></g><g class="pupils" fill="#2B160A"><circle cx="163" cy="160" r="15"/><circle cx="257" cy="160" r="15"/></g><g class="brows" fill="none" stroke="#2B160A" stroke-width="20" stroke-linecap="round"><path d="M108 92 196 126"/><path d="M312 92 224 126"/></g><path class="mouth" d="M160 250q50-32 100 0l-6 18q-44-22-88 0Z" fill="#fff" stroke="#2B160A" stroke-width="8" stroke-linejoin="round"/><path d="M186 238v20M210 234v20M234 238v20" stroke="#2B160A" stroke-width="5"/></svg>
+      <div class="held"></div>
+    </div>
+  </div>
+</div>
+<button type="button" class="kevin" id="kevin" hidden><span class="head"><img src="img/buck.webp" width="353" height="420" alt="{{home.ui.kevin_wearing_your_leaf_alt}}" loading="lazy"><svg class="aleaf"><use href="#leaf"/></svg></span><span class="say" aria-live="polite"></span></button>
+<dialog class="lightbox" id="lightbox" aria-label="{{home.ui.screenshot_label}}"><img alt=""><p class="cap"></p><div class="nav"><button type="button" class="arrow alt prev" data-go="-1">{{home.ui.back}}</button><button type="button" class="arrow" data-go="1">{{home.ui.next}}</button><form method="dialog"><button class="arrow alt">{{common.close}}</button></form></div></dialog>
+<div class="holy" id="holy" hidden aria-hidden="true"><i></i><img src="img/junk/golden_toilet.webp" width="147" height="200" alt="" loading="lazy"><b>{{home.js.rarity.holy}}</b></div>
+</body>
+</html>

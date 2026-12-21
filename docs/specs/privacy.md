@@ -18,7 +18,14 @@ The privacy page makes these promises about the website. Changing one means chan
   with cookies, never saying which page asked.~~ Replaced by PRIV-010 when the visit counter came (2026-12-19).
 - **PRIV-009** A run's video on the Leaderboard page loads nothing until the visitor presses play; then a YouTube video comes
   from youtube-nocookie.com and a Twitch one from player.twitch.tv or clips.twitch.tv. The privacy policy says so.
-- **PRIV-010** The site has no cookies, keeps nothing on the visitor's device and has no ads. Every page tells GoatCounter it was
+- ~~**PRIV-010** The site has no cookies, keeps nothing on the visitor's device and has no ads. Every page tells GoatCounter it was
+  visited: the page's address, where the visitor came from, the browser and screen size, and the country (GoatCounter works it out
+  from the IP address and doesn't keep the address). No personal profile, nothing that follows a visitor between sites. Besides
+  that, only the Leaderboard page talks to a server, our own: it asks for the list, and sends a code, a link and which run it is for
+  when the visitor adds their video. Never with cookies, never saying which page asked. The privacy policy says all this.~~ Replaced by PRIV-012 when the site came in other languages (2026-12-20).
+- **PRIV-012** The site has no cookies and no ads, and keeps one thing on the visitor's device: if they close the line
+  offering the page in their language (LANG-005), their browser notes that (`localStorage`, `lang-offer`) so it isn't offered
+  again. The note never leaves the device. Every page tells GoatCounter it was
   visited: the page's address, where the visitor came from, the browser and screen size, and the country (GoatCounter works it out
   from the IP address and doesn't keep the address). No personal profile, nothing that follows a visitor between sites. Besides
   that, only the Leaderboard page talks to a server, our own: it asks for the list, and sends a code, a link and which run it is for

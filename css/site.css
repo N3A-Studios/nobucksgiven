@@ -85,3 +85,31 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .shots b{display:block;text-decoration:underline;text-underline-offset:.18em}
 .shots a:hover img{background:var(--apricot)}
 .sheet .for{margin:6rem 0 0}
+
+/* ---------- languages: the picker in every footer (LANG-004), the offer on English pages (LANG-005), the legal line (LANG-006) ---------- */
+.langs{margin:.3rem 0 1.1rem;font-weight:700}
+.langs summary{display:inline-block;position:relative;isolation:isolate;padding:.35rem 1rem .35rem .85rem;cursor:pointer;list-style:none}
+.langs summary::-webkit-details-marker{display:none}
+.langs summary::before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid currentColor;border-radius:12px 6px 14px 5px;filter:url(#wobble)}
+.langs summary::after{content:"";display:inline-block;margin-left:.55em;border:.34em solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:.12em}
+.langs[open] summary::after{rotate:180deg}
+.langs ul{list-style:none;padding:0;margin:.9rem 0 0;columns:4 10.5rem;column-gap:1.6rem}
+.langs li{break-inside:avoid}
+.langs a{display:inline-block;padding:.22rem 0}
+.langs [aria-current]{text-decoration-style:wavy}
+.lang-offer{position:relative;z-index:60;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.3rem 1.3rem;padding:.6rem 1rem .7rem;background:var(--paper);color:var(--bark);border-bottom:5px solid var(--bark);font:900 1.3rem/1.15 var(--sign);text-align:center}
+.lang-offer a{text-decoration-thickness:3px}
+.lang-offer button{font:700 1rem/1 var(--text);text-decoration:underline;text-underline-offset:.2em}
+.sheet .binding{padding:.7rem 1rem;border:3px dashed var(--bark);border-radius:6px;background:var(--paper);font-size:1rem}
+
+/* LANG-007: the two webfonts carry Western European letters only. Cyrillic, Greek and CJK words fall back whole to the fonts
+   named here; Central European, Romanian, Turkish and Vietnamese letters would mix two fonts inside one word, so those pages
+   skip the webfonts. All system fonts, nothing extra to download. */
+:root:lang(ru),:root:lang(uk),:root:lang(bg),:root:lang(el){--sign:"Londrina Solid",Impact,"Arial Narrow",Roboto,sans-serif;--text:"National Park","Trebuchet MS","Segoe UI",Roboto,sans-serif;font-synthesis-weight:none}
+:root:lang(pl),:root:lang(cs),:root:lang(hu),:root:lang(ro),:root:lang(tr){--sign:Impact,"Arial Black",Roboto,sans-serif;--text:"Trebuchet MS","Segoe UI",Roboto,sans-serif;font-synthesis-weight:none}
+:root:lang(vi){--sign:"Segoe UI",system-ui,Roboto,"Noto Sans",sans-serif;--text:"Segoe UI",system-ui,Roboto,"Noto Sans",sans-serif}
+:root:lang(ja){--cjk:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP"}
+:root:lang(ko){--cjk:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR"}
+:root:lang(zh-CN){--cjk:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC"}
+:root:lang(zh-TW){--cjk:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC"}
+:root:lang(ja),:root:lang(ko),:root:lang(zh){--sign:"Londrina Solid",var(--cjk),sans-serif;--text:"National Park",var(--cjk),sans-serif}

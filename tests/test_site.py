@@ -210,6 +210,13 @@ class Demo(unittest.TestCase):
         for words in ("Extract All", "NoBucksGivenDemo.exe", "Run anyway", "may install apps"):
             self.assertIn(words, text)
 
+    def test_GET_005_the_windows_warning_is_said_before_the_download(self):
+        text = (ROOT / "demo/index.html").read_text(encoding="utf-8")
+        note = text.find('class="heads-up"')
+        self.assertGreater(note, text.find("NoBucksGivenDemo.zip"), "after the buttons")
+        self.assertLess(note, text.find('id="windows"'), "before the Windows steps")
+        self.assertIn("“More info”, then “Run anyway”", text[note:note + 300])
+
     def test_GET_003_every_page_links_to_the_demo(self):
         for page in PAGES:
             if page.name != "404.html":

@@ -31,6 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .arrow:hover{--fill:#FFC04D}
 .arrow:focus-visible{outline-color:#fff;box-shadow:none}
 
+.heads-up{font-size:.92em}
 .get{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin-top:1.1rem}
 
 /* torn, hilly edges between places */

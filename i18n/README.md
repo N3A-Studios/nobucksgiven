@@ -3,7 +3,7 @@
 `en.json` holds every word the site shows: page text, picture descriptions, titles, search and link-preview text, and what the
 page scripts say. English is the source. Each other language has its own file here, and `node tools/i18n.mjs` builds every page
 from `templates/` in every language. A string a language doesn't have yet shows in English. The rules are in
-[docs/specs/languages.md](../docs/specs/languages.md) (LANG-001 to LANG-007).
+[docs/specs/languages.md](../docs/specs/languages.md) (LANG-001 to LANG-008).
 
 | File | Language | The game's code | Address |
 |---|---|---|---|
@@ -70,8 +70,8 @@ What that means on the website:
 - Check your file: `node tools/i18n.mjs --check` lists, per language, every missing key and every broken tag or placeholder. Then
   build: `node tools/i18n.mjs`, and commit your `.json` file together with the pages it rebuilt.
 
-An empty file (`{}`) means "not started": its pages show English and the check lets it pass. Once a file has any key, it must
-have them all.
+Every language file must have every key (LANG-008): the check fails on a missing, empty (`{}`) or partial file. The build
+still shows English for what is missing, so a half-done file never breaks a page.
 
 ## Adding or changing a string
 

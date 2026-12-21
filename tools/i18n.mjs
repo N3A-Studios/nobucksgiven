@@ -1,7 +1,7 @@
 // Builds every page in English (the root addresses) and in 27 more languages (/<code>/...) from templates/ and i18n/*.json,
 // plus sitemap.xml. A string a language doesn't have yet shows in English. No dependencies.
 //   node tools/i18n.mjs          build, and list what each language is missing
-//   node tools/i18n.mjs --check  change nothing; fail if a started language file is wrong or a built file is out of date
+//   node tools/i18n.mjs --check  change nothing; fail if a language file is missing, empty, incomplete or wrong or a built file is out of date
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -141,7 +141,7 @@ for (const lang of Object.keys(LANGS).filter(l => l !== 'en')) {
   const f = `i18n/${lang}.json`;
   if (!fs.existsSync(path.join(ROOT, f))) { report.push(`${f}: no such file`); bad++; continue; }
   const file = JSON.parse(read(f));
-  if (!Object.keys(file).length) { report.push(`${lang}: not started yet (empty), shown in English`); continue; }
+  if (!Object.keys(file).length) { report.push(`${lang}: empty, its pages show English`); bad++; continue; }   // LANG-008
   STARTED[lang] = file;
   const p = problems(lang, file);
   if (p.length) { bad++; report.push(`${lang}: ${p.length} problem(s), missing strings show in English`, ...p.map(x => '  ' + x)); }

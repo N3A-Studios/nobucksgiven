@@ -1,7 +1,9 @@
 """Checks the site against docs/specs, without a browser. Run: python -m unittest discover tests"""
 import json
 import re
+import shutil
 import subprocess
+import tempfile
 import unittest
 import zipfile
 from html.parser import HTMLParser
@@ -314,6 +316,27 @@ class Languages(unittest.TestCase):
     def test_LANG_002_the_languages_are_whole_and_the_pages_are_built(self):
         run = subprocess.run(["node", "tools/i18n.mjs", "--check"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+    def test_LANG_008_a_missing_empty_or_partial_language_fails_the_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            for f in [*ROOT.glob("tools/*.mjs"), *ROOT.glob("i18n/*"), *ROOT.glob("templates/**/*.html"), ROOT / "sitemap.xml",
+                      *PAGES]:
+                (tmp / f.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(f, tmp / f.relative_to(ROOT))
+            check = lambda: subprocess.run(["node", "tools/i18n.mjs", "--check"], cwd=tmp, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(check().returncode, 0, check().stdout)
+            fr = tmp / "i18n/fr.json"
+            whole = json.loads(fr.read_text(encoding="utf-8"))
+            for broken, says in ((None, "i18n/fr.json: no such file"), ({}, "fr: empty"),
+                                 (dict(list(whole.items())[1:]), "fr: 1 problem(s)")):
+                with self.subTest(says=says):
+                    fr.unlink(missing_ok=True)
+                    if broken is not None:
+                        fr.write_text(json.dumps(broken, ensure_ascii=False), encoding="utf-8")
+                    run = check()
+                    self.assertNotEqual(run.returncode, 0)
+                    self.assertIn(says, run.stdout)
 
     def test_LANG_003_every_page_names_all_its_versions(self):
         for p in SITE:

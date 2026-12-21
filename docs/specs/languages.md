@@ -18,3 +18,5 @@ its scripts show, `templates/` holds the pages, and `node tools/i18n.mjs` builds
 - **LANG-006** The translated privacy policy and terms say at the top that the English version is the binding one, and link to it.
 - **LANG-007** Each language reads in a font that has all its letters: pages the webfonts can't spell use system fonts, and no
   word mixes two fonts. No extra font is downloaded. [manual]
+- **LANG-008** All 27 language files are there and whole: `node tools/i18n.mjs --check` fails when one is missing, empty
+  (`{}`) or lacks a string, so no page ships half in English.

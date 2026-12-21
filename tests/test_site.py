@@ -152,6 +152,15 @@ class Privacy(unittest.TestCase):
         for page in sorted(ROOT.glob("*/privacy/index.html")):
             self.assertIn('id="reports"', page.read_text(encoding="utf-8"), page)
 
+    def test_PRIV_014_the_policy_says_where_the_run_ended_and_what_the_install_number_is(self):
+        policy = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
+        for words in ("where on the map the run ended", "rounded to the meter", "install number", "a random number the game makes itself",
+                      "never the numbers", "deletes it", "makes a new one"):
+            self.assertIn(words, policy)
+        for page in sorted(ROOT.glob("*/privacy/index.html")):
+            text = page.read_text(encoding="utf-8")
+            self.assertEqual(text.count("<p>", text.index('id="reports"')) >= 5, True, page)
+
     def test_PRIV_007_play_games_is_only_in_the_google_play_version(self):
         self.assertIn("The test versions out now have no Play Games", (ROOT / "privacy/index.html").read_text(encoding="utf-8"))
 

@@ -36,3 +36,7 @@ The privacy page makes these promises about the website. Changing one means chan
 - **PRIV-013** The privacy policy says the game sends crash reports and play stats by itself, on by default with a switch in Settings
   (the game's STATS-001 to STATS-005), what each carries, what never goes along, and how long they are kept (newest 20 crash reports of each
   kind, play stats 180 days), in every language.
+- **PRIV-014** The privacy policy also says a play-stats note carries where on the map the run ended (meters from the middle of the place,
+  rounded to the meter), and that each copy of the game makes a random install number the first time it reports: made from nothing about
+  the player, used only to count players and how many a crash happened to, never shown, deleted when the switch is turned off and made
+  anew when it is turned on, in every language.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privatlivspolitik: No Bucks Given</title>
-<meta name="description" content="Hvad No Bucks Given gemmer på din enhed, hvad ranglisten sender, hvad Google Play Games indsamler, og hvordan du sletter det hele.">
+<meta name="description" content="Hvad No Bucks Given gemmer på din enhed, hvad ranglisten, nedbrudsrapporterne og spilstatistikken sender, hvad Google Play Spil indsamler, og hvordan du sletter eller slår det hele fra.">
 <meta name="theme-color" content="#F6B06A">
 <link rel="canonical" href="https://playnobucksgiven.com/da/privacy/">
 <link rel="alternate" hreflang="en" href="https://playnobucksgiven.com/privacy/">
@@ -37,13 +37,13 @@
 <link rel="alternate" hreflang="vi" href="https://playnobucksgiven.com/vi/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://playnobucksgiven.com/privacy/">
 <meta property="og:title" content="Privatlivspolitik: No Bucks Given">
-<meta property="og:description" content="Hvad No Bucks Given gemmer på din enhed, hvad ranglisten sender, hvad Google Play Games indsamler, og hvordan du sletter det hele.">
+<meta property="og:description" content="Hvad No Bucks Given gemmer på din enhed, hvad ranglisten, nedbrudsrapporterne og spilstatistikken sender, hvad Google Play Spil indsamler, og hvordan du sletter eller slår det hele fra.">
 <meta property="og:image" content="https://playnobucksgiven.com/img/share.jpg">
 <meta property="og:site_name" content="No Bucks Given">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnobucksgiven.com/da/privacy/">
 <meta name="twitter:title" content="Privatlivspolitik: No Bucks Given">
-<meta name="twitter:description" content="Hvad No Bucks Given gemmer på din enhed, hvad ranglisten sender, hvad Google Play Games indsamler, og hvordan du sletter det hele.">
+<meta name="twitter:description" content="Hvad No Bucks Given gemmer på din enhed, hvad ranglisten, nedbrudsrapporterne og spilstatistikken sender, hvad Google Play Spil indsamler, og hvordan du sletter eller slår det hele fra.">
 <meta name="twitter:image" content="https://playnobucksgiven.com/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -69,7 +69,8 @@
 
 <h2>Kortversionen</h2>
 <ul>
-  <li>Dine fremskridt bliver på din enhed. Der er ingen konti. Spillet sender os intet, medmindre du kommer med på ranglisten eller sender os en besked med Fortæl os det.</li>
+  <li>Dine fremskridt bliver på din enhed. Der er ingen konti. Ud over rapporterne herunder sender spillet os ikke noget, medmindre du melder dig ind i ranglisten eller sender os en besked med „Fortæl os det”.</li>
+  <li>Spillet sender selv nedbrudsrapporter og spilstatistik, uden navn og uden konto. De er slået til som standard, og du kan slå dem fra i Indstillinger. <a href="#reports">Hvad de indeholder</a>.</li>
   <li>Ranglisten er valgfri. Hvis du kommer med, går dine point, hvad din busk bar på, og det navn, du vælger, til vores server, og andre spillere kan se dem. Det samme gælder en video, du tilføjer til en runde.</li>
   <li>Spillet har ingen reklamer, hverken på Android eller Windows.</li>
   <li>Android-versionen på Google Play kan bruge Google Play Games til præstationer. Det er Googles, og Google indsamler nogle oplysninger via det. De testversioner, der findes nu, har det ikke.</li>
@@ -82,7 +83,7 @@
 <p>Spillet spørger ikke efter dit rigtige navn, din e-mailadresse, dine kontakter, billeder, mikrofon, kamera eller nøjagtige placering.</p>
 
 <h2 id="leaderboard">Ranglisten</h2>
-<p>Du deltager kun, hvis du kommer med. Spillet spørger én gang, første gang du starter det, og du kan sige nej. Du kan også komme med senere, med Ranglisten i hovedmenuen. Indtil du kommer med, sender spillet intet til vores server.</p>
+<p>Du deltager kun, hvis du kommer med. Spillet spørger én gang, første gang du starter det, og du kan sige nej. Du kan også komme med senere, med Ranglisten i hovedmenuen. Indtil du kommer med, sender spillet intet til ranglisten.</p>
 <p>Når du er kommet med, sender spillet os dette, når en runde slutter:</p>
 <ul>
   <li>det navn, du valgte (brug helst ikke dit rigtige), og et tilfældigt spillernummer, spillet fandt på til dig (vores server gemmer kun en kodet kopi af det);</li>
@@ -100,6 +101,12 @@
 <p>Hvis du trykker på Send på spillets side Fortæl os det, går din tekst, skærmbilledet, der vises der (medmindre du slår det fra), spillets build og hvor du var i spillet via vores server hos Cloudflare til vores private Discord. Vores server gemmer ingen kopi. Din internetadresse bruges kun kortvarigt til at begrænse, hvor mange beskeder der kan sendes, og videregives ikke. Intet sendes, før du trykker på Send, og beskeden har intet navn eller spillernummer.</p>
 <p>Beskeden bliver i vores Discord, som <a href="https://discord.com/privacy">Discords privatlivspolitik</a> dækker, indtil vi sletter den.</p>
 
+<h2 id="reports">Nedbrudsrapporter og spilstatistik</h2>
+<p>Spillet sender dem selv, til vores egen server hos Cloudflare. De er slået til som standard. For at slå dem fra skal du slå „Send nedbrudsrapporter og spilstatistik” fra i Indstillinger: spillet holder op med at sende, og nedbrudsrapporter, der stadig venter på din enhed, bliver slettet.</p>
+<p>Når spillet går ned eller støder på en fejl, står der i en nedbrudsrapport: spillets version og build, om det er demoen, din platform og dit sprog, fejlmeddelelsen og hvor i koden det skete, slutningen af spillets log og hvor i spillet du var.</p>
+<p>Når en Stampede-runde slutter, står der i en statistiknote: spillets version og build, din platform, hvordan runden endte og af hvad, hvor længe du holdt, turen og hvor ond den var, din busk, stedet, omgangen, buskens niveau, hvor mange kryb du bankede, hvor mange slag du tog, om det var dagens runde, og hvilke udfordringer der var slået til og holdt.</p>
+<p>Ingen af dem indeholder nogensinde dit navn, en konto, dit Steam-id, din ranglistenøgle, filstier på din enhed eller din internetadresse (vores server gemmer ikke adressen). Vi bruger dem til at rette nedbrud og se, hvordan spillet bliver spillet. Kun de tre personer hos N3A Studios kan se dem, og vi sælger dem ikke og bruger dem ikke til reklamer.</p>
+
 <h2>Præstationer på Android (Google Play Games)</h2>
 <p>Det her gælder versionen på Google Play. De testversioner, der findes nu, har ikke Play Games, så intet af det her sker i dem.</p>
 <p>Hvis du logger ind på Play Games, får Google din Play Games-profil, de præstationer, du optjener, og oplysninger om spilningen, såsom hvornår du spillede, plus diagnostik. Du kan spille hele spillet uden at logge ind. Googles liste findes på <a href="https://developer.android.com/games/pgs/data-collection">dens side om Play Games-data</a>.</p>
@@ -107,7 +114,7 @@
 <p>Vi sælger ikke dine oplysninger og deler dem ikke til reklameformål.</p>
 
 <h2>Windows-versionen på Steam</h2>
-<p>Den sender os intet, medmindre du kommer med på <a href="#leaderboard">ranglisten</a>. Steam selv er Valves, og Valves privatlivspolitik dækker, hvad Steam indsamler.</p>
+<p>Ud over <a href="#reports">nedbrudsrapporter og spilstatistik</a>, som du kan slå fra i Indstillinger, sender det os ikke noget, medmindre du melder dig ind i <a href="#leaderboard">ranglisten</a>. Steam tilhører Valve, og hvad Steam indsamler, er dækket af Valves privatlivspolitik.</p>
 
 <h2>Ingen cookies og ingen reklamer. Hvis dette websted tilbyder dig en side på dit sprog, og du lukker tilbuddet, gemmer din browser en note om, at du lukkede det, så den ikke spørger igen; den note er alt, webstedet gemmer på din enhed, og den forlader den aldrig. Vi tæller besøg med <a href="https://www.goatcounter.com">GoatCounter</a>, en lille tæller, der ikke bygger en profil af dig. Hver side fortæller den, hvilken side du åbnede, hvilket websted der sendte dig, din browser, din skærmstørrelse og dit land (den regner landet ud fra din IP-adresse og gemmer ikke adressen). Den følger dig aldrig rundt på nettet, og GoatCounters egne ord står på dens <a href="https://www.goatcounter.com/privacy">privatlivsside</a>. Tællerscriptet kommer fra dette websted; kun selve optællingen går til playnobucksgiven.goatcounter.com. Skrifttyperne kommer fra dette websted, ikke fra andre. Traileren og gameplayvideoen ligger på YouTube: intet indlæses fra YouTube, før du trykker på afspil, og så kommer videoen fra youtube-nocookie.com, og <a href="https://policies.google.com/privacy">Googles privatlivspolitik</a> gælder. Det, du smækker og bærer på forsiden, glemmes i det øjeblik, du forlader den. Siden Ranglisten beder vores server om listen, og som enhver server ser den din IP-adresse, når den svarer; intet andet om dig følger med. Hvis du tilføjer din video der, går koden, linket og hvilken runde den er til (spillernummeret, der vises på listen, turen, slemhedsgraden og ugen) også til vores server. En rundes video på siden Ranglisten fungerer som traileren: intet indlæses fra YouTube eller Twitch, før du trykker på afspil. Så kommer en YouTube-video fra youtube-nocookie.com, og en Twitch-video fra twitch.tv under <a href="https://www.twitch.tv/p/legal/privacy-notice/">Twitchs privatlivsmeddelelse</a>. Webstedet hostes af GitHub Pages, og GitHub registrerer besøgendes IP-adresser af sikkerhedshensyn: se <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubs privatlivserklæring</a>.</h2>
 <p>Ingen cookies og ingen reklamer. Hvis dette websted tilbyder dig en side på dit sprog, og du lukker tilbuddet, gemmer din browser en note om, at du lukkede det, så den ikke spørger igen; den note er alt, webstedet gemmer på din enhed, og den forlader den aldrig. Vi tæller besøg med <a href="https://www.goatcounter.com">GoatCounter</a>, en lille tæller, der ikke bygger en profil af dig. Hver side fortæller den, hvilken side du åbnede, hvilket websted der sendte dig, din browser, din skærmstørrelse og dit land (den regner landet ud fra din IP-adresse og gemmer ikke adressen). Den følger dig aldrig rundt på nettet, og GoatCounters egne ord står på dens <a href="https://www.goatcounter.com/privacy">privatlivsside</a>. Tællerscriptet kommer fra dette websted; kun selve optællingen går til playnobucksgiven.goatcounter.com. Skrifttyperne kommer fra dette websted, ikke fra andre. Traileren og gameplayvideoen ligger på YouTube: intet indlæses fra YouTube, før du trykker på afspil, og så kommer videoen fra youtube-nocookie.com, og <a href="https://policies.google.com/privacy">Googles privatlivspolitik</a> gælder. Det, du smækker og bærer på forsiden, glemmes i det øjeblik, du forlader den. Siden Ranglisten beder vores server om listen, og som enhver server ser den din IP-adresse, når den svarer; intet andet om dig følger med. Hvis du tilføjer din video der, går koden, linket og hvilken runde den er til (spillernummeret, der vises på listen, turen, slemhedsgraden og ugen) også til vores server. En rundes video på siden Ranglisten fungerer som traileren: intet indlæses fra YouTube eller Twitch, før du trykker på afspil. Så kommer en YouTube-video fra youtube-nocookie.com, og en Twitch-video fra twitch.tv under <a href="https://www.twitch.tv/p/legal/privacy-notice/">Twitchs privatlivsmeddelelse</a>. Webstedet hostes af GitHub Pages, og GitHub registrerer besøgendes IP-adresser af sikkerhedshensyn: se <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubs privatlivserklæring</a>.</p>
@@ -124,6 +131,7 @@
   <li><b>Hos Google:</b> så længe Googles politikker siger. Du kan slette Play Games-data i dine Play Games-indstillinger.</li>
   <li><b>På ranglisten:</b> dine point, builds og videoer, indtil du sletter dem på siden Ranglisten i spillet, eller <a href="#contact">beder os</a> om det. Hvis vi blokerede en spiller for snyd, bliver en kodet kopi af spillerens nummer, uden navnet, så blokeringen bliver ved med at virke.</li>
   <li><b>Beskeder, du har sendt os,</b> med post eller med Fortæl os det: <a href="#contact">bed os</a>, og vi sletter dem. For en besked fra Fortæl os det skal du sige omtrent hvornår, du sendte den, og hvad den sagde, da den ikke har noget navn.</li>
+  <li><b>Nedbrudsrapporter og spilstatistik:</b> vi gemmer de 20 nyeste nedbrudsrapporter af hver slags og spilstatistikken i 180 dage, derefter slettes de. Der står intet navn på dem, så vi kan ikke finde dine; hvis du slår dem fra, kommer der ikke mere.</li>
 </ul>
 <p>Afhængigt af hvor du bor, kan du have en lovbestemt ret til at se, rette eller slette oplysninger om dig eller til at gøre indsigelse mod, hvordan de bruges. Bed os, og vi gør det, uanset hvor du bor.</p>
 

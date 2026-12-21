@@ -356,7 +356,8 @@ class Languages(unittest.TestCase):
         for lang in LANGS:
             home = ROOT / ("" if lang == "en" else lang) / "index.html"
             ld = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', home.read_text(encoding="utf-8"))[1])
-            self.assertEqual({x["inLanguage"] for x in ld}, {LANGS[lang][0]}, lang)
+            self.assertEqual({x["@type"]: x["inLanguage"] for x in ld},
+                             {"WebSite": LANGS[lang][0], "VideoGame": [v[0] for v in LANGS.values()]}, lang)   # GAME-011
 
     def test_LANG_004_every_footer_has_the_language_picker(self):
         for p in SITE:
@@ -427,7 +428,7 @@ class Press(unittest.TestCase):
 class Game(unittest.TestCase):
     HOME_PAGE = (ROOT / "index.html").read_text(encoding="utf-8")
     PRESS_PAGE = Press.PAGE
-    BOSSES = ["Rocky Bulboa", "Bigger Doug", "Rabid Panda", "Bruce the Moose", "Deborah from the HOA", "Cartzilla",
+    BOSSES = ["Rocky Bulboa", "Captain Goldenbutt", "Rabid Panda", "Bruce the Moose", "Deborah from the HOA", "Cartzilla",
               "The Prize Pig", "The Cow Who Jumped Over It"]   # the game's LevelTuning.BossNames, place by place
 
     def list_in_script(self, name):
@@ -479,6 +480,32 @@ class Game(unittest.TestCase):
     def test_GAME_004_what_came_with_the_newer_builds(self):
         for words in ("seven secret combos", "pairs with", "hats", "Christmas in the Meadow", "mouse button", "Tell us",
                       "build number", "N3A Studios film"):
+            self.assertTrue(words in self.HOME_PAGE, words)
+
+    def test_GAME_010_captain_goldenbutt_is_the_cornfields_boss(self):
+        self.assertIn('<span>The Cornfield</span> <b class="who">Captain Goldenbutt</b> His treasure comes from within.', self.HOME_PAGE)
+        self.assertIn('<a href="characters/captain_goldenbutt.png" download><img src="thumbs/captain_goldenbutt.webp"', self.PRESS_PAGE)
+        with zipfile.ZipFile(Press.ZIP) as z:
+            self.assertIn("No Bucks Given/characters/captain_goldenbutt.png", z.namelist())
+            readme = z.read("No Bucks Given/README.txt").decode("utf-8")
+        self.assertEqual(EN["game.item.AngryDoug"], "Goldenbutt is angry today")
+        self.assertEqual(EN["home.js.bush.Pumpkin.how"], "Beat Captain Goldenbutt.")
+        texts = [readme, SCRIPT] + [p.path.read_text(encoding="utf-8") for p in SITE] + \
+                [f.read_text(encoding="utf-8") for f in (ROOT / "i18n").glob("*.json")]
+        self.assertEqual([t[:60] for t in texts if "Bigger Doug" in t], [])
+
+    def test_GAME_011_the_game_speaks_28_languages(self):
+        demo = (ROOT / "demo/index.html").read_text(encoding="utf-8")
+        for page in (self.HOME_PAGE, demo):
+            self.assertIn("English and 27 more languages", page)
+            self.assertIn("Automatic", page)
+        self.assertIn("<dd>English and 27 more", self.PRESS_PAGE)
+        with zipfile.ZipFile(Press.ZIP) as z:
+            self.assertIn("English and 27 more languages", z.read("No Bucks Given/README.txt").decode("utf-8"))
+        # the JSON-LD list: LANG-003's test
+
+    def test_GAME_012_what_came_with_build_120(self):
+        for words in ("Continue", "crosshair", "NOGGIN!", "level 25", "Mama Panda", "dinner bell", "baby pandas", "tip"):
             self.assertTrue(words in self.HOME_PAGE, words)
 
     def test_GAME_005_every_postcard_has_two_sizes(self):

@@ -23,4 +23,15 @@ the truth; when they change, this changes with them. Only what is merged into th
 - **GAME-009** The site never says "bonk" in any form (bonk, bonks, bonked, BONK!...): no page, title, description, alt
   text, script or the press kit's text. The game's verb is "whack". The only "bonked" in the files is the leaderboard
   server's own name for the score (`r.bonked`), which nobody sees.
+- **GAME-010** Captain Goldenbutt is the Cornfield's boss, as in the game (its BOSS-050 to BOSS-054): the fight card
+  names him with his entrance-card line ("His treasure comes from within."), the press page's cast has his picture and
+  the zip has it too, the dare is "Goldenbutt is angry today" and the Pumpkin Patch says "Beat Captain Goldenbutt." No
+  page, script, language file or the zip's readme says "Bigger Doug". (Big Doug still visits the Meadow at 4:00.)
+- **GAME-011** The game is in English and 27 more languages (its docs/specs/language.md): picked in Settings, or
+  Automatic follows the computer's or phone's language. The front page and the demo page say so, the press facts and
+  the zip's readme say "English and 27 more", and the front page's VideoGame JSON-LD lists all 28 in `inLanguage`.
+- **GAME-012** The front page names what came with build 120: Continue picks a closed run back up exactly, a crosshair
+  to aim at things that fly, headshots (NOGGIN!), upgrade cards that say what they improve and stop at level 25, Mama
+  Panda's warning, the lower-left count of dumpsters, the dinner bell and baby pandas, and a tip after each of the
+  first runs.
 - ~~**GAME-001**~~ Retired, replaced by GAME-007 (the game got its 22nd bush, the Hydrangry; it said 21).

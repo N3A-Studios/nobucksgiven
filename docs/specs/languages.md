@@ -11,7 +11,7 @@ its scripts show, `templates/` holds the pages, and `node tools/i18n.mjs` builds
   the build changes nothing. So changing English text means changing the language files too.
 - **LANG-003** Every page but the lost one names its language, has itself as canonical, and links all 28 versions with hreflang,
   plus English as x-default. The sitemap lists every version of every page with the same alternates. The front page's JSON-LD
-  says which language it is in.
+  says which language it is in (the WebSite; the VideoGame lists the game's languages, GAME-011).
 - **LANG-004** Every footer has a language picker: each language in its own name, each link to the same page in that language.
 - **LANG-005** On an English page, a visitor whose browser prefers one of the other languages gets one line, in that language,
   offering that version, and a button to close it for good. Nobody is sent anywhere on their own.

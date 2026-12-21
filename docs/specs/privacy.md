@@ -33,3 +33,6 @@ The privacy page makes these promises about the website. Changing one means chan
 - **PRIV-011** The counter script is our own copy, `js/count.js` (GoatCounter's, ISC license, unchanged), so PRIV-001 still holds.
   Every page loads it with `data-goatcounter` pointing at `https://playnobucksgiven.goatcounter.com/count`, the only other site a page
   talks to for counting.
+- **PRIV-013** The privacy policy says the game sends crash reports and play stats by itself, on by default with a switch in Settings
+  (the game's STATS-001 to STATS-005), what each carries, what never goes along, and how long they are kept (newest 20 crash reports of each
+  kind, play stats 180 days), in every language.

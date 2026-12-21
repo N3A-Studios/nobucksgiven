@@ -144,6 +144,14 @@ class Privacy(unittest.TestCase):
         for p in SITE:
             self.assertNotRegex(p.path.read_text(encoding="utf-8"), r"(?i)admob|advertising id|personalized ads|shows? ads|my ad center|ad settings", p.path)
 
+    def test_PRIV_013_the_policy_says_what_crash_reports_and_play_stats_send(self):
+        policy = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
+        for words in ('id="reports"', "Crash reports and play stats", "They’re on by default", "Send crash reports and play stats",
+                      "newest 20 crash reports of each kind", "180 days", "Steam ID", "doesn’t keep the address"):
+            self.assertIn(words, policy)
+        for page in sorted(ROOT.glob("*/privacy/index.html")):
+            self.assertIn('id="reports"', page.read_text(encoding="utf-8"), page)
+
     def test_PRIV_007_play_games_is_only_in_the_google_play_version(self):
         self.assertIn("The test versions out now have no Play Games", (ROOT / "privacy/index.html").read_text(encoding="utf-8"))
 

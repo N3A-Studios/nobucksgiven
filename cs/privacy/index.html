@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zásady ochrany soukromí: No Bucks Given</title>
-<meta name="description" content="Co si No Bucks Given ukládá v tvém zařízení, co odesílá žebříček, co shromažďuje Google Play Games a jak všechno smazat.">
+<meta name="description" content="Co No Bucks Given ukládá v tvém zařízení, co posílají žebříček, hlášení o pádech a statistiky hry, co sbírá Google Play Hry a jak to všechno smazat nebo vypnout.">
 <meta name="theme-color" content="#F6B06A">
 <link rel="canonical" href="https://playnobucksgiven.com/cs/privacy/">
 <link rel="alternate" hreflang="en" href="https://playnobucksgiven.com/privacy/">
@@ -37,13 +37,13 @@
 <link rel="alternate" hreflang="vi" href="https://playnobucksgiven.com/vi/privacy/">
 <link rel="alternate" hreflang="x-default" href="https://playnobucksgiven.com/privacy/">
 <meta property="og:title" content="Zásady ochrany soukromí: No Bucks Given">
-<meta property="og:description" content="Co si No Bucks Given ukládá v tvém zařízení, co odesílá žebříček, co shromažďuje Google Play Games a jak všechno smazat.">
+<meta property="og:description" content="Co No Bucks Given ukládá v tvém zařízení, co posílají žebříček, hlášení o pádech a statistiky hry, co sbírá Google Play Hry a jak to všechno smazat nebo vypnout.">
 <meta property="og:image" content="https://playnobucksgiven.com/img/share.jpg">
 <meta property="og:site_name" content="No Bucks Given">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playnobucksgiven.com/cs/privacy/">
 <meta name="twitter:title" content="Zásady ochrany soukromí: No Bucks Given">
-<meta name="twitter:description" content="Co si No Bucks Given ukládá v tvém zařízení, co odesílá žebříček, co shromažďuje Google Play Games a jak všechno smazat.">
+<meta name="twitter:description" content="Co No Bucks Given ukládá v tvém zařízení, co posílají žebříček, hlášení o pádech a statistiky hry, co sbírá Google Play Hry a jak to všechno smazat nebo vypnout.">
 <meta name="twitter:image" content="https://playnobucksgiven.com/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -69,7 +69,8 @@
 
 <h2>Stručně</h2>
 <ul>
-  <li>Tvůj postup zůstává v tvém zařízení. Žádné účty neexistují. Hra nám nic neodesílá, pokud se nepřipojíš k žebříčku nebo nám nepošleš zprávu přes Napiš nám.</li>
+  <li>Tvůj postup zůstává v tvém zařízení. Žádné účty nejsou. Kromě hlášení níže nám hra nic neposílá, pokud se nepřidáš do žebříčku nebo nám nenapíšeš přes „Napiš nám“.</li>
+  <li>Hra sama posílá hlášení o pádech a statistiky hry, bez jména a účtu. Je to ve výchozím stavu zapnuté a vypnout to můžeš v nastavení. <a href="#reports">Co obsahují</a>.</li>
   <li>Žebříček je dobrovolný. Pokud se připojíš, tvé skóre, to, co tvůj keř nesl, a jméno, které sis zvolil, jdou na náš server a ostatní hráči je mohou vidět. Stejně jako video, které k běhu přidáš.</li>
   <li>Hra nemá žádné reklamy, ani na Androidu, ani na Windows.</li>
   <li>Verze pro Android na Google Play může používat Google Play Games pro achievementy. To patří Googlu a Google přes to shromažďuje určité informace. V současných testovacích verzích to není.</li>
@@ -100,6 +101,12 @@
 <p>Pokud na stránce Napiš nám ve hře stiskneš Odeslat, tvůj text, zobrazený snímek obrazovky (pokud ho nevypneš), sestavení hry a místo, kde ses ve hře nacházel, projdou naším serverem na Cloudflare do našeho soukromého Discordu. Náš server si žádnou kopii neponechává. Tvou internetovou adresu používáme jen krátce k omezení počtu odeslaných zpráv a nepředáváme ji dál. Nic se neodešle, dokud nestiskneš Odeslat, a zpráva neobsahuje jméno ani číslo hráče.</p>
 <p>Zpráva zůstává v našem Discordu, na který se vztahují <a href="https://discord.com/privacy">zásady ochrany soukromí Discordu</a>, dokud ji nesmažeme.</p>
 
+<h2 id="reports">Hlášení o pádech a statistiky hry</h2>
+<p>Hra je posílá sama, na náš vlastní server u Cloudflare. Ve výchozím stavu je to zapnuté. Chceš-li to vypnout, vypni v nastavení „Posílat hlášení o pádech a statistiky hry“: hra přestane posílat a hlášení o pádech, která ještě čekají v tvém zařízení, se smažou.</p>
+<p>Když hra spadne nebo narazí na chybu, hlášení o pádu uvádí: verzi a sestavení hry, jestli jde o demo, tvou platformu a jazyk, text chyby a místo v kódu, kde nastala, konec záznamu hry a kde ve hře jsi byl.</p>
+<p>Když skončí běh Stampede, poznámka se statistikou uvádí: verzi a sestavení hry, tvou platformu, jak běh skončil a čím, jak dlouho jsi vydržel, výlet a jak byl zlý, tvůj keř, místo, kolo, úroveň keře, kolik potvor jsi praštil, kolik zásahů jsi schytal, jestli šlo o denní běh a které výzvy byly zapnuté a splněné.</p>
+<p>Ani v jednom nikdy není tvé jméno, účet, Steam ID, klíč k žebříčku, cesty k souborům v tvém zařízení ani tvá internetová adresa (náš server ji neukládá). Používáme je, abychom opravovali pády a viděli, jak se hraje. Vidí je jen tři lidé z N3A Studios; neprodáváme je a nepoužíváme je pro reklamu.</p>
+
 <h2>Achievementy na Androidu (Google Play Games)</h2>
 <p>Týká se to verze na Google Play. Současné testovací verze Play Games nemají, takže se v nich nic z toho neděje.</p>
 <p>Pokud se přihlásíš do Play Games, Google získá tvůj profil Play Games, získané achievementy a informace o hraní, například kdy jsi hrál, a diagnostiku. Celou hru můžeš hrát bez přihlášení. Seznam Googlu je na <a href="https://developer.android.com/games/pgs/data-collection">jeho stránce o datech Play Games</a>.</p>
@@ -107,7 +114,7 @@
 <p>Tvé informace neprodáváme a nesdílíme je pro reklamu.</p>
 
 <h2>Verze pro Windows na Steamu</h2>
-<p>Nic nám neodesílá, pokud se nepřipojíš k <a href="#leaderboard">žebříčku</a>. Steam sám patří Valve a to, co Steam shromažďuje, upravují zásady ochrany soukromí Valve.</p>
+<p>Kromě <a href="#reports">hlášení o pádech a statistik hry</a>, které můžeš vypnout v nastavení, nám nic neposílá, pokud se nepřidáš do <a href="#leaderboard">žebříčku</a>. Steam patří Valve a to, co Steam sbírá, popisují zásady ochrany soukromí Valve.</p>
 
 <h2>Žádné cookies a žádné reklamy. Pokud ti tento web nabídne stránku ve tvém jazyce a ty nabídku zavřeš, tvůj prohlížeč si poznamená, že jsi ji zavřel, aby se už neptal; tato poznámka je vše, co si web ukládá v tvém zařízení, a nikdy ho neopouští. Návštěvy počítáme pomocí <a href="https://www.goatcounter.com">GoatCounteru</a>, malého počítadla, které o tobě nevytváří profil. Každá stránka mu sdělí, kterou stránku jsi otevřel, odkud jsi přišel, tvůj prohlížeč, velikost obrazovky a tvou zemi (zemi určí z tvé IP adresy a adresu neuchovává). Nikdy tě nesleduje po webu a vlastní slova GoatCounteru jsou na jeho <a href="https://www.goatcounter.com/privacy">stránce o soukromí</a>. Skript počítadla pochází z tohoto webu; na playnobucksgiven.goatcounter.com jde jen samotný počet. Písma pocházejí z tohoto webu, ne od nikoho jiného. Trailer a video ze hry jsou na YouTube: ze YouTube se nic nenačte, dokud nestiskneš přehrát, a pak video pochází z youtube-nocookie.com a platí pro něj <a href="https://policies.google.com/privacy">zásady ochrany soukromí Googlu</a>. To, co na úvodní stránce praštíš a oblečeš, se zapomene v okamžiku, kdy odejdeš. Stránka Žebříček žádá náš server o seznam a jako každý server vidí tvou IP adresu, když odpovídá; nic jiného o tobě nejde s ní. Pokud tam přidáš své video, kód, odkaz a to, ke kterému běhu patří (číslo hráče zobrazené v seznamu, cesta, zlost a týden), jdou také na náš server. Video běhu na stránce Žebříček funguje jako trailer: z YouTube ani Twitche se nic nenačte, dokud nestiskneš přehrát. Pak video z YouTube pochází z youtube-nocookie.com a video z Twitche z twitch.tv podle <a href="https://www.twitch.tv/p/legal/privacy-notice/">oznámení o ochraně soukromí Twitche</a>. Web hostuje GitHub Pages a GitHub z bezpečnostních důvodů zaznamenává IP adresy návštěvníků: viz <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">prohlášení GitHubu o ochraně soukromí</a>.</h2>
 <p>Žádné cookies a žádné reklamy. Pokud ti tento web nabídne stránku ve tvém jazyce a ty nabídku zavřeš, tvůj prohlížeč si poznamená, že jsi ji zavřel, aby se už neptal; tato poznámka je vše, co si web ukládá v tvém zařízení, a nikdy ho neopouští. Návštěvy počítáme pomocí <a href="https://www.goatcounter.com">GoatCounteru</a>, malého počítadla, které o tobě nevytváří profil. Každá stránka mu sdělí, kterou stránku jsi otevřel, odkud jsi přišel, tvůj prohlížeč, velikost obrazovky a tvou zemi (zemi určí z tvé IP adresy a adresu neuchovává). Nikdy tě nesleduje po webu a vlastní slova GoatCounteru jsou na jeho <a href="https://www.goatcounter.com/privacy">stránce o soukromí</a>. Skript počítadla pochází z tohoto webu; na playnobucksgiven.goatcounter.com jde jen samotný počet. Písma pocházejí z tohoto webu, ne od nikoho jiného. Trailer a video ze hry jsou na YouTube: ze YouTube se nic nenačte, dokud nestiskneš přehrát, a pak video pochází z youtube-nocookie.com a platí pro něj <a href="https://policies.google.com/privacy">zásady ochrany soukromí Googlu</a>. To, co na úvodní stránce praštíš a oblečeš, se zapomene v okamžiku, kdy odejdeš. Stránka Žebříček žádá náš server o seznam a jako každý server vidí tvou IP adresu, když odpovídá; nic jiného o tobě nejde s ní. Pokud tam přidáš své video, kód, odkaz a to, ke kterému běhu patří (číslo hráče zobrazené v seznamu, cesta, zlost a týden), jdou také na náš server. Video běhu na stránce Žebříček funguje jako trailer: z YouTube ani Twitche se nic nenačte, dokud nestiskneš přehrát. Pak video z YouTube pochází z youtube-nocookie.com a video z Twitche z twitch.tv podle <a href="https://www.twitch.tv/p/legal/privacy-notice/">oznámení o ochraně soukromí Twitche</a>. Web hostuje GitHub Pages a GitHub z bezpečnostních důvodů zaznamenává IP adresy návštěvníků: viz <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">prohlášení GitHubu o ochraně soukromí</a>.</p>
@@ -124,6 +131,7 @@
   <li><b>U Googlu:</b> tak dlouho, jak říkají zásady Googlu. Data Play Games můžeš smazat v nastavení Play Games.</li>
   <li><b>V žebříčku:</b> tvé skóre, sestavy a videa, dokud je nesmažeš na stránce Žebříček ve hře nebo <a href="#contact">nás o to nepožádáš</a>. Pokud jsme hráče zablokovali za podvádění, zůstane zašifrovaná kopie jeho čísla hráče, bez jména, aby blokace dál fungovala.</li>
   <li><b>Zprávy, které jsi nám poslal</b> poštou nebo přes Napiš nám: <a href="#contact">požádej</a> a smažeme je. U zprávy z Napiš nám uveď zhruba, kdy jsi ji poslal a co říkala, protože na ní není jméno.</li>
+  <li><b>Hlášení o pádech a statistiky hry:</b> držíme 20 nejnovějších hlášení o pádech od každého druhu a statistiky hry 180 dní, pak se smažou. Nemají jméno, takže tvoje nepoznáme; po vypnutí nepřijde nic nového.</li>
 </ul>
 <p>V závislosti na tom, kde žiješ, můžeš mít zákonné právo vidět, opravit nebo smazat informace o sobě nebo vznést námitku proti jejich používání. Požádej nás a my to uděláme, ať žiješ kdekoli.</p>
 

@@ -264,6 +264,72 @@ class Demo(unittest.TestCase):
                 self.assertTrue(page.parent.name == "demo" or any(h.endswith("demo/") for h in links), page)
 
 
+class Updates(unittest.TestCase):
+    NOTES = json.loads((ROOT / "updates/notes.json").read_text(encoding="utf-8"))
+    SAMPLE = {"builds": [{"build": 127, "date": "2026-12-23", "new": ["A <b>goose</b> & a \"moose\""], "changed": [], "fixed": ["Pandas"]},
+                         {"build": 126, "date": "2026-12-22", "new": [], "changed": ["Rocky hits harder"], "fixed": []}]}
+
+    def built(self, notes, lang="en"):
+        """The page as tools/i18n.mjs builds it from these notes (in a copy of the site)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            for f in [*ROOT.glob("tools/*.mjs"), *ROOT.glob("i18n/*"), *ROOT.glob("templates/**/*.html"), ROOT / "sitemap.xml"]:
+                (tmp / f.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(f, tmp / f.relative_to(ROOT))
+            (tmp / "updates").mkdir(exist_ok=True)
+            (tmp / "updates/notes.json").write_text(json.dumps(notes), encoding="utf-8")
+            subprocess.run(["node", "tools/i18n.mjs"], cwd=tmp, capture_output=True, check=True)
+            text = (tmp / ("" if lang == "en" else lang) / "updates/index.html").read_text(encoding="utf-8")
+        return text[text.index("<main"):text.index("</main>")]
+
+    def test_UPD_001_every_build_newest_first_with_its_groups(self):
+        main = self.built(self.SAMPLE)
+        self.assertLess(main.index('id="build-127"'), main.index('id="build-126"'))
+        self.assertIn('<h2>Build 127 <time datetime="2026-12-23">2026-12-23</time></h2>', main)
+        first = main[main.index('id="build-127"'):main.index('id="build-126"')]
+        self.assertEqual(re.findall(r"<h3>(\w+)</h3>", first), ["New", "Fixed"])
+        self.assertEqual(re.findall(r"<h3>(\w+)</h3>", main[main.index('id="build-126"'):]), ["Changed"])
+
+    def test_UPD_002_in_every_language_the_notes_stay_english(self):
+        main = self.built(self.SAMPLE, "de")
+        self.assertIn("<h2>Version 127", main)
+        self.assertIn("<h3>Behoben</h3>", main)
+        self.assertIn("<li>Pandas</li>", main)
+        self.assertIn("Englisch", main)
+        self.assertIn("English", EN["updates.every_build_newest_first"])
+        for lang in LANGS:
+            self.assertTrue((ROOT / ("" if lang == "en" else lang) / "updates/index.html").is_file(), lang)
+
+    def test_UPD_003_built_in_no_script_and_notes_are_only_text(self):
+        main = self.built(self.SAMPLE)
+        self.assertIn("<li>A &lt;b&gt;goose&lt;/b&gt; &amp; a &quot;moose&quot;</li>", main)
+        page = (ROOT / "updates/index.html").read_text(encoding="utf-8")
+        scripts = {Path(a["src"]).name for a in Page(ROOT / "updates/index.html").all("script") if a.get("src")}
+        self.assertLessEqual(scripts, {"count.js", "lang.js"})   # the counter and the language offer, as on every page
+        self.assertNotIn("fetch(", page)
+
+    def test_UPD_004_no_builds_yet(self):
+        self.assertIn(f"<p>{EN['updates.no_notes_yet']}</p>", self.built({"builds": []}))
+
+    def test_UPD_005_every_footer_links_to_whats_new(self):
+        for page in PAGES:
+            footer = page.read_text(encoding="utf-8").split("<footer", 1)[1]
+            self.assertTrue(re.search(r'<a href="[^"]*updates/">', footer), page)
+
+    def test_UPD_006_the_notes_file(self):
+        builds = self.NOTES["builds"]
+        self.assertEqual(set(self.NOTES), {"builds"})
+        self.assertLessEqual(len(builds), 100)
+        numbers = [b["build"] for b in builds]
+        self.assertEqual(numbers, sorted(set(numbers), reverse=True))
+        for b in builds:
+            self.assertEqual(set(b), {"build", "date", "new", "changed", "fixed"}, b)
+            self.assertIsInstance(b["build"], int)
+            self.assertRegex(b["date"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertTrue(all(isinstance(x, str) and x.strip() for g in ("new", "changed", "fixed") for x in b[g]), b)
+            self.assertTrue(b["new"] or b["changed"] or b["fixed"], b)
+
+
 class Leaderboard(unittest.TestCase):
     PAGE = next(p for p in SITE if p.path.parent.name == "leaderboard")
     CODE = (ROOT / "js/leaderboard.js").read_text(encoding="utf-8")
@@ -333,7 +399,7 @@ class Leaderboard(unittest.TestCase):
 
 class Languages(unittest.TestCase):
     OTHERS = [l for l in LANGS if l != "en"]
-    ADDRESSES = ["", "demo/", "leaderboard/", "press/", "support/", "privacy/", "terms/", "credits/"]
+    ADDRESSES = ["", "demo/", "leaderboard/", "press/", "support/", "privacy/", "terms/", "credits/", "updates/"]
 
     def test_LANG_001_every_page_in_every_language(self):
         self.assertEqual(len(self.OTHERS), 27)
@@ -349,7 +415,7 @@ class Languages(unittest.TestCase):
     def test_LANG_008_a_missing_empty_or_partial_language_fails_the_check(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            for f in [*ROOT.glob("tools/*.mjs"), *ROOT.glob("i18n/*"), *ROOT.glob("templates/**/*.html"), ROOT / "sitemap.xml",
+            for f in [*ROOT.glob("tools/*.mjs"), *ROOT.glob("i18n/*"), *ROOT.glob("templates/**/*.html"), ROOT / "sitemap.xml", ROOT / "updates/notes.json",
                       *PAGES]:
                 (tmp / f.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(f, tmp / f.relative_to(ROOT))
@@ -380,7 +446,7 @@ class Languages(unittest.TestCase):
                 self.assertEqual(len(links), 29)
                 self.assertEqual([a["href"] for a in p.all("link") if a.get("rel") == "canonical"], [want[LANGS[lang][1]]])
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertEqual(len(re.findall(r"<url>", sitemap)), 28 * 8)
+        self.assertEqual(len(re.findall(r"<url>", sitemap)), 28 * 9)
         self.assertTrue(all(u.count("<xhtml:link") == 29 for u in re.findall(r"<url>.*?</url>", sitemap)))
         for lang in LANGS:
             home = ROOT / ("" if lang == "en" else lang) / "index.html"

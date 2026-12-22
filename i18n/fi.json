@@ -855,5 +855,14 @@
   "leaderboard.js.said_429": "Liian monta yritystä. Odota hetki.",
   "leaderboard.js.asking": "Kysytään...",
   "leaderboard.js.no_videos": "Palvelin ei ota videoita tältä pelaajalta.",
-  "leaderboard.js.no_answer_retry": "Palvelin ei vastaa. Yritä uudelleen."
+  "leaderboard.js.no_answer_retry": "Palvelin ei vastaa. Yritä uudelleen.",
+  "common.whats_new": "Uutta",
+  "updates.meta.title": "Uutta: No Bucks Given",
+  "updates.meta.description": "Jokainen No Bucks Given -versio, uusin ensin: mitä uutta, mikä muuttui ja mitä korjattiin.",
+  "updates.every_build_newest_first": "Pelin jokainen versio, uusin ensin. Kirjoitamme nämä muistiinpanot englanniksi.",
+  "updates.build": "Versio {n}",
+  "updates.new": "Uutta",
+  "updates.changed": "Muutettu",
+  "updates.fixed": "Korjattu",
+  "updates.no_notes_yet": "Ei vielä muistiinpanoja. Ne tulevat seuraavan version mukana."
 }

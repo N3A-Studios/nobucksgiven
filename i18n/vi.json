@@ -852,5 +852,14 @@
   "leaderboard.js.said_429": "Thử quá nhiều lần. Chờ một phút.",
   "leaderboard.js.asking": "Đang hỏi...",
   "leaderboard.js.no_videos": "Máy chủ không nhận video từ người chơi này.",
-  "leaderboard.js.no_answer_retry": "Máy chủ không trả lời. Thử lại nhé."
+  "leaderboard.js.no_answer_retry": "Máy chủ không trả lời. Thử lại nhé.",
+  "common.whats_new": "Có gì mới",
+  "updates.meta.title": "Có gì mới: No Bucks Given",
+  "updates.meta.description": "Mọi bản dựng của No Bucks Given, mới nhất trước: có gì mới, có gì thay đổi và đã sửa gì.",
+  "updates.every_build_newest_first": "Mọi bản dựng của trò chơi, mới nhất trước. Chúng tôi viết các ghi chú này bằng tiếng Anh.",
+  "updates.build": "Bản dựng {n}",
+  "updates.new": "Mới",
+  "updates.changed": "Thay đổi",
+  "updates.fixed": "Đã sửa",
+  "updates.no_notes_yet": "Chưa có ghi chú. Ghi chú sẽ đến cùng bản dựng tiếp theo."
 }

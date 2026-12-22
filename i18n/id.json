@@ -855,5 +855,14 @@
   "leaderboard.js.said_429": "Terlalu banyak percobaan. Tunggu semenit.",
   "leaderboard.js.asking": "Bertanya...",
   "leaderboard.js.no_videos": "Server tidak menerima video dari pemain ini.",
-  "leaderboard.js.no_answer_retry": "Server tidak menjawab. Coba lagi."
+  "leaderboard.js.no_answer_retry": "Server tidak menjawab. Coba lagi.",
+  "common.whats_new": "Yang baru",
+  "updates.meta.title": "Yang baru: No Bucks Given",
+  "updates.meta.description": "Setiap build No Bucks Given, yang terbaru dulu: apa yang baru, apa yang berubah, dan apa yang diperbaiki.",
+  "updates.every_build_newest_first": "Setiap build game ini, yang terbaru dulu. Catatan ini kami tulis dalam bahasa Inggris.",
+  "updates.build": "Build {n}",
+  "updates.new": "Baru",
+  "updates.changed": "Berubah",
+  "updates.fixed": "Diperbaiki",
+  "updates.no_notes_yet": "Belum ada catatan. Akan datang bersama build berikutnya."
 }

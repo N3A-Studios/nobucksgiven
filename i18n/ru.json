@@ -858,5 +858,14 @@
   "leaderboard.js.said_429": "Слишком много попыток. Подожди минуту.",
   "leaderboard.js.asking": "Спрашиваю...",
   "leaderboard.js.no_videos": "Сервер не принимает видео от этого игрока.",
-  "leaderboard.js.no_answer_retry": "Нет ответа от сервера. Попробуй ещё раз."
+  "leaderboard.js.no_answer_retry": "Нет ответа от сервера. Попробуй ещё раз.",
+  "common.whats_new": "Что нового",
+  "updates.meta.title": "Что нового: No Bucks Given",
+  "updates.meta.description": "Каждая сборка No Bucks Given, сначала новые: что появилось, что изменилось и что исправлено.",
+  "updates.every_build_newest_first": "Каждая сборка игры, сначала новые. Эти заметки мы пишем по-английски.",
+  "updates.build": "Сборка {n}",
+  "updates.new": "Новое",
+  "updates.changed": "Изменено",
+  "updates.fixed": "Исправлено",
+  "updates.no_notes_yet": "Заметок пока нет. Они появятся со следующей сборкой."
 }

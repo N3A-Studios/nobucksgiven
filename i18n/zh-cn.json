@@ -852,5 +852,14 @@
   "leaderboard.js.said_429": "试得太多了。等一分钟。",
   "leaderboard.js.asking": "正在询问…",
   "leaderboard.js.no_videos": "服务器不接受这位玩家的视频。",
-  "leaderboard.js.no_answer_retry": "服务器没有回应。再试一次。"
+  "leaderboard.js.no_answer_retry": "服务器没有回应。再试一次。",
+  "common.whats_new": "更新内容",
+  "updates.meta.title": "更新内容：No Bucks Given",
+  "updates.meta.description": "No Bucks Given 的每个版本，最新的在前：新增了什么、改了什么、修好了什么。",
+  "updates.every_build_newest_first": "游戏的每个版本，最新的在前。这些说明我们用英文撰写。",
+  "updates.build": "版本 {n}",
+  "updates.new": "新增",
+  "updates.changed": "改动",
+  "updates.fixed": "修复",
+  "updates.no_notes_yet": "还没有更新说明。会随下一个版本一起发布。"
 }

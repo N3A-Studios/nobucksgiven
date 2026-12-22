@@ -855,5 +855,14 @@
   "leaderboard.js.said_429": "Твърде много опити. Изчакай минута.",
   "leaderboard.js.asking": "Питам...",
   "leaderboard.js.no_videos": "Сървърът не приема видеа от този играч.",
-  "leaderboard.js.no_answer_retry": "Няма отговор от сървъра. Опитай пак."
+  "leaderboard.js.no_answer_retry": "Няма отговор от сървъра. Опитай пак.",
+  "common.whats_new": "Какво ново",
+  "updates.meta.title": "Какво ново: No Bucks Given",
+  "updates.meta.description": "Всяка версия на No Bucks Given, първо най-новите: какво ново, какво се промени и какво поправихме.",
+  "updates.every_build_newest_first": "Всяка версия на играта, първо най-новите. Пишем тези бележки на английски.",
+  "updates.build": "Версия {n}",
+  "updates.new": "Ново",
+  "updates.changed": "Променено",
+  "updates.fixed": "Поправено",
+  "updates.no_notes_yet": "Още няма бележки. Ще дойдат със следващата версия."
 }

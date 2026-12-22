@@ -855,5 +855,14 @@
   "leaderboard.js.said_429": "너무 많이 시도했어. 1분만 기다려.",
   "leaderboard.js.asking": "묻는 중…",
   "leaderboard.js.no_videos": "서버는 이 플레이어의 영상을 받지 않아.",
-  "leaderboard.js.no_answer_retry": "서버에서 응답이 없어. 다시 시도해 봐."
+  "leaderboard.js.no_answer_retry": "서버에서 응답이 없어. 다시 시도해 봐.",
+  "common.whats_new": "새 소식",
+  "updates.meta.title": "새 소식: No Bucks Given",
+  "updates.meta.description": "No Bucks Given의 모든 빌드를 최신순으로: 새로운 것, 바뀐 것, 고친 것.",
+  "updates.every_build_newest_first": "게임의 모든 빌드를 최신순으로 보여 줍니다. 이 노트는 영어로 씁니다.",
+  "updates.build": "빌드 {n}",
+  "updates.new": "새로운 것",
+  "updates.changed": "바뀐 것",
+  "updates.fixed": "고친 것",
+  "updates.no_notes_yet": "아직 노트가 없습니다. 다음 빌드와 함께 나옵니다."
 }

@@ -855,5 +855,14 @@
   "leaderboard.js.said_429": "För många försök. Vänta en minut.",
   "leaderboard.js.asking": "Frågar...",
   "leaderboard.js.no_videos": "Servern tar inte emot videor från den här spelaren.",
-  "leaderboard.js.no_answer_retry": "Inget svar från servern. Försök igen."
+  "leaderboard.js.no_answer_retry": "Inget svar från servern. Försök igen.",
+  "common.whats_new": "Nyheter",
+  "updates.meta.title": "Nyheter: No Bucks Given",
+  "updates.meta.description": "Varje bygge av No Bucks Given, nyast först: vad som är nytt, vad som har ändrats och vad som har fixats.",
+  "updates.every_build_newest_first": "Varje bygge av spelet, nyast först. Vi skriver de här anteckningarna på engelska.",
+  "updates.build": "Bygge {n}",
+  "updates.new": "Nytt",
+  "updates.changed": "Ändrat",
+  "updates.fixed": "Fixat",
+  "updates.no_notes_yet": "Inga anteckningar än. De kommer med nästa bygge."
 }

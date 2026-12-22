@@ -2,6 +2,7 @@
   "_context": {
     "*": "Values are HTML: keep every tag exactly as it is (<b>, <br>, <a href=\"...\">, <span class=\"...\">), translate only the words between them. {name} is filled in by the page: keep it, move it where your sentence needs it.",
     "*.js.*": "Keys under home.js and leaderboard.js are shown by the page script as plain text: no HTML in them.",
+    "updates.*": "The What’s new page. Only these words are translated: the notes under each build stay in English. {n} in updates.build is the build number.",
     "*.meta.*": "The page title, the search result description and the link preview. Keep \"No Bucks Given\" as it is.",
     "*_alt": "Describes a picture for people who can't see it.",
     "*_label": "Read out by screen readers for a button or a menu.",
@@ -891,5 +892,14 @@
   "leaderboard.js.said_429": "Too many tries. Wait a minute.",
   "leaderboard.js.asking": "Asking...",
   "leaderboard.js.no_videos": "The server doesn’t take videos from this player.",
-  "leaderboard.js.no_answer_retry": "No answer from the server. Try again."
+  "leaderboard.js.no_answer_retry": "No answer from the server. Try again.",
+  "common.whats_new": "What’s new",
+  "updates.meta.title": "What’s new: No Bucks Given",
+  "updates.meta.description": "Every build of No Bucks Given, newest first: what’s new, what changed and what got fixed.",
+  "updates.every_build_newest_first": "Every build of the game, newest first. We write these notes in English.",
+  "updates.build": "Build {n}",
+  "updates.new": "New",
+  "updates.changed": "Changed",
+  "updates.fixed": "Fixed",
+  "updates.no_notes_yet": "No notes yet. They come with the next build."
 }

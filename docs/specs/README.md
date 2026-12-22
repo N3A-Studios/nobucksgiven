@@ -15,3 +15,4 @@ and stays, and its number is never used again. The format is in the
 | [press.md](press.md) | The press kit | `PRESS-` |
 | [game.md](game.md) | What the site says about the game: counts, bosses, modes, screenshots | `GAME-` |
 | [languages.md](languages.md) | The site in 28 languages: building, SEO, the picker | `LANG-` |
+| [updates.md](updates.md) | What's new: every build's patch notes | `UPD-` |

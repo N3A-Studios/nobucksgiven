@@ -40,3 +40,10 @@ The privacy page makes these promises about the website. Changing one means chan
   rounded to the meter), and that each copy of the game makes a random install number the first time it reports: made from nothing about
   the player, used only to count players and how many a crash happened to, never shown, deleted when the switch is turned off and made
   anew when it is turned on, in every language.
+- **PRIV-015** The privacy policy says that on Google Play the game is free to try (the demo) and one in-app purchase through Google Play
+  unlocks the full game; that Google handles the payment under its own privacy policy and Google Play's terms, so N3A Studios never sees
+  card or payment details, name or email; that the game asks Google Play whether the Google account bought the unlock (at start and when the
+  app comes back to the front), remembers "unlocked" on the device next to the settings and never in the save, sends nothing about the
+  purchase to N3A Studios' servers, and unlocks again by itself after a reinstall or a new phone on the same Google account; and that refunds go
+  through Google Play. It has a line in "The short version", a section of its own (`id="purchase"`) and a line in what the game keeps on the
+  device, in every language, and names no price.

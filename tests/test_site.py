@@ -161,6 +161,18 @@ class Privacy(unittest.TestCase):
             text = page.read_text(encoding="utf-8")
             self.assertEqual(text.count("<p>", text.index('id="reports"')) >= 5, True, page)
 
+    def test_PRIV_015_the_policy_explains_the_google_play_purchase(self):
+        policy = (ROOT / "privacy/index.html").read_text(encoding="utf-8")
+        for words in ("one in-app purchase through Google Play unlocks the full game", "We never see your card or payment details",
+                      "Nothing about the purchase is sent to our servers", "never in your save", "unlocks again by itself", "Refunds go through Google Play"):
+            self.assertIn(words, policy)
+        self.assertNotRegex(policy, r"[$€£]\s?\d")
+        for page in sorted(ROOT.glob("*/privacy/index.html")):
+            text = page.read_text(encoding="utf-8")
+            self.assertEqual(text.count('id="purchase"'), 1, page)
+            self.assertEqual(text.count('href="#purchase"') + text.count("{{privacy.short.purchase}}"), 1, page)
+            self.assertEqual(text.count("<p>", text.index('id="purchase"')) >= 4, True, page)
+
     def test_PRIV_007_play_games_is_only_in_the_google_play_version(self):
         self.assertIn("The test versions out now have no Play Games", (ROOT / "privacy/index.html").read_text(encoding="utf-8"))
 

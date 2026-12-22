@@ -851,5 +851,14 @@
   "leaderboard.js.said_429": "Забагато спроб. Зачекай хвилину.",
   "leaderboard.js.asking": "Питаю...",
   "leaderboard.js.no_videos": "Сервер не приймає відео від цього гравця.",
-  "leaderboard.js.no_answer_retry": "Немає відповіді від сервера. Спробуй ще раз."
+  "leaderboard.js.no_answer_retry": "Немає відповіді від сервера. Спробуй ще раз.",
+  "common.whats_new": "Що нового",
+  "updates.meta.title": "Що нового: No Bucks Given",
+  "updates.meta.description": "Кожна збірка No Bucks Given, спочатку нові: що з’явилося, що змінилося і що виправлено.",
+  "updates.every_build_newest_first": "Кожна збірка гри, спочатку нові. Ці нотатки ми пишемо англійською.",
+  "updates.build": "Збірка {n}",
+  "updates.new": "Нове",
+  "updates.changed": "Змінено",
+  "updates.fixed": "Виправлено",
+  "updates.no_notes_yet": "Нотаток поки немає. Вони з’являться з наступною збіркою."
 }

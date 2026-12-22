@@ -848,5 +848,14 @@
   "leaderboard.js.said_429": "試行が多すぎ。1分待って。",
   "leaderboard.js.asking": "問い合わせ中…",
   "leaderboard.js.no_videos": "サーバーはこのプレイヤーの動画を受けつけてない。",
-  "leaderboard.js.no_answer_retry": "サーバーから応答なし。もう一度試して。"
+  "leaderboard.js.no_answer_retry": "サーバーから応答なし。もう一度試して。",
+  "common.whats_new": "最新情報",
+  "updates.meta.title": "最新情報：No Bucks Given",
+  "updates.meta.description": "No Bucks Givenの全ビルドを新しい順に：新要素、変更点、修正点。",
+  "updates.every_build_newest_first": "ゲームの全ビルドを新しい順に掲載しています。このノートは英語で書いています。",
+  "updates.build": "ビルド{n}",
+  "updates.new": "新要素",
+  "updates.changed": "変更",
+  "updates.fixed": "修正",
+  "updates.no_notes_yet": "まだノートはありません。次のビルドと一緒に届きます。"
 }

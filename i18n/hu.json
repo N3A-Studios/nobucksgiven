@@ -848,5 +848,14 @@
   "leaderboard.js.said_429": "Túl sok próbálkozás. Várj egy percet.",
   "leaderboard.js.asking": "Kérdezés...",
   "leaderboard.js.no_videos": "A szerver nem fogad videókat ettől a játékostól.",
-  "leaderboard.js.no_answer_retry": "A szerver nem válaszol. Próbáld újra."
+  "leaderboard.js.no_answer_retry": "A szerver nem válaszol. Próbáld újra.",
+  "common.whats_new": "Újdonságok",
+  "updates.meta.title": "Újdonságok: No Bucks Given",
+  "updates.meta.description": "A No Bucks Given minden verziója, a legújabbal kezdve: mi új, mi változott és mit javítottunk.",
+  "updates.every_build_newest_first": "A játék minden verziója, a legújabbal kezdve. Ezeket a jegyzeteket angolul írjuk.",
+  "updates.build": "{n} verzió",
+  "updates.new": "Új",
+  "updates.changed": "Változott",
+  "updates.fixed": "Javítva",
+  "updates.no_notes_yet": "Még nincsenek jegyzetek. A következő verzióval érkeznek."
 }

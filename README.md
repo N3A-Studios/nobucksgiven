@@ -23,7 +23,7 @@ This is the game's website and its pictures. The game itself isn't in here.
 | everything else | the website: plain HTML, CSS and JavaScript, no build step |
 
 All the pages: [the game](https://playnobucksgiven.com/), [leaderboard](https://leaderboard.playnobucksgiven.com/), [press kit](https://playnobucksgiven.com/press/), [support](https://playnobucksgiven.com/support/), [privacy](https://playnobucksgiven.com/privacy/),
-[terms](https://playnobucksgiven.com/terms/), [credits](https://playnobucksgiven.com/credits/), and [a lost page](https://playnobucksgiven.com/404.html).
+[terms](https://playnobucksgiven.com/terms/), [credits](https://playnobucksgiven.com/credits/), [what's new](https://playnobucksgiven.com/updates/), and [a lost page](https://playnobucksgiven.com/404.html).
 
 ## Using the pictures
 
@@ -42,6 +42,8 @@ Open the folder through any small web server (`python -m http.server`, for examp
 The site is in English and 27 more languages. The pages are built: edit the page in `templates/` and its words in
 `i18n/en.json`, then run `node tools/i18n.mjs` (Node 20 or newer, no packages) and commit what it rebuilt. How the words and the
 translations work is in [i18n/README.md](i18n/README.md).
+
+`updates/notes.json` is written by the game's build (one entry per build), which rebuilds the pages in the same commit.
 
 What the site must do is in [`docs/specs/`](docs/specs/), and `python -m unittest discover tests` checks it (it runs
 `node tools/i18n.mjs --check` too). Change the spec first, then the test, then the page.

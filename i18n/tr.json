@@ -848,5 +848,14 @@
   "leaderboard.js.said_429": "Çok fazla deneme. Bir dakika bekle.",
   "leaderboard.js.asking": "Soruluyor...",
   "leaderboard.js.no_videos": "Sunucu bu oyuncudan video kabul etmiyor.",
-  "leaderboard.js.no_answer_retry": "Sunucudan cevap yok. Tekrar dene."
+  "leaderboard.js.no_answer_retry": "Sunucudan cevap yok. Tekrar dene.",
+  "common.whats_new": "Yenilikler",
+  "updates.meta.title": "Yenilikler: No Bucks Given",
+  "updates.meta.description": "No Bucks Given’ın her sürümü, en yenisi önce: neler yeni, neler değişti ve neler düzeltildi.",
+  "updates.every_build_newest_first": "Oyunun her sürümü, en yenisi önce. Bu notları İngilizce yazıyoruz.",
+  "updates.build": "Sürüm {n}",
+  "updates.new": "Yeni",
+  "updates.changed": "Değişti",
+  "updates.fixed": "Düzeltildi",
+  "updates.no_notes_yet": "Henüz not yok. Bir sonraki sürümle gelecek."
 }

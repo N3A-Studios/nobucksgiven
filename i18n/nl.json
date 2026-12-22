@@ -848,5 +848,14 @@
   "leaderboard.js.said_429": "Te veel pogingen. Wacht een minuut.",
   "leaderboard.js.asking": "Even vragen...",
   "leaderboard.js.no_videos": "De server accepteert geen video's van deze speler.",
-  "leaderboard.js.no_answer_retry": "Geen antwoord van de server. Probeer het opnieuw."
+  "leaderboard.js.no_answer_retry": "Geen antwoord van de server. Probeer het opnieuw.",
+  "common.whats_new": "Wat is er nieuw",
+  "updates.meta.title": "Wat is er nieuw: No Bucks Given",
+  "updates.meta.description": "Elke versie van No Bucks Given, de nieuwste eerst: wat er nieuw is, wat er veranderd is en wat er gerepareerd is.",
+  "updates.every_build_newest_first": "Elke versie van de game, de nieuwste eerst. Deze notities schrijven we in het Engels.",
+  "updates.build": "Versie {n}",
+  "updates.new": "Nieuw",
+  "updates.changed": "Veranderd",
+  "updates.fixed": "Opgelost",
+  "updates.no_notes_yet": "Nog geen notities. Ze komen met de volgende versie."
 }

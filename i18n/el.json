@@ -848,5 +848,14 @@
   "leaderboard.js.said_429": "Πάρα πολλές προσπάθειες. Περίμενε ένα λεπτό.",
   "leaderboard.js.asking": "Ρωτάω...",
   "leaderboard.js.no_videos": "Ο διακομιστής δεν δέχεται βίντεο από αυτόν τον παίκτη.",
-  "leaderboard.js.no_answer_retry": "Δεν υπάρχει απάντηση από τον διακομιστή. Δοκίμασε ξανά."
+  "leaderboard.js.no_answer_retry": "Δεν υπάρχει απάντηση από τον διακομιστή. Δοκίμασε ξανά.",
+  "common.whats_new": "Τι νέο υπάρχει",
+  "updates.meta.title": "Τι νέο υπάρχει: No Bucks Given",
+  "updates.meta.description": "Κάθε έκδοση του No Bucks Given, πρώτα η νεότερη: τι νέο υπάρχει, τι άλλαξε και τι διορθώθηκε.",
+  "updates.every_build_newest_first": "Κάθε έκδοση του παιχνιδιού, πρώτα η νεότερη. Γράφουμε αυτές τις σημειώσεις στα αγγλικά.",
+  "updates.build": "Έκδοση {n}",
+  "updates.new": "Νέα",
+  "updates.changed": "Αλλαγές",
+  "updates.fixed": "Διορθώσεις",
+  "updates.no_notes_yet": "Δεν υπάρχουν ακόμα σημειώσεις. Έρχονται με την επόμενη έκδοση."
 }

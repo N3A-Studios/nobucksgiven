@@ -68,6 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sheet h3{font-size:1.35rem;margin:1.2em 0 .25em;font-weight:400}
 .sheet p,.sheet ul,.sheet ol,.sheet dl{max-width:66ch;margin-bottom:.9em}
 .sheet li{margin-bottom:.4em}
+.updates h2 time{font-size:.55em;opacity:.7;white-space:nowrap}
 .sheet dl{display:grid;grid-template-columns:max-content 1fr;gap:.35em 1.4em}
 .sheet dt{font-weight:700}
 .sheet dd{margin:0}

@@ -848,5 +848,14 @@
   "leaderboard.js.said_429": "Demasiadas tentativas. Espera um minuto.",
   "leaderboard.js.asking": "A perguntar...",
   "leaderboard.js.no_videos": "O servidor não aceita vídeos deste jogador.",
-  "leaderboard.js.no_answer_retry": "Sem resposta do servidor. Tenta outra vez."
+  "leaderboard.js.no_answer_retry": "Sem resposta do servidor. Tenta outra vez.",
+  "common.whats_new": "Novidades",
+  "updates.meta.title": "Novidades: No Bucks Given",
+  "updates.meta.description": "Cada versão de No Bucks Given, da mais recente para a mais antiga: o que há de novo, o que mudou e o que foi corrigido.",
+  "updates.every_build_newest_first": "Cada versão do jogo, da mais recente para a mais antiga. Escrevemos estas notas em inglês.",
+  "updates.build": "Versão {n}",
+  "updates.new": "Novo",
+  "updates.changed": "Alterado",
+  "updates.fixed": "Corrigido",
+  "updates.no_notes_yet": "Ainda não há notas. Chegam com a próxima versão."
 }

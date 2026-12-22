@@ -851,5 +851,14 @@
   "leaderboard.js.no_answer_retry": "Server neodpovídá. Zkus to znovu.",
   "home.js.deborah.whack.few": "Mlácení jelenů v době nočního klidu ({n} případy)",
   "home.js.deborah.junk.few": "Nošení odpadků na veřejnosti ({n} kusy)",
-  "home.js.deborah.bin.few": "Otevření kontejneru bez povolení ({n}krát)"
+  "home.js.deborah.bin.few": "Otevření kontejneru bez povolení ({n}krát)",
+  "common.whats_new": "Co je nového",
+  "updates.meta.title": "Co je nového: No Bucks Given",
+  "updates.meta.description": "Každé sestavení No Bucks Given, od nejnovějšího: co je nového, co se změnilo a co jsme opravili.",
+  "updates.every_build_newest_first": "Každé sestavení hry, od nejnovějšího. Tyto poznámky píšeme anglicky.",
+  "updates.build": "Sestavení {n}",
+  "updates.new": "Nové",
+  "updates.changed": "Změněno",
+  "updates.fixed": "Opraveno",
+  "updates.no_notes_yet": "Zatím žádné poznámky. Přijdou s dalším sestavením."
 }

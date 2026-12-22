@@ -851,5 +851,14 @@
   "leaderboard.js.said_429": "Prea multe încercări. Așteaptă un minut.",
   "leaderboard.js.asking": "Se întreabă...",
   "leaderboard.js.no_videos": "Serverul nu acceptă videouri de la acest jucător.",
-  "leaderboard.js.no_answer_retry": "Niciun răspuns de la server. Încearcă din nou."
+  "leaderboard.js.no_answer_retry": "Niciun răspuns de la server. Încearcă din nou.",
+  "common.whats_new": "Noutăți",
+  "updates.meta.title": "Noutăți: No Bucks Given",
+  "updates.meta.description": "Fiecare versiune No Bucks Given, cele mai noi primele: ce e nou, ce s-a schimbat și ce s-a reparat.",
+  "updates.every_build_newest_first": "Fiecare versiune a jocului, cele mai noi primele. Scriem aceste note în engleză.",
+  "updates.build": "Versiunea {n}",
+  "updates.new": "Nou",
+  "updates.changed": "Schimbat",
+  "updates.fixed": "Reparat",
+  "updates.no_notes_yet": "Încă nu sunt note. Vin cu următoarea versiune."
 }

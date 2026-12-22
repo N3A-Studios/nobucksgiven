@@ -23,7 +23,7 @@ const LANGS = {
 };
 // template file: its address
 const PAGES = { 'index.html': '/', 'demo/index.html': '/demo/', 'leaderboard/index.html': '/leaderboard/', 'press/index.html': '/press/',
-  'support/index.html': '/support/', 'privacy/index.html': '/privacy/', 'terms/index.html': '/terms/', 'credits/index.html': '/credits/',
+  'support/index.html': '/support/', 'privacy/index.html': '/privacy/', 'terms/index.html': '/terms/', 'credits/index.html': '/credits/', 'updates/index.html': '/updates/',
   '404.html': '/404.html' };
 const ADDRESSES = new Set(Object.values(PAGES));
 const LOST = '/404.html';   // noindex, served at any missing address: no canonical, no alternates, root-absolute links
@@ -67,6 +67,7 @@ function problems(lang, file) {
 
 // ------------------------------------------------------------------ building a page
 const escapeAttr = v => v.replace(/"/g, '&quot;');
+const escapeText = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const escapeJson = v => JSON.stringify(v).slice(1, -1).replace(/</g, '\\u003c');
 const decode = v => v.replace(/<[^>]+>/g, '');
 const url = (lang, address) => HOME + (lang === 'en' ? '' : '/' + lang) + address;
@@ -116,6 +117,15 @@ function render(file, lang, strings) {
       if (!Object.keys(offers).length) return '';
       const js = address === LOST ? '/js/lang.js' : '../'.repeat(depth) + 'js/lang.js';
       return `\n<script type="application/json" id="lang-offer">${JSON.stringify(offers).replace(/</g, '\\u003c')}</script>\n<script src="${js}" defer></script>`;
+    },
+    // UPD-001, 003, 004: the What's new list, from updates/notes.json (the game's build writes it, NOTES-009); notes stay English
+    updates: () => {
+      const { builds } = JSON.parse(read('updates/notes.json'));
+      if (!builds.length) return `<p>${t('updates.no_notes_yet')}</p>`;
+      return builds.map(b => `<section class="update" id="build-${escapeText(b.build)}">\n<h2>${escapeText(t('updates.build').replace('{n}', b.build))}`
+        + ` <time datetime="${escapeText(b.date)}">${escapeText(b.date)}</time></h2>\n`
+        + ['new', 'changed', 'fixed'].filter(g => b[g]?.length).map(g => `<h3>${t('updates.' + g)}</h3>\n<ul>\n${b[g].map(x => `<li>${escapeText(x)}</li>\n`).join('')}</ul>\n`).join('')
+        + '</section>').join('\n');
     },
     json: (...prefixes) => JSON.stringify(Object.fromEntries(Object.entries(strings).filter(([k]) => prefixes.some(p => k.startsWith(p + '.'))))).replace(/</g, '\\u003c'),
   };

@@ -1,1 +1,35 @@
-{"builds": []}
+{
+ "builds": [
+  {
+   "build": 151,
+   "date": "2026-12-23",
+   "new": [
+    "The first minute is busier: a rush of does at 0:25 and a pack of fawns at 0:45.",
+    "Locked slots show a padlock and the face of the boss who guards them",
+    "Big Doug, Bearnice and Mama Panda pay 100 extra shinies, and each level's boss 250"
+   ],
+   "changed": [
+    "Play paperwork: App access and Play Games data safety",
+    "Play: tester invites for the closed test",
+    "New #1s and new top 10 Stampede runs show up in #stampede-leaderboard on Discord",
+    "Patch notes for every build: release, Discord, website, Steam",
+    "No more shadows left lying on empty ground after a picnic basket is opened",
+    "The test bot can farm like a real player: baskets, stumps, dumpsters, trash, Deep Roots",
+    "The boss's trash bag now lies a few steps from the rabbit hole, so you can open it",
+    "Your saves on every device: Steam Cloud, Play Games and PC to phone",
+    "Rocks and weapons hit 50% harder, and enemies have a bit less health than before.",
+    "The goose is now as tough as a buck.",
+    "Shinies pay 10% more, so you can afford the level's dumpsters.",
+    "The panda counter shows only \"Mama 0/3\".",
+    "Beating a boss opens your new weapon and boost slots right away, before the rabbit hole",
+    "Your hits do more damage and critters have less health",
+    "The Play build tries again when Godot closes too early",
+    "Translations: the new lines in all 27 languages",
+    "The tweak panel (F3), the card picker (F5) and their shortcut are no longer in the downloaded game."
+   ],
+   "fixed": [
+    "Rerolling while the cards were open could make the game look frozen."
+   ]
+  }
+ ]
+}

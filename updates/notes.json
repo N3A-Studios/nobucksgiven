@@ -1,6 +1,15 @@
 {
  "builds": [
   {
+   "build": 157,
+   "date": "2026-12-24",
+   "new": [],
+   "changed": [
+    "The Godot logo no longer shows when the game starts. It loads on plain black, then goes straight to our own intro."
+   ],
+   "fixed": []
+  },
+  {
    "build": 155,
    "date": "2026-12-24",
    "new": [],

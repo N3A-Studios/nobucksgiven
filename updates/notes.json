@@ -1,6 +1,27 @@
 {
  "builds": [
   {
+   "build": 154,
+   "date": "2026-12-24",
+   "new": [
+    "Rocky, Captain Goldenbutt, Rabid Panda and Bruce fight in rounds: at 75%, 50% and 25% nothing hurts them until their big move is done",
+    "Rocky dashes, Captain Goldenbutt swoops and Rabid Panda charges when you back off",
+    "Captain Goldenbutt rains golden eggs",
+    "Rabid Panda throws jackalopes at you, two at a time, and gets faster every round",
+    "At half health Bruce turns into Drunken Master Moose, with a fake trip, a three-charge combo, a spinning hoof and apples he throws at you"
+   ],
+   "changed": [
+    "Hopping no longer saves you from a boss's moves, only from the herd",
+    "Rabid Panda takes 60% less damage and Bruce 90% less",
+    "Bruce charges much faster, with far less warning",
+    "The dinner bell's herd always shows up in a circle around the bell",
+    "No dumpster stands near a boss's den anymore",
+    "Trash bags are easier to see, and trash is stacked all the way around your bush",
+    "Trash you can't get any more of says MAX"
+   ],
+   "fixed": []
+  },
+  {
    "build": 151,
    "date": "2026-12-23",
    "new": [

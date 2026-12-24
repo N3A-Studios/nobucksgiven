@@ -1,6 +1,22 @@
 {
  "builds": [
   {
+   "build": 155,
+   "date": "2026-12-24",
+   "new": [],
+   "changed": [],
+   "fixed": [
+    "The Suburbs have streets again, with nothing growing in them and no fences across them",
+    "The Swamp's boardwalks have planks again",
+    "The Moon has its own starry sky instead of the countryside's sun and pine trees",
+    "Picket fences on a hill lean with the ground",
+    "Shopping carts bounce off the parking garage instead of rolling up its walls",
+    "The Ferris wheel no longer stands in the giant slide, and tents keep out of the slide and the string lights",
+    "Dumpsters and the dinner bell no longer land on trampolines, carts, funnel cakes or secrets",
+    "You no longer pick up secrets and funnel cakes while flying over them"
+   ]
+  },
+  {
    "build": 154,
    "date": "2026-12-24",
    "new": [

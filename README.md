@@ -7,7 +7,7 @@
 Throw rocks. Whack deer. Wear garbage until you're a walking landfill. Befriend three real goats. Lose a leaf to a deer named
 Kevin, who will wear it next time. Nobody dies. They just think about what they did.
 
-No Bucks Given is a hand-drawn game by N3A Studios, coming to Steam and Android in 2027.
+No Bucks Given is a game in a hand-drawn style by N3A Studios, coming to Steam and Android in 2027.
 
 **Play with the website: <https://playnobucksgiven.com/>**
 

@@ -1,6 +1,35 @@
 {
  "builds": [
   {
+   "build": 165,
+   "date": "2026-12-27",
+   "new": [
+    "The Grenadeer, a buck in a helmet, throws three grenades around you from the second lap on; whack one back at him",
+    "Now and then two nurses carry the Grenadeer off when his own grenade gets him",
+    "From the second lap on Big Doug and Mama Panda stop at half health and hit back with a big move of their own",
+    "From the second lap on Bearnice hunts you down; walking away won't save you, but a roll will",
+    "Beat Bruce in the Countryside, jump down his hole, and you get a film: Four Bosses, One Bush, with a Replay button",
+    "Every hit in Stampede tells you who it was for 3 seconds, under the junk you wear",
+    "Click a name on the leaderboard to see that run's weapons, roots and junk, drawn like the corner of your screen",
+    "The leaderboard also shows what a player had bought at the Compost Heap"
+   ],
+   "changed": [
+    "The Credits say who made everything in the game, down to the last picture",
+    "Store pages and README say hand-drawn style, as the credits do",
+    "Ctrl+F8: Send now really sends the bug report",
+    "The launcher's Start opens the tool itself",
+    "Bosses and their health bars glow blue while nothing can hurt them",
+    "From the second lap on the herd stays as wild as it was at Bruce's",
+    "Single Socks and Haunted Dolls each stop 25% of hits at most, and Bubble Wrap blocks one every 16 seconds at its best",
+    "Traffic Cones work on half of your whacks at most, and Spare Tires bounce to 10 more critters at most",
+    "Somebody's Mixtape fires everything on every beat only with all 25",
+    "The Carnival Goldfish starts over whenever you lose a leaf, and you can carry only one Participation Trophy",
+    "The harder lap two in all 27 languages",
+    "Release a version for our launcher with one button (BLD-020 to BLD-022)"
+   ],
+   "fixed": []
+  },
+  {
    "build": 160,
    "date": "2026-12-25",
    "new": [

@@ -1,6 +1,17 @@
 {
  "builds": [
   {
+   "build": 170,
+   "date": "2026-12-31",
+   "new": [],
+   "changed": [
+    "Credits: PropaineX, SK, Fennell"
+   ],
+   "fixed": [
+    "A damaged save now comes back from its backup copy instead of losing progress, and the title tells you."
+   ]
+  },
+  {
    "build": 165,
    "date": "2026-12-27",
    "new": [

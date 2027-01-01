@@ -1,6 +1,22 @@
 {
  "builds": [
   {
+   "build": 174,
+   "date": "2027-01-01",
+   "new": [],
+   "changed": [
+    "You can wear only one Golden Toilet",
+    "How to Play: bigger buttons, further apart, on a phone and with a controller",
+    "Team tool: woods by recipe for the Meadow, the Swamp and Snowy Ridge (only with --woods)",
+    "Words that pop up in your face fly off the screen right away",
+    "The cards you pick from show their number on a little drawn keyboard key, in the middle of the card's upper edge: level-up cards, boost and perk cards, and the compost bin.",
+    "With a controller, or on a phone or tablet without a keyboard, there is no key and no number. Move the mouse or press a key and it is back. Plug a keyboard into an Android phone and it shows."
+   ],
+   "fixed": [
+    "You always hear Bearnice coming: she roars every time she arrives and every time she starts chasing you"
+   ]
+  },
+  {
    "build": 170,
    "date": "2026-12-31",
    "new": [],
